@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlashCAT — Global Flash Drought Explorer</title>
+<style>
+:root{--bg:#0f1115;--panel:#171a21;--line:#272c36;--fg:#e8eaed;--dim:#9aa3b2;--accent:#e2574c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);
+     font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+header{padding:22px 28px 16px;border-bottom:1px solid var(--line)}
+h1{margin:0;font-size:22px;letter-spacing:-.2px}
+h1 span{color:var(--accent)}
+.sub{color:var(--dim);margin-top:5px;font-size:13px}
+.wrap{display:grid;grid-template-columns:186px 1fr 380px;gap:18px;padding:18px 28px 28px}
+@media(max-width:1200px){.wrap{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+.lbl{font-size:11px;letter-spacing:.10em;text-transform:uppercase;color:var(--dim);
+     margin:0 0 9px}
+button.idx{display:block;width:100%;text-align:left;margin-bottom:6px;padding:9px 11px;
+  background:#1e222b;color:var(--fg);border:1px solid var(--line);border-radius:7px;
+  cursor:pointer;font-size:13px;transition:.12s}
+button.idx:hover{border-color:#3b424f}
+button.idx.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+button.idx small{display:block;color:var(--dim);font-size:11px;font-weight:400}
+button.idx.on small{color:#ffd9d5}
+.seg{display:flex;gap:6px;margin-bottom:14px}
+.seg button{flex:1;padding:7px;background:#1e222b;color:var(--dim);border:1px solid var(--line);
+  border-radius:6px;cursor:pointer;font-size:12px}
+.seg button.on{background:#2b313d;color:var(--fg);border-color:#3b424f}
+#map{width:100%;height:auto;display:block;border-radius:8px;cursor:crosshair;
+     background:#12141a}
+.cbar{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:11px;color:var(--dim)}
+.cbar canvas{flex:1;height:11px;border-radius:3px}
+#ts{width:100%;height:auto;display:block}
+.stat{display:flex;justify-content:space-between;padding:4px 0;font-size:12px;
+      border-bottom:1px solid var(--line)}
+.stat:last-child{border:0}
+.stat b{font-weight:600}
+.hint{color:var(--dim);font-size:12px;margin-top:8px}
+footer{padding:16px 28px 30px;color:var(--dim);font-size:12px;border-top:1px solid var(--line)}
+a{color:#7fb2ff}
+</style></head><body>
+<header>
+  <h1>Flash<span>CAT</span> — Global Flash Drought Explorer</h1>
+  <div class="sub">Six flash drought indices from GLEAM v3.8a, 1980–2022, 0.25° resolution.
+  Kumar P Tripathy · Texas A&amp;M University and Oak Ridge National Laboratory</div>
+</header>
+<div class="wrap">
+  <div class="panel">
+    <p class="lbl">Index</p><div id="idxlist"></div>
+    <p class="lbl" style="margin-top:16px">Map shows</p>
+    <div class="seg" id="metric">
+      <button data-m="mean" class="on">Mean</button><button data-m="trend">Trend</button>
+    </div>
+    <p class="lbl">Quantity</p>
+    <div class="seg" id="quantity">
+      <button data-q="events" class="on">Frequency</button><button data-q="duration">Duration</button>
+    </div>
+  </div>
+  <div class="panel">
+    <canvas id="map"></canvas>
+    <div class="cbar"><span id="cmin"></span><canvas id="cbar"></canvas><span id="cmax"></span></div>
+    <div class="hint" id="hint">Move the pointer over land to see that cell's time series.</div>
+  </div>
+  <div class="panel">
+    <p class="lbl">Time series</p>
+    <canvas id="ts"></canvas>
+    <div id="stats" style="margin-top:12px"></div>
+  </div>
+</div>
+<footer>
+  Events are detected with each method's published rule; counts are the number of
+  flash droughts with onset in that calendar year, averaged here to 3° for display.
+  Full 0.25° NetCDF products and the source code are available with the package.
+</footer>
+<script id="payload" type="application/json"></script>
+<script>
+// Embedded for the local file; a served page fetches data.json instead, so it
+// paints immediately rather than parsing ten megabytes inline.
+function boot(D){
+const [NY,NLAT,NLON]=D.shape, MISS=D.missing, SC=D.scale;
+const dec=s=>{const b=atob(s),u=new Uint8Array(b.length);
+  for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new Int16Array(u.buffer);};
+D.indices.forEach(x=>{x.ev=dec(x.events);x.du=dec(x.duration);});
+let cur=D.indices[0], metric='mean', quantity='events';
+
+const list=document.getElementById('idxlist');
+D.indices.forEach((x,i)=>{const b=document.createElement('button');
+  b.className='idx'+(i===0?' on':'');b.innerHTML=`${x.short}<small>${x.long}</small>`;
+  b.onclick=()=>{cur=x;[...list.children].forEach(c=>c.classList.remove('on'));
+    b.classList.add('on');draw();};list.appendChild(b);});
+document.querySelectorAll('#metric button').forEach(b=>b.onclick=()=>{
+  metric=b.dataset.m;document.querySelectorAll('#metric button').forEach(c=>c.classList.remove('on'));
+  b.classList.add('on');draw();});
+document.querySelectorAll('#quantity button').forEach(b=>b.onclick=()=>{
+  quantity=b.dataset.q;document.querySelectorAll('#quantity button').forEach(c=>c.classList.remove('on'));
+  b.classList.add('on');draw();});
+
+const val=(arr,y,c)=>{const v=arr[y*NLAT*NLON+c];return v===MISS?NaN:v/SC;};
+function series(c){const a=quantity==='events'?cur.ev:cur.du,o=[];
+  for(let y=0;y<NY;y++)o.push(val(a,y,c));return o;}
+function slope(v){const n=v.length;let sx=0,sy=0,sxx=0,sxy=0,k=0;
+  for(let i=0;i<n;i++){if(!isFinite(v[i]))continue;sx+=i;sy+=v[i];sxx+=i*i;sxy+=i*v[i];k++;}
+  if(k<8)return NaN;return 10*(k*sxy-sx*sy)/(k*sxx-sx*sx);}
+function field(){const out=new Float64Array(NLAT*NLON);
+  for(let c=0;c<NLAT*NLON;c++){const s=series(c);
+    out[c]=metric==='mean'?s.reduce((a,b)=>isFinite(b)?a+b:a,0)/s.filter(isFinite).length:slope(s);}
+  return out;}
+function ramp(t,div){t=Math.max(0,Math.min(1,t));
+  if(div){const u=Math.abs(t*2-1);return t<.5
+    ?[33+u*(5-33),102+u*(48-102),172+u*(97-172)]:[253+u*(103-253),219+u*(0-219),199+u*(31-199)];}
+  const st=[[255,255,229],[254,217,118],[254,153,41],[217,72,1],[127,39,4]];
+  const x=t*(st.length-1),i=Math.min(Math.floor(x),st.length-2),f=x-i;
+  return [0,1,2].map(k=>st[i][k]+f*(st[i+1][k]-st[i][k]));}
+
+const map=document.getElementById('map'),mx=map.getContext('2d');
+const PX=6; map.width=NLON*PX; map.height=NLAT*PX;
+map.style.aspectRatio=`${NLON} / ${NLAT}`;
+let F=null,LO=0,HI=1,DIV=false;
+function draw(){F=field();const v=[...F].filter(isFinite).sort((a,b)=>a-b);
+  DIV=metric==='trend';
+  const q=p=>v[Math.floor(p*(v.length-1))];
+  if(DIV){const m=Math.max(Math.abs(q(.02)),Math.abs(q(.98)))||1;LO=-m;HI=m;}
+  else{LO=q(.02);HI=q(.98);}
+  const img=mx.createImageData(map.width,map.height);
+  for(let r=0;r<NLAT;r++)for(let c=0;c<NLON;c++){
+    // Metrics files inherit GLEAM's descending latitude, so data row 0 is the
+    // northernmost band and already matches canvas row 0. Flipping here would
+    // draw the world upside down.
+    const v0=F[r*NLON+c],rr=r;
+    let col=[23,26,33];
+    if(isFinite(v0))col=ramp((v0-LO)/(HI-LO||1),DIV);
+    for(let dy=0;dy<PX;dy++)for(let dx=0;dx<PX;dx++){
+      const p=(((rr*PX+dy)*map.width)+(c*PX+dx))*4;
+      img.data[p]=col[0];img.data[p+1]=col[1];img.data[p+2]=col[2];img.data[p+3]=255;}}
+  mx.putImageData(img,0,0);
+  const cb=document.getElementById('cbar');cb.width=240;cb.height=11;
+  const cc=cb.getContext('2d');
+  for(let i=0;i<240;i++){const col=ramp(i/239,DIV);
+    cc.fillStyle=`rgb(${col.map(Math.round).join(',')})`;cc.fillRect(i,0,1,11);}
+  const unit=quantity==='events'?(DIV?' ev/yr per decade':' events yr⁻¹')
+                                :(DIV?' days per decade':' days');
+  document.getElementById('cmin').textContent=LO.toFixed(2)+unit;
+  document.getElementById('cmax').textContent=HI.toFixed(2);
+  document.getElementById('stats').innerHTML=
+    `<div class="stat"><span>Events 1980–2022</span><b>${cur.total.toLocaleString()}</b></div>`+
+    `<div class="stat"><span>Per cell per year</span><b>${cur.per_cell_year.toFixed(2)}</b></div>`+
+    `<div class="stat"><span>Mean duration</span><b>${cur.mean_duration.toFixed(1)} d</b></div>`+
+    `<div class="stat"><span>Method</span><b>${cur.short}</b></div>`;
+  plot(null);}
+
+const ts=document.getElementById('ts'),tx=ts.getContext('2d');
+ts.width=700;ts.height=430;ts.style.aspectRatio='700 / 430';
+function plot(c){tx.clearRect(0,0,700,430);
+  tx.fillStyle='#12141a';tx.fillRect(0,0,700,430);
+  if(c===null){tx.fillStyle='#9aa3b2';tx.font='16px sans-serif';
+    tx.fillText('Hover over the map',210,215);return;}
+  const s=series(c),ok=s.filter(isFinite);
+  if(!ok.length){tx.fillStyle='#9aa3b2';tx.font='16px sans-serif';
+    tx.fillText('No data at this cell',225,215);return;}
+  const lo=Math.min(...ok),hi=Math.max(...ok),pad={l:64,r:16,t:22,b:44};
+  const X=i=>pad.l+i*(700-pad.l-pad.r)/(NY-1);
+  const Y=v=>430-pad.b-(v-lo)/((hi-lo)||1)*(430-pad.t-pad.b);
+  tx.strokeStyle='#272c36';tx.lineWidth=1;tx.fillStyle='#9aa3b2';tx.font='12px sans-serif';
+  for(let k=0;k<=4;k++){const v=lo+(hi-lo)*k/4,y=Y(v);
+    tx.beginPath();tx.moveTo(pad.l,y);tx.lineTo(700-pad.r,y);tx.stroke();
+    tx.fillText(v.toFixed(1),8,y+4);}
+  D.years.forEach((yr,i)=>{if(yr%10===0){tx.fillText(yr,X(i)-16,430-pad.b+20);}});
+  const m=slope(s);
+  if(isFinite(m)){const mu=ok.reduce((a,b)=>a+b,0)/ok.length;
+    tx.strokeStyle='#8a93a3';tx.setLineDash([5,4]);tx.beginPath();
+    tx.moveTo(X(0),Y(mu-m/10*(NY-1)/2));tx.lineTo(X(NY-1),Y(mu+m/10*(NY-1)/2));
+    tx.stroke();tx.setLineDash([]);}
+  tx.strokeStyle='#e2574c';tx.lineWidth=2;tx.beginPath();let started=false;
+  s.forEach((v,i)=>{if(!isFinite(v)){started=false;return;}
+    started?tx.lineTo(X(i),Y(v)):tx.moveTo(X(i),Y(v));started=true;});
+  tx.stroke();
+  tx.fillStyle='#e8eaed';tx.font='13px sans-serif';
+  const unit=quantity==='events'?'events yr⁻¹':'days';
+  tx.fillText(`${cur.short} · ${unit}`,pad.l,15);
+  if(isFinite(m)){tx.fillStyle='#9aa3b2';
+    tx.fillText(`trend ${m>=0?'+':''}${m.toFixed(3)} per decade`,pad.l+180,15);}}
+
+map.addEventListener('mousemove',e=>{const r=map.getBoundingClientRect();
+  const c=Math.floor((e.clientX-r.left)/r.width*NLON);
+  const row=Math.floor((e.clientY-r.top)/r.height*NLAT);
+  if(c<0||c>=NLON||row<0||row>=NLAT)return;
+  const cell=row*NLON+c;plot(cell);
+  document.getElementById('hint').textContent=
+    `${D.lat[row].toFixed(1)}°, ${D.lon[c].toFixed(1)}°  ·  `+
+    (isFinite(F[cell])?`${F[cell].toFixed(2)}`:'no data');});
+draw();
+
+}
+const _el=document.getElementById("payload");
+const _txt=_el?_el.textContent.trim():"";
+if(_txt.length>2){boot(JSON.parse(_txt));}
+else{fetch("data.json").then(r=>r.json()).then(boot).catch(e=>{
+  document.getElementById("hint").textContent="could not load data.json: "+e;});}
+</script></body></html>
