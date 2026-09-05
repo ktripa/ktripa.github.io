@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlashCAT global figures</title>
+<style>
+:root{--ink:#20222a;--body:#3f454e;--dim:#7a818c;--line:#e4ddd2;--bg:#faf7f1;
+      --panel:#fffdf9;--accent:#b1471a;--teal:#1f6f6b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--body);
+     font:17px/1.7 Cambria,"Hoefler Text","Liberation Serif",Georgia,serif}
+.wrap{max-width:1080px;margin:0 auto;padding:0 26px}
+h1,h2{color:var(--ink);font-weight:700;line-height:1.25}
+h1{font-size:32px;margin:0} h2{font-size:23px;margin:0 0 4px}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(177,71,26,.3)}
+a:hover{border-bottom-color:var(--accent)}
+header{padding:40px 0 24px;border-bottom:1px solid var(--line)}
+header p{color:var(--dim);margin:9px 0 0}
+section{padding:32px 0;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+.sub{color:var(--dim);font-size:15px;margin:0 0 4px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:18px;margin-top:16px}
+.gal figure{margin:0}
+.gal a{border:0;display:block}
+.gal img{width:100%;display:block;border-radius:8px;border:1px solid var(--line);
+         background:#fff;transition:.15s}
+.gal a:hover img{border-color:var(--accent);transform:translateY(-2px)}
+.gal figcaption{font-size:14px;color:var(--dim);margin-top:6px;line-height:1.4}
+footer{padding:28px 0 50px;color:var(--dim);font-size:15px}
+</style></head><body>
+<div class="wrap">
+<header>
+  <h1>FlashCAT global figures</h1>
+  <p>Six flash drought indices over every land cell of the 0.25 degree GLEAM v3.8a grid,
+  1980 to 2022. Click a panel for the full-resolution version.<br>
+  <a href="index.html">Documentation</a> &middot;
+  <a href="https://ktripa.github.io/flashcat/">Interactive explorer</a> &middot;
+  <a href="https://github.com/ktripa/flashcat">GitHub</a></p>
+</header>
+<section>
+<h2>Across indices</h2>
+<p class="sub">All six methods on the same regions and the same axes.</p>
+<div class="gal">
+  <figure><a href="figures/regions_index_comparison.jpg"><img loading="lazy" src="figures/thumb/regions_index_comparison.jpg" alt="Ten regions, six indices"></a><figcaption><b>Ten regions, six indices</b><br>Annual event counts and fitted trends for each index side by side.</figcaption></figure>
+</div>
+</section>
+<section>
+<h2>EDDI-14</h2>
+<p class="sub">Evaporative Demand Drought Index</p>
+<div class="gal">
+  <figure><a href="figures/eddi_climatology.jpg"><img loading="lazy" src="figures/thumb/eddi_climatology.jpg" alt="Climatology"></a><figcaption><b>Climatology</b><br>Mean flash droughts per year and mean event duration, 1980 to 2022.</figcaption></figure>
+  <figure><a href="figures/eddi_trends.jpg"><img loading="lazy" src="figures/thumb/eddi_trends.jpg" alt="Trends"></a><figcaption><b>Trends</b><br>Theil-Sen decadal trend in frequency and duration; stippling marks Mann-Kendall p &lt; 0.05.</figcaption></figure>
+  <figure><a href="figures/eddi_growing_season.jpg"><img loading="lazy" src="figures/thumb/eddi_growing_season.jpg" alt="Growing season"></a><figcaption><b>Growing season</b><br>April to October in the northern hemisphere, October to April in the southern.</figcaption></figure>
+  <figure><a href="figures/eddi_timeseries_zonal.jpg"><img loading="lazy" src="figures/thumb/eddi_timeseries_zonal.jpg" alt="Zonal record"></a><figcaption><b>Zonal record</b><br>Global and zonal annual event counts across the record.</figcaption></figure>
+  <figure><a href="figures/eddi_regions.jpg"><img loading="lazy" src="figures/thumb/eddi_regions.jpg" alt="Regions"></a><figcaption><b>Regions</b><br>Annual counts and fitted trends for ten regions.</figcaption></figure>
+</div>
+</section>
+<section>
+<h2>ESI-14</h2>
+<p class="sub">Evaporative Stress Index</p>
+<div class="gal">
+  <figure><a href="figures/esi_climatology.jpg"><img loading="lazy" src="figures/thumb/esi_climatology.jpg" alt="Climatology"></a><figcaption><b>Climatology</b><br>Mean flash droughts per year and mean event duration, 1980 to 2022.</figcaption></figure>
+  <figure><a href="figures/esi_trends.jpg"><img loading="lazy" src="figures/thumb/esi_trends.jpg" alt="Trends"></a><figcaption><b>Trends</b><br>Theil-Sen decadal trend in frequency and duration; stippling marks Mann-Kendall p &lt; 0.05.</figcaption></figure>
+  <figure><a href="figures/esi_growing_season.jpg"><img loading="lazy" src="figures/thumb/esi_growing_season.jpg" alt="Growing season"></a><figcaption><b>Growing season</b><br>April to October in the northern hemisphere, October to April in the southern.</figcaption></figure>
+  <figure><a href="figures/esi_timeseries_zonal.jpg"><img loading="lazy" src="figures/thumb/esi_timeseries_zonal.jpg" alt="Zonal record"></a><figcaption><b>Zonal record</b><br>Global and zonal annual event counts across the record.</figcaption></figure>
+  <figure><a href="figures/esi_regions.jpg"><img loading="lazy" src="figures/thumb/esi_regions.jpg" alt="Regions"></a><figcaption><b>Regions</b><br>Annual counts and fitted trends for ten regions.</figcaption></figure>
+</div>
+</section>
+<section>
+<h2>SESR</h2>
+<p class="sub">Standardized Evaporative Stress Ratio</p>
+<div class="gal">
+  <figure><a href="figures/sesr_climatology.jpg"><img loading="lazy" src="figures/thumb/sesr_climatology.jpg" alt="Climatology"></a><figcaption><b>Climatology</b><br>Mean flash droughts per year and mean event duration, 1980 to 2022.</figcaption></figure>
+  <figure><a href="figures/sesr_trends.jpg"><img loading="lazy" src="figures/thumb/sesr_trends.jpg" alt="Trends"></a><figcaption><b>Trends</b><br>Theil-Sen decadal trend in frequency and duration; stippling marks Mann-Kendall p &lt; 0.05.</figcaption></figure>
+  <figure><a href="figures/sesr_growing_season.jpg"><img loading="lazy" src="figures/thumb/sesr_growing_season.jpg" alt="Growing season"></a><figcaption><b>Growing season</b><br>April to October in the northern hemisphere, October to April in the southern.</figcaption></figure>
+  <figure><a href="figures/sesr_timeseries_zonal.jpg"><img loading="lazy" src="figures/thumb/sesr_timeseries_zonal.jpg" alt="Zonal record"></a><figcaption><b>Zonal record</b><br>Global and zonal annual event counts across the record.</figcaption></figure>
+  <figure><a href="figures/sesr_regions.jpg"><img loading="lazy" src="figures/thumb/sesr_regions.jpg" alt="Regions"></a><figcaption><b>Regions</b><br>Annual counts and fitted trends for ten regions.</figcaption></figure>
+</div>
+</section>
+<section>
+<h2>SMVI</h2>
+<p class="sub">Soil Moisture Volatility Index</p>
+<div class="gal">
+  <figure><a href="figures/smvi_climatology.jpg"><img loading="lazy" src="figures/thumb/smvi_climatology.jpg" alt="Climatology"></a><figcaption><b>Climatology</b><br>Mean flash droughts per year and mean event duration, 1980 to 2022.</figcaption></figure>
+  <figure><a href="figures/smvi_trends.jpg"><img loading="lazy" src="figures/thumb/smvi_trends.jpg" alt="Trends"></a><figcaption><b>Trends</b><br>Theil-Sen decadal trend in frequency and duration; stippling marks Mann-Kendall p &lt; 0.05.</figcaption></figure>
+  <figure><a href="figures/smvi_growing_season.jpg"><img loading="lazy" src="figures/thumb/smvi_growing_season.jpg" alt="Growing season"></a><figcaption><b>Growing season</b><br>April to October in the northern hemisphere, October to April in the southern.</figcaption></figure>
+  <figure><a href="figures/smvi_timeseries_zonal.jpg"><img loading="lazy" src="figures/thumb/smvi_timeseries_zonal.jpg" alt="Zonal record"></a><figcaption><b>Zonal record</b><br>Global and zonal annual event counts across the record.</figcaption></figure>
+  <figure><a href="figures/smvi_regions.jpg"><img loading="lazy" src="figures/thumb/smvi_regions.jpg" alt="Regions"></a><figcaption><b>Regions</b><br>Annual counts and fitted trends for ten regions.</figcaption></figure>
+</div>
+</section>
+<section>
+<h2>SMPD</h2>
+<p class="sub">Soil Moisture Percentile Decline</p>
+<div class="gal">
+  <figure><a href="figures/smpd_climatology.jpg"><img loading="lazy" src="figures/thumb/smpd_climatology.jpg" alt="Climatology"></a><figcaption><b>Climatology</b><br>Mean flash droughts per year and mean event duration, 1980 to 2022.</figcaption></figure>
+  <figure><a href="figures/smpd_trends.jpg"><img loading="lazy" src="figures/thumb/smpd_trends.jpg" alt="Trends"></a><figcaption><b>Trends</b><br>Theil-Sen decadal trend in frequency and duration; stippling marks Mann-Kendall p &lt; 0.05.</figcaption></figure>
+  <figure><a href="figures/smpd_growing_season.jpg"><img loading="lazy" src="figures/thumb/smpd_growing_season.jpg" alt="Growing season"></a><figcaption><b>Growing season</b><br>April to October in the northern hemisphere, October to April in the southern.</figcaption></figure>
+  <figure><a href="figures/smpd_timeseries_zonal.jpg"><img loading="lazy" src="figures/thumb/smpd_timeseries_zonal.jpg" alt="Zonal record"></a><figcaption><b>Zonal record</b><br>Global and zonal annual event counts across the record.</figcaption></figure>
+  <figure><a href="figures/smpd_regions.jpg"><img loading="lazy" src="figures/thumb/smpd_regions.jpg" alt="Regions"></a><figcaption><b>Regions</b><br>Annual counts and fitted trends for ten regions.</figcaption></figure>
+</div>
+</section>
+<section>
+<h2>FD-RZSM</h2>
+<p class="sub">Root-zone soil moisture flash drought</p>
+<div class="gal">
+  <figure><a href="figures/fd_rzsm_climatology.jpg"><img loading="lazy" src="figures/thumb/fd_rzsm_climatology.jpg" alt="Climatology"></a><figcaption><b>Climatology</b><br>Mean flash droughts per year and mean event duration, 1980 to 2022.</figcaption></figure>
+  <figure><a href="figures/fd_rzsm_trends.jpg"><img loading="lazy" src="figures/thumb/fd_rzsm_trends.jpg" alt="Trends"></a><figcaption><b>Trends</b><br>Theil-Sen decadal trend in frequency and duration; stippling marks Mann-Kendall p &lt; 0.05.</figcaption></figure>
+  <figure><a href="figures/fd_rzsm_growing_season.jpg"><img loading="lazy" src="figures/thumb/fd_rzsm_growing_season.jpg" alt="Growing season"></a><figcaption><b>Growing season</b><br>April to October in the northern hemisphere, October to April in the southern.</figcaption></figure>
+  <figure><a href="figures/fd_rzsm_timeseries_zonal.jpg"><img loading="lazy" src="figures/thumb/fd_rzsm_timeseries_zonal.jpg" alt="Zonal record"></a><figcaption><b>Zonal record</b><br>Global and zonal annual event counts across the record.</figcaption></figure>
+  <figure><a href="figures/fd_rzsm_regions.jpg"><img loading="lazy" src="figures/thumb/fd_rzsm_regions.jpg" alt="Regions"></a><figcaption><b>Regions</b><br>Annual counts and fitted trends for ten regions.</figcaption></figure>
+</div>
+</section>
+<footer>Generated with FlashCAT. Developed by Kumar P Tripathy, Oak Ridge National Laboratory.</footer>
+</div></body></html>

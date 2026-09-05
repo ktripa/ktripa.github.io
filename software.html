@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Software</title>
+<meta name="description" content="Open-source scientific software by Kumar Puran Tripathy, including FlashCAT for flash drought computation and analysis.">
+<link rel="stylesheet" href="assets/site.css">
+</head><body>
+<nav><div class="wrap wide">
+  <a class="me" href="index.html">Kumar Puran Tripathy</a>
+  <a href="index.html">Bio</a><a href="research.html">Research</a>
+  <a href="publications.html">Publications</a><a href="software.html" class="on">Software</a>
+</div></nav>
+
+<div class="wrap">
+<header class="page">
+  <h1>Software</h1>
+  <p>Research tools I build and maintain. The intent is the same in each case: make an
+  analysis that normally lives in one person's scripts into something a community can run,
+  check, and extend.</p>
+</header>
+
+<section>
+  <div class="soft">
+    <h3>FlashCAT</h3>
+    <p class="kicker">Flash drought Computation and Analytics Toolkit &middot; Python</p>
+    <p>Six flash drought indices, three classical drought indices, and four
+    evapotranspiration estimators behind a single interface that accepts a NumPy array, a
+    pandas Series, a single-column CSV, or gridded NetCDF, and returns the same type it was
+    given. Detection follows each method's published multi-criteria rule and returns event
+    tables on one common schema, so indices can be compared without reimplementing any of
+    them. Everything is vectorized and NaN-safe, and the test suite covers the numerics
+    against the source papers.</p>
+    <div class="links">
+      <a href="flashcat/">Global explorer</a>
+      <a href="flashcat-figures.html">Global figures</a>
+      <a href="flashcat/docs/">Documentation</a>
+      <a href="https://github.com/ktripa/flashcat">GitHub</a>
+    </div>
+  </div>
+
+  <a href="flashcat/"><img class="shot" src="assets/flashcat-explorer.jpg"
+     alt="FlashCAT global flash drought explorer"></a>
+  <p class="cap">The explorer maps each index at 0.25 degrees and plots the annual record
+  for any land cell. <a href="flashcat/">Open it</a>.</p>
+
+  <h3>Global results</h3>
+  <p>Running all six indices over GLEAM v3.8a from 1980 to 2022 gives a per-cell,
+  per-year record of flash drought frequency and duration, for the calendar year and for
+  the growing season. A selection is below;
+  <a href="flashcat-figures.html">the full set is here</a>.</p>
+  <div class="gal">
+  <figure><a href="figures/eddi_climatology.jpg"><img loading="lazy" src="figures/thumb/eddi_climatology.jpg" alt="EDDI-14 climatology"></a><figcaption><b>EDDI-14 climatology</b><br>Mean events per year and mean duration, 1980 to 2022.</figcaption></figure>
+  <figure><a href="figures/eddi_trends.jpg"><img loading="lazy" src="figures/thumb/eddi_trends.jpg" alt="EDDI-14 trends"></a><figcaption><b>EDDI-14 trends</b><br>Decadal Theil-Sen trend in frequency and duration.</figcaption></figure>
+  <figure><a href="figures/regions_index_comparison.jpg"><img loading="lazy" src="figures/thumb/regions_index_comparison.jpg" alt="Regions across indices"></a><figcaption><b>Regions across indices</b><br>Ten regions, all six indices, annual counts and fitted trends.</figcaption></figure>
+  </div>
+</section>
+
+<section class="minor">
+  <h2>Other tools</h2>
+  <h3>Physics-Guided Transformer</h3>
+  <p>A transformer for meteorological drought forecasting that carries physical constraints
+  in its loss, regularizing toward the piecewise-linear relationship between soil moisture
+  and surface energy fluxes and training separately across evaporative regimes.
+  <a href="https://github.com/ktripa/Physics-Guided-Transformer-Model/tree/main">GitHub</a></p>
+
+  <h3>drought-indices-python</h3>
+  <p>An earlier library for drought and heatwave indices, with parametric and
+  non-parametric standardization and event characterization.
+  <a href="https://pypi.org/project/drought-indices-python/">PyPI</a></p>
+
+  <h3>In progress</h3>
+  <p class="dim">Dataset and model-workflow tools built with agentic AI, along the lines
+  described under <a href="research.html">research</a>.</p>
+</section>
+</div>
+<footer><div class="wrap">
+  Oak Ridge, Tennessee.
+  <a href="mailto:tripathypuranbdk@gmail.com">tripathypuranbdk@gmail.com</a>
+</div></footer>
+</body></html>

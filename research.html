@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research</title>
+<meta name="description" content="Research on hydroclimatic extremes, watershed modeling, deep learning for hydrology, and agentic AI for scientific software.">
+<link rel="stylesheet" href="assets/site.css">
+</head><body>
+<nav><div class="wrap wide">
+  <a class="me" href="index.html">Kumar Puran Tripathy</a>
+  <a href="index.html">Bio</a><a href="research.html" class="on">Research</a>
+  <a href="publications.html">Publications</a><a href="software.html">Software</a>
+</div></nav>
+
+<div class="wrap">
+<header class="page">
+  <h1>Research</h1>
+  <p>How droughts and heatwaves form, persist, and compound, and how far machine learning
+  can be pushed to explain them rather than only predict them.</p>
+</header>
+
+<section>
+  <h2>Hydroclimatic extremes</h2>
+  <p>Drought and heat rarely arrive separately. When soil dries, the energy that would have
+  gone into evaporation goes into heating the air instead, and the two feed each other. My
+  work quantifies that coupling: how often compound drought and heatwave events occur, how
+  their high-end risk shifts under warming, and how far in advance soil moisture anomalies
+  telegraph the heat that follows. A related thread is flash drought, where the interest is
+  less in how dry it gets than in how fast, which turns out to demand a different class of
+  index and a different detection rule.</p>
+
+  <h2>Watershed and hydrologic modeling</h2>
+  <p>Process-based terrestrial models are accurate and slow, which limits the questions you
+  can afford to ask of them. I build AI surrogates and differentiable parameterizations that
+  keep the physics where it matters and learn the rest, so that calibration, uncertainty
+  quantification, and long ensembles become tractable. The same machinery lets you
+  interrogate land-atmosphere feedbacks through surface and root-zone soil moisture at
+  resolutions a full simulation could not reach.</p>
+
+  <h2>Deep learning and explainable AI</h2>
+  <p>A network that predicts streamflow well but cannot say why is of limited scientific
+  use. I work with transformers, LSTMs, and graph networks for hydrologic prediction, and
+  then apply integrated gradients, counterfactual perturbation, and physics-guided
+  regularization to recover the mechanism the model has learned. When the recovered
+  mechanism matches known process, the model earns some trust; when it does not, that
+  disagreement is usually the interesting part.</p>
+
+  <h2>Agentic AI and scientific software</h2>
+  <p>Large language models and agentic workflows are changing how research code gets
+  written, tested, and reproduced. I am interested in the practical end of this: pipelines
+  that document their own assumptions, toolkits that a community can actually adopt, and
+  data products that are auditable rather than merely available. FlashCAT is the first of
+  these; dataset and model-workflow tools are next.</p>
+
+  <h3>Methods and tools</h3>
+  <p class="small dim">Extreme value theory, copulas, causal inference and attribution,
+  Bayesian hierarchical models, remote sensing and reanalysis products, high-performance
+  computing, PyTorch, and the scientific Python stack.</p>
+</section>
+</div>
+
+<footer><div class="wrap">
+  Oak Ridge, Tennessee.
+  <a href="mailto:tripathypuranbdk@gmail.com">tripathypuranbdk@gmail.com</a>
+</div></footer>
+</body></html>
