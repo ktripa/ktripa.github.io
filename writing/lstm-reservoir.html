@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What an LSTM remembers about rain</title>
+<meta name="description" content="Strip an LSTM cell down and you find a linear reservoir. Give its gates a thermometer and it learns a snowpack. An interactive explainer.">
+<meta property="og:title" content="What an LSTM remembers about rain">
+<meta property="og:description" content="An LSTM cell with frozen gates is a linear reservoir. Interactive figures.">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/post.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+</head><body>
+<nav><div class="wrap wide">
+  <a class="me" href="../index.html">Kumar Puran Tripathy</a>
+  <a href="../index.html">Bio</a><a href="../research.html">Research</a><a href="../publications.html">Publications</a><a href="../software.html">Software</a><a href="../writing/" class="on">Writing</a>
+</div></nav>
+
+<article class="post">
+<header class="post-head">
+  <div class="eyebrow">Deep learning &middot; Hydrology</div>
+  <h1>What an LSTM remembers about rain</h1>
+  <p class="dek">Strip an LSTM cell down to its bones and you find a linear reservoir, the
+  oldest model in hydrology. Let its gates read a thermometer and it starts building a
+  snowpack.</p>
+  <div class="byline"><img src="../assets/photo.jpg" alt=""><div><b>Kumar Puran Tripathy</b>October 2026</div></div>
+</header>
+
+<p>Around 2018 something slightly embarrassing happened to my field. A generic sequence
+model from machine learning, the long short-term memory network, was trained on a few
+hundred catchments and predicted daily streamflow better than hydrological models that
+people had spent careers calibrating<span class="mnote">Kratzert et al. (2018, 2019). The
+second paper trained one LSTM across 531 US catchments and beat
+catchment-by-catchment calibrated conceptual models.</span>. The LSTM did not know that
+water flows downhill. It did not know about soil, snow or groundwater. It just read
+rainfall and temperature, one day at a time, and output a number.</p>
+
+<p>The usual explanation is "the network learned the physics". That is true and also not
+very satisfying. This note tries to show <i>what</i> it learned by doing the opposite of
+training: freezing the network until it becomes something we already understand.</p>
+
+<h2>The cell, written out</h2>
+<p>An LSTM carries two things from one step to the next: a hidden state $h_t$ and a
+<span class="key">cell state</span> $c_t$. Four small layers, each a linear map followed
+by a squashing function, decide how they change when a new input $x_t$ arrives:</p>
+
+$$\begin{aligned}
+f_t &= \sigma(W_f[h_{t-1},x_t]+b_f) && \text{forget gate}\\
+i_t &= \sigma(W_i[h_{t-1},x_t]+b_i) && \text{input gate}\\
+g_t &= \tanh(W_g[h_{t-1},x_t]+b_g) && \text{candidate}\\
+o_t &= \sigma(W_o[h_{t-1},x_t]+b_o) && \text{output gate}\\[4pt]
+c_t &= f_t \odot c_{t-1} + i_t \odot g_t\\
+h_t &= o_t \odot \tanh(c_t)
+\end{aligned}$$
+
+<p>The line that matters is the second to last. The cell state is updated by
+<i>multiplying</i> the old value by something between 0 and 1 and <i>adding</i> something
+new. Nothing else touches it. That additive path is why LSTMs can carry information over
+hundreds of steps without the gradient vanishing, and it is also exactly the shape of a
+water balance.</p>
+
+<h2>Freeze the gates</h2>
+<p>Suppose the gates stop depending on the input. The forget gate is a constant $f$, the
+input gate a constant $i$, and the candidate just passes rainfall through, $g_t = P_t$.
+The cell update collapses to</p>
+
+$$c_t = f\,c_{t-1} + i\,P_t .$$
+
+<p>Now take the textbook linear reservoir: a bucket whose outflow is proportional to its
+storage, $Q = S/k$. A daily water balance gives</p>
+
+$$S_t = S_{t-1} + P_t - \frac{S_{t-1}}{k} = \Big(1-\frac{1}{k}\Big)S_{t-1} + P_t .$$
+
+<p>Same equation. The forget gate is $1-1/k$, the fraction of storage the bucket keeps
+each day. A forget gate of 0.9 is a reservoir with a ten-day residence time; 0.99 is a
+hundred days, the slow groundwater end of a hydrograph. Play with it below. Click the rain
+panel to add or remove storms.</p>
+
+<figure class="fig breakout"><div class="panel">
+  <div class="controls">
+    <label>forget gate <i>f</i> <input type="range" id="f1" min="0.5" max="0.995" step="0.005" value="0.9"><output id="f1o"></output></label>
+    <label>input gate <i>i</i> <input type="range" id="i1" min="0" max="1" step="0.05" value="1"><output id="i1o"></output></label>
+    <span class="btns"><button class="btn" id="clr1">Clear storms</button><button class="btn" id="rst1">Reset</button></span>
+  </div>
+  <canvas id="rain1" style="cursor:pointer"></canvas>
+  <canvas id="cell1"></canvas>
+  <div class="legend"><span><i style="background:#3d5a80"></i>rainfall $P_t$ (click to edit)</span>
+    <span><i style="background:#1f6f6b"></i>cell state $c_t$ (storage)</span>
+    <span><i style="background:#b1471a"></i>leak $(1-f)\,c_{t-1}$ (streamflow)</span></div>
+  <div class="readout" id="read1"></div>
+</div>
+<figcaption><b>Figure 1.</b> A single LSTM cell with frozen gates. Push <i>f</i> toward 1 and
+the cell remembers a storm for months; push it down and it forgets in days. The orange
+curve is what drains out of the cell each day, and it has the shape every hydrologist
+recognizes: a sharp rise and an exponential recession.</figcaption>
+</figure>
+
+<p>The <span class="key">memory timescale</span> falls straight out of the algebra. An
+impulse decays as $f^t$, so the e-folding time is $\tau = -1/\ln f$. For $f$ close to one
+this is almost exactly the reservoir constant $k = 1/(1-f)$. A trained network with a few
+hundred cells is, at minimum, a bank of reservoirs with different residence times, and
+gradient descent picks the ones the river needs.</p>
+
+<span class="mnote">The analogy is not perfect. A real LSTM output is
+$o_t\tanh(c_t)$, not the leak $(1-f)c_{t-1}$, so mass leaves the cell through one door and
+is reported through another. The Mass-Conserving LSTM of Hoedt et al. (2021) closes that
+gap by construction.</span>
+
+<h2>Now let the gates look at the weather</h2>
+<p>Frozen gates give you a linear model, and rivers are not linear. The interesting part
+starts when the gates depend on the input again. Snow is the cleanest example.</p>
+
+<p>Precipitation that falls below freezing does not run off. It sits on the ground,
+sometimes for months, then leaves in a pulse when it warms up. In LSTM terms that is two
+gates keyed to temperature: an input gate that opens when it is cold, and a forget gate
+that drops below one when it is warm.</p>
+
+$$i_t = \sigma(-s\,T_t), \qquad f_t = 1 - m\,\sigma(s\,T_t)$$
+
+<p>Here $s$ is how sharply the gate switches around 0&deg;C and $m$ is a melt rate.
+Anything not let into the snow cell goes straight to a second, ordinary reservoir that
+stands in for soil and groundwater, and the melt from the snow cell drains into it as well.
+That is a two-cell LSTM with hand-set weights, simulated below over one water year starting
+1 October.</p>
+
+<figure class="fig breakout"><div class="panel">
+  <div class="controls">
+    <label>warming &Delta;T <input type="range" id="dT" min="0" max="5" step="0.5" value="0"><output id="dTo"></output></label>
+    <label>gate sharpness <i>s</i> <input type="range" id="sh" min="0.2" max="5" step="0.1" value="1.5"><output id="sho"></output></label>
+  </div>
+  <canvas id="temp2"></canvas>
+  <canvas id="snow2"></canvas>
+  <canvas id="flow2"></canvas>
+  <div class="legend"><span><i style="background:#22242b"></i>air temperature</span>
+    <span><i style="background:#1f6f6b"></i>snow cell $c^{\,\mathrm{snow}}_t$</span>
+    <span><i style="background:#b1471a"></i>streamflow</span>
+    <span><i style="background:#c9c3b8"></i>same cell, no warming</span></div>
+  <div class="readout" id="read2"></div>
+</div>
+<figcaption><b>Figure 2.</b> Two LSTM cells with temperature-dependent gates. The snow cell
+fills through winter and empties in spring, shifting streamflow months after the
+precipitation fell. Slide the warming up: the snowpack shrinks, more precipitation arrives
+as rain, and the flow peak moves earlier. Grey lines are the unwarmed run for
+comparison.</figcaption>
+</figure>
+
+<p>Two things are worth noticing. First, as the sharpness $s$ grows the sigmoid becomes a
+step, and the gate turns into the rain/snow threshold used in degree-day snow models. The
+LSTM contains the classical model as a limiting case; it is just allowed to be smoother
+about it. Second, nobody told the network about snow. In a trained model these gates come
+from data, and when Kratzert and colleagues looked inside a trained rainfall-runoff LSTM
+they found a cell whose state rose through winter and fell in spring, tracking snow
+storage without ever being shown a snow measurement. Lees et al. (2022) later probed
+trained networks systematically and found cell states that linearly encode soil moisture
+and snow.</p>
+
+<h2>Why this matters beyond rivers</h2>
+<p>The lesson I take from this is about <span class="key">inductive bias</span>, not
+hydrology. An architecture works when its default behavior already resembles the system
+it models. The LSTM cell state is a leaky integrator with learned, input-dependent
+leaks, and a great many physical systems are leaky integrators: soil moisture, heat
+content of a mixed layer, fuel dryness before a fire, a reservoir behind a dam.</p>
+
+<p>It also tells you where to look when you want an explanation. Instead of asking
+"which input mattered", which is what most attribution methods answer, you can ask
+"what does this cell store, and on what timescale does it forget". In my own fire weather
+work the antecedent branch is an LSTM over twelve weeks of soil moisture and vegetation,
+and the attention weights over those weeks are the explanation: they say how far back the
+landscape's memory reaches. That is a question a hydrologist would have asked anyway. The
+network just answers it from data.</p>
+
+<hr>
+<h3>References</h3>
+<ol class="refs">
+  <li>Hochreiter, S. and Schmidhuber, J. (1997). Long short-term memory. <i>Neural Computation</i>, 9(8), 1735&ndash;1780.</li>
+  <li>Kratzert, F., Klotz, D., Brenner, C., Schulz, K. and Herrnegger, M. (2018). Rainfall&ndash;runoff modelling using Long Short-Term Memory (LSTM) networks. <i>Hydrology and Earth System Sciences</i>, 22, 6005&ndash;6022.</li>
+  <li>Kratzert, F. et al. (2019). Towards learning universal, regional, and local hydrological behaviors via machine learning applied to large-sample datasets. <i>Hydrology and Earth System Sciences</i>, 23, 5089&ndash;5110.</li>
+  <li>Hoedt, P.-J. et al. (2021). MC-LSTM: Mass-conserving LSTM. <i>Proceedings of the 38th International Conference on Machine Learning</i>.</li>
+  <li>Lees, T. et al. (2022). Hydrological concept formation inside long short-term memory (LSTM) networks. <i>Hydrology and Earth System Sciences</i>, 26, 3079&ndash;3101.</li>
+  <li>Tripathy, K. P. and Mishra, A. K. (2024). Deep learning in hydrology and water resources disciplines: concepts, methods, applications, and research directions. <i>Journal of Hydrology</i>.</li>
+</ol>
+
+<div class="post-foot">All figures are computed live in your browser from the equations on
+this page; there is no pretrained model behind them.
+<div class="next" id="next"></div></div>
+</article>
+
+<footer><div class="wrap">
+  Oak Ridge, Tennessee.
+  <a href="mailto:tripathypuranbdk@gmail.com">tripathypuranbdk@gmail.com</a>
+</div></footer>
+
+<script src="../assets/js/posts.js"></script>
+<script src="../assets/js/plot.js"></script>
+<script>
+renderNext(document.getElementById('next'), 'lstm-reservoir');
+(function () {
+  var K = Plot.COL, $ = function (id) { return document.getElementById(id); };
+
+  // Figure 1: frozen-gate cell as a linear reservoir.
+  var N = 120, DEF = { 6: 30, 7: 14, 24: 48, 44: 22, 45: 26, 46: 10, 70: 52, 84: 16, 85: 8 };
+  var rain;
+  function resetRain() { rain = new Array(N).fill(0); for (var d in DEF) rain[d] = DEF[d]; }
+  resetRain();
+  var cs, qs;
+  function sim1() {
+    var f = +$('f1').value, i = +$('i1').value, c = 0; cs = []; qs = [];
+    for (var t = 0; t < N; t++) { var q = (1 - f) * c; c = f * c + i * rain[t]; cs.push(c); qs.push(q); }
+    $('f1o').textContent = f.toFixed(3); $('i1o').textContent = i.toFixed(2);
+    var tau = -1 / Math.log(f), half = Math.log(.5) / Math.log(f), k = 1 / (1 - f);
+    $('read1').innerHTML = 'memory e-folding time &tau; = &minus;1/ln f = <b>' + tau.toFixed(1) + ' days</b> &nbsp;&middot;&nbsp; half-life = <b>' +
+      half.toFixed(1) + ' days</b> &nbsp;&middot;&nbsp; equivalent reservoir constant k = 1/(1&minus;f) = <b>' + k.toFixed(1) + ' days</b>';
+  }
+  sim1();
+  var days = Array.from({ length: N }, function (_, t) { return t; });
+  var pr = new Plot($('rain1'), { aspect: .14, minH: 70, xlim: [-1, N], ylim: [60, 0], margin: { b: 6, t: 6 }, xticks: [], yticks: [0, 30, 60], ylabel: 'mm' }, function (p) {
+    p.frame(); p.bars(days, rain, { w: Math.max(2, p.W / N * .62), color: K.slate, base: 0 });
+  });
+  var pc = new Plot($('cell1'), { aspect: .34, minH: 180, xlim: [-1, N], ylim: [0, 100], xlabel: 'day', ylabel: 'storage' }, function (p) {
+    var mx = Math.max.apply(null, cs), mq = Math.max.apply(null, qs);
+    p.o.ylim = [0, Math.max(20, mx * 1.12)];
+    p.frame(); p.clip(true);
+    p.area(days, cs, 0, { color: K.teal, alpha: .14 });
+    p.line(days, cs, { color: K.teal, width: 2 });
+    var sc = mq > 0 ? (mx * .9) / mq : 1;
+    p.line(days, qs.map(function (q) { return q * sc; }), { color: K.acc, width: 2.4 });
+    p.clip(false);
+    p.text(N - 2, mx * 1.05, 'streamflow scaled ×' + sc.toFixed(1), { align: 'right', color: K.acc, size: 11.5, halo: 1 });
+  });
+  function up1() { sim1(); pr.redraw(); pc.redraw(); }
+  ['f1', 'i1'].forEach(function (id) { $(id).addEventListener('input', up1); });
+  $('clr1').onclick = function () { rain.fill(0); up1(); };
+  $('rst1').onclick = function () { resetRain(); $('f1').value = .9; $('i1').value = 1; up1(); };
+  $('rain1').addEventListener('click', function (e) {
+    var r = this.getBoundingClientRect(), d = Math.round(pr.invX(e.clientX - r.left));
+    if (d < 0 || d >= N) return;
+    rain[d] = rain[d] === 0 ? 25 : rain[d] < 40 ? 50 : 0; up1();
+  });
+  sim1(); pr.redraw(); pc.redraw();
+
+  // Figure 2: temperature-gated snow cell feeding a soil cell, one water year from 1 Oct.
+  var Y = 365, seed = 42;
+  function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+  var Tbase = [], P = [], noise = 0;
+  for (var d = 0; d < Y; d++) {
+    noise = .8 * noise + (rnd() - .5) * 3.2;
+    Tbase.push(5 - 11 * Math.cos(2 * Math.PI * (d - 107) / Y) + noise);
+    P.push(rnd() < .3 ? -Math.log(1 - rnd()) * 7 : 0);
+  }
+  var sig = function (z) { return 1 / (1 + Math.exp(-z)); };
+  function sim2(dT, s) {
+    var c1 = 0, c2 = 40, out = { T: [], snow: [], q: [], snowIn: 0, tot: 0 };
+    for (var d = 0; d < Y; d++) {
+      var T = Tbase[d] + dT, cold = sig(-s * T), warm = 1 - cold, f1 = 1 - .14 * sig(s * T);
+      var melt = (1 - f1) * c1, q = .05 * c2;
+      c1 = f1 * c1 + cold * P[d];
+      c2 = .95 * c2 + warm * P[d] + melt;
+      out.T.push(T); out.snow.push(c1); out.q.push(q); out.snowIn += cold * P[d]; out.tot += P[d];
+    }
+    return out;
+  }
+  var yd = Array.from({ length: Y }, function (_, t) { return t; });
+  var MON = ['Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep'];
+  var mt = [0, 31, 61, 92, 123, 151, 182, 212, 243, 273, 304, 335];
+  function dateOf(d) { for (var k = 11; k >= 0; k--) if (d >= mt[k]) return MON[k] + ' ' + (d - mt[k] + 1); }
+  var mfmt = function (v) { var k = mt.indexOf(v); return k < 0 ? '' : MON[k]; };
+  var A, B;
+  var pt = new Plot($('temp2'), { aspect: .17, minH: 90, xlim: [0, Y], ylim: [-15, 30], xticks: mt, xfmt: function () { return ''; }, yticks: [-10, 0, 10, 20], ylabel: '°C', margin: { b: 8 } }, function (p) {
+    if (!A) return; p.frame(); p.line([0, Y], [0, 0], { color: K.dim, width: 1, dash: [4, 4] });
+    p.line(yd, B.T, { color: '#c9c3b8', width: 1.2 }); p.line(yd, A.T, { color: K.ink, width: 1.4 });
+  });
+  var ps = new Plot($('snow2'), { aspect: .2, minH: 110, xlim: [0, Y], ylim: [0, 400], xticks: mt, xfmt: function () { return ''; }, ylabel: 'snow', margin: { b: 8 } }, function (p) {
+    if (!A) return; p.o.ylim = [0, Math.max(50, Math.max.apply(null, B.snow) * 1.1)];
+    p.frame(); p.line(yd, B.snow, { color: '#c9c3b8', width: 1.6 });
+    p.area(yd, A.snow, 0, { color: K.teal, alpha: .18 }); p.line(yd, A.snow, { color: K.teal, width: 2 });
+  });
+  var pf = new Plot($('flow2'), { aspect: .22, minH: 120, xlim: [0, Y], ylim: [0, 20], xticks: mt, xfmt: mfmt, ylabel: 'flow' }, function (p) {
+    if (!A) return; p.o.ylim = [0, Math.max.apply(null, B.q.concat(A.q)) * 1.12];
+    p.frame(); p.line(yd, B.q, { color: '#c9c3b8', width: 1.6 }); p.line(yd, A.q, { color: K.acc, width: 2.2 });
+  });
+  function argmax(a) { var j = 0; for (var k = 1; k < a.length; k++) if (a[k] > a[j]) j = k; return j; }
+  function up2() {
+    var dT = +$('dT').value, s = +$('sh').value;
+    $('dTo').textContent = '+' + dT.toFixed(1) + ' °C'; $('sho').textContent = s.toFixed(1);
+    A = sim2(dT, s); B = sim2(0, s);
+    var pa = argmax(A.snow), pb = argmax(B.snow), qa = argmax(A.q), qb = argmax(B.q);
+    $('read2').innerHTML = 'precipitation entering the snow cell: <b>' + Math.round(100 * A.snowIn / A.tot) + '%</b> (was ' + Math.round(100 * B.snowIn / B.tot) + '%)' +
+      ' &nbsp;&middot;&nbsp; peak snow storage: <b>' + Math.round(A.snow[pa]) + '</b> (was ' + Math.round(B.snow[pb]) + ')' +
+      ' &nbsp;&middot;&nbsp; peak flow on <b>' + dateOf(qa) + '</b> (was ' + dateOf(qb) + ')';
+    pt.redraw(); ps.redraw(); pf.redraw();
+  }
+  ['dT', 'sh'].forEach(function (id) { $(id).addEventListener('input', up2); });
+  up2();
+})();
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</body></html>

@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where the compute should go</title>
+<meta name="description" content="Compute-optimal scaling laws, interactively: how to split a FLOP budget between model size and data, and why scientific foundation models hit a data wall first.">
+<meta property="og:title" content="Where the compute should go">
+<meta property="og:description" content="Compute-optimal scaling, one slider at a time.">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/post.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+</head><body>
+<nav><div class="wrap wide">
+  <a class="me" href="../index.html">Kumar Puran Tripathy</a>
+  <a href="../index.html">Bio</a><a href="../research.html">Research</a><a href="../publications.html">Publications</a><a href="../software.html">Software</a><a href="../writing/" class="on">Writing</a>
+</div></nav>
+
+<article class="post">
+<header class="post-head">
+  <div class="eyebrow">Foundation models</div>
+  <h1>Where the compute should go</h1>
+  <p class="dek">A fixed FLOP budget and two knobs: how big the model is and how much data it
+  sees. The best split slides along a valley, and that valley explains why scientific
+  foundation models run out of data long before they run out of compute.</p>
+  <div class="byline"><img src="../assets/photo.jpg" alt=""><div><b>Kumar Puran Tripathy</b>October 2026</div></div>
+</header>
+
+<p>Training a large model is mostly an exercise in budgeting. You are given an allocation
+on a machine, which is a number of floating point operations, and you have to decide how to
+spend it. A transformer costs roughly six FLOPs per parameter per training token, two for
+the forward pass and four for the backward<span class="mnote">The $6ND$ rule ignores
+attention over long contexts and anything outside the matrix multiplies. It is good to a
+few tens of percent for standard transformers, which is plenty for budgeting.</span>, so
+the budget is</p>
+
+$$C \approx 6\,N\,D,$$
+
+<p>where $N$ is the number of parameters and $D$ the number of tokens seen. Fix $C$ and you
+have one free choice. A huge model on a little data, or a small model on a lot of data, or
+something in between. Which one gives the lowest loss?</p>
+
+<h2>A loss surface with three terms</h2>
+<p>Hoffmann and colleagues answered this empirically in 2022 by training hundreds of models
+and fitting a surprisingly simple surface to their final losses:</p>
+
+$$L(N,D) = E + \frac{A}{N^{\alpha}} + \frac{B}{D^{\beta}}.$$
+
+<p>Each term has a reading. $E$ is the <span class="key">irreducible loss</span>, the
+entropy of the data itself, which no model can beat. $A/N^\alpha$ is what you lose by
+having a finite model, and $B/D^\beta$ what you lose by having seen finite data. Both
+shrink as power laws, so every tenfold increase buys a fixed fraction of the remaining
+gap and never more.</p>
+
+<p>Substitute $D = C/6N$ and minimize over $N$. The optimum has a closed form:</p>
+
+$$N_{\text{opt}} \propto C^{\,\beta/(\alpha+\beta)}, \qquad D_{\text{opt}} \propto C^{\,\alpha/(\alpha+\beta)}.$$
+
+<p>When $\alpha \approx \beta$, both exponents are close to one half. Ten times more compute
+should go roughly into three times more parameters <i>and</i> three times more data, not
+into a ten-times-bigger model. That was the headline of the Chinchilla paper, and it
+overturned the earlier habit of growing models much faster than datasets.</p>
+
+<figure class="fig breakout"><div class="panel">
+  <div class="controls">
+    <label>budget <i>C</i> <input type="range" id="cC" min="18" max="25" step="0.1" value="23.8"><output id="cCo"></output></label>
+    <label>your model <i>N</i> <input type="range" id="cN" min="7" max="12" step="0.05" value="11.24"><output id="cNo"></output></label>
+    <span class="btns" id="fitbtns"><button class="btn on" data-fit="b">Besiroglu et al. 2024 fit</button><button class="btn" data-fit="h">Hoffmann et al. 2022 fit</button></span>
+  </div>
+  <canvas id="iso"></canvas>
+  <div class="legend"><span><i style="background:#b1471a"></i>loss along your budget</span>
+    <span><i style="background:#d8d1c4"></i>other budgets, one per decade</span>
+    <span><i style="background:#22242b"></i>compute-optimal frontier</span>
+    <span><i style="background:#1f6f6b"></i>your choice</span></div>
+  <div class="readout" id="isoread"></div>
+</div>
+<figcaption><b>Figure 1.</b> IsoFLOP curves. Each curve holds compute fixed and trades
+parameters for tokens: too small a model underfits, too large a model sees too little data.
+The minima trace the compute-optimal frontier. Drag <i>N</i> off the optimum and the readout
+tells you how much of your budget the detour wasted. The default budget is roughly what
+Chinchilla itself used.</figcaption>
+</figure>
+
+<p>There is a twist in the history that is worth knowing. Hoffmann et al. estimated the
+optimum three different ways. Two of them agreed on about twenty tokens per parameter, which
+became the famous rule of thumb. The third, the parametric fit above, implied something
+closer to seventy. Besiroglu and colleagues reconstructed the data from the paper's figures,
+refit the surface and found the original fit was off; their refit lands back near twenty.
+The toggle switches between the two so you can see how much a few digits in $\beta$ move
+the recommendation.</p>
+
+<span class="mnote">The constants here come from language models trained on web text.
+The <i>form</i> of the law transfers well across domains; the numbers do not. Anyone
+building a model for a new modality has to fit their own.</span>
+
+<h2>The data wall</h2>
+<p>The frontier assumes data is free: if the optimum asks for three trillion tokens, you go
+and get them. In many fields you cannot. When the unique data runs out you either stop
+growing $D$ or start repeating it, and repeated data is worth less each time.</p>
+
+<p>Muennighoff et al. measured how much less. Their fit treats $R$ repetitions of $U$ unique
+tokens as an <span class="key">effective</span> dataset</p>
+
+$$D' = U + U R^{*}\left(1 - e^{-R/R^{*}}\right), \qquad R^{*} \approx 15.4 .$$
+
+<p>For a few epochs this is nearly as good as fresh data. But it saturates: as $R\to\infty$,
+$D'\to U(1+R^{*})$. No amount of repetition makes a dataset worth more than about sixteen
+times its unique size. Below, set how much unique data exists and watch where the best
+achievable loss peels away from the unconstrained frontier.</p>
+
+<figure class="fig breakout"><div class="panel">
+  <div class="controls">
+    <label>unique data <i>U</i> <input type="range" id="uU" min="9" max="13" step="0.1" value="10.5"><output id="uUo"></output></label>
+  </div>
+  <canvas id="wall"></canvas>
+  <div class="legend"><span><i style="background:#9a9fa8"></i>unlimited unique data</span>
+    <span><i style="background:#b1471a"></i>only <i>U</i> unique tokens, repeated as needed</span>
+    <span><i style="background:#b8862b"></i>best run exceeds 4 epochs</span></div>
+  <div class="readout" id="wallread"></div>
+</div>
+<figcaption><b>Figure 2.</b> Best achievable loss against compute, with and without a
+ceiling on unique data. Up to a few epochs the two curves are indistinguishable. Past that,
+extra compute buys less and less, and eventually almost nothing. The sketch applies the
+data-repetition term of Muennighoff et al. on top of the Besiroglu et al. surface; their full
+law also discounts excess parameters, which would bend the orange curve flatter
+still.</figcaption>
+</figure>
+
+<h2>What this means for science</h2>
+<p>For text, the wall is far away; the open web is measured in tens of trillions of tokens.
+For most scientific domains it is close, and closer than the raw byte count suggests.</p>
+
+<p>Take the atmosphere. Reanalysis archives run to petabytes, but hourly fields are so
+strongly correlated in time and space that the number of <i>independent</i> samples is
+much smaller than the number of grid values. There are only about eighty-five years of
+global reanalysis, which means about eighty-five independent seasonal cycles, and the
+extremes you care most about are by definition rare in them. Weather foundation models such
+as GraphCast were trained on roughly four decades of ERA5. That is a lot of bytes and not
+very many winters.</p>
+
+<p>The scaling law suggests three ways out, and I think all three will matter:</p>
+<ol>
+  <li><b>More unique data, from more modalities.</b> Satellites, in situ networks and land
+  surface models see the same system through different instruments. Each one raises
+  $U$.</li>
+  <li><b>Simulated data.</b> Large climate model ensembles are physically consistent
+  samples of weather that never happened. They are not observations, but they are far from
+  random repeats either.</li>
+  <li><b>Better inductive bias.</b> The constants $A$, $B$, $\alpha$, $\beta$ are properties
+  of the architecture and data, not laws of nature. A model that already knows about
+  conservation, symmetry or the structure of a water balance needs fewer samples to reach a
+  given loss, which in this picture means a smaller $B$ or a larger $\beta$. When data is
+  the binding constraint, that is where the leverage is.</li>
+</ol>
+
+<p>That last point is the one I find most interesting, because it reverses the usual
+framing. Physics in a neural network is often sold as interpretability. In a data-limited
+regime it is also simply the cheapest way to move along the scaling curve.</p>
+
+<hr>
+<h3>References</h3>
+<ol class="refs">
+  <li>Kaplan, J. et al. (2020). Scaling laws for neural language models. <i>arXiv:2001.08361</i>.</li>
+  <li>Hoffmann, J. et al. (2022). Training compute-optimal large language models. <i>Advances in Neural Information Processing Systems 35</i>.</li>
+  <li>Besiroglu, T., Erdil, E., Barnett, M. and You, J. (2024). Chinchilla scaling: a replication attempt. <i>arXiv:2404.10102</i>.</li>
+  <li>Muennighoff, N. et al. (2023). Scaling data-constrained language models. <i>Advances in Neural Information Processing Systems 36</i>.</li>
+  <li>Lam, R. et al. (2023). Learning skillful medium-range global weather forecasting. <i>Science</i>, 382, 1416&ndash;1421.</li>
+</ol>
+
+<div class="post-foot">Fitted constants: Hoffmann et al. $E=1.69$, $A=406.4$, $B=410.7$,
+$\alpha=0.34$, $\beta=0.28$; Besiroglu et al. $E=1.82$, $A=482.0$, $B=2085.4$,
+$\alpha=0.348$, $\beta=0.366$; Muennighoff et al. $R^{*}_D=15.4$. Everything is computed in
+your browser.
+<div class="next" id="next"></div></div>
+</article>
+
+<footer><div class="wrap">
+  Oak Ridge, Tennessee.
+  <a href="mailto:tripathypuranbdk@gmail.com">tripathypuranbdk@gmail.com</a>
+</div></footer>
+
+<script src="../assets/js/posts.js"></script>
+<script src="../assets/js/plot.js"></script>
+<script>
+renderNext(document.getElementById('next'), 'scaling-laws');
+(function () {
+  var K = Plot.COL, $ = function (id) { return document.getElementById(id); };
+  var FITS = {
+    h: { E: 1.6934, A: 406.4, B: 410.7, a: 0.3392, b: 0.2849 },
+    b: { E: 1.8172, A: 482.01, B: 2085.43, a: 0.3478, b: 0.3658 }
+  };
+  var F = FITS.b, RSTAR = 15.387756;
+  var L = function (N, D) { return F.E + F.A / Math.pow(N, F.a) + F.B / Math.pow(D, F.b); };
+  function opt(C) {
+    var G = Math.pow(F.a * F.A / (F.b * F.B), 1 / (F.a + F.b)), N = G * Math.pow(C / 6, F.b / (F.a + F.b));
+    return { N: N, D: C / (6 * N), L: L(N, C / (6 * N)) };
+  }
+  function sci(v, unit) {
+    var e = Math.floor(Math.log10(v)), m = v / Math.pow(10, e);
+    var big = [[1e12, 'T'], [1e9, 'B'], [1e6, 'M']];
+    if (unit) for (var k = 0; k < big.length; k++) if (v >= big[k][0]) return (v / big[k][0]).toPrecision(3) + big[k][1];
+    return m.toFixed(1) + '×10^' + e;
+  }
+  function supHTML(s) { return s.replace(/10\^(-?\d+)/, '10<sup>$1</sup>'); }
+  // Compute needed to reach loss target on the frontier (bisection in log C).
+  function cFor(target) {
+    var lo = 10, hi = 32;
+    for (var k = 0; k < 80; k++) { var m = (lo + hi) / 2; if (opt(Math.pow(10, m)).L > target) lo = m; else hi = m; }
+    return Math.pow(10, (lo + hi) / 2);
+  }
+
+  // Figure 1.
+  var Ns = []; for (var e = 6.5; e <= 12.5; e += .02) Ns.push(Math.pow(10, e));
+  var piso = new Plot($('iso'), { aspect: .5, minH: 260, xlim: [1e7, 1e12], ylim: [1.8, 4.2], xlog: true, xlabel: 'parameters N', ylabel: 'final loss' }, function (p) {
+    var C = Math.pow(10, +$('cC').value), Nu = Math.pow(10, +$('cN').value);
+    p.o.ylim = [F.E - 0.05, F.E + 2.4];
+    p.frame(); p.clip(true);
+    var fx = [], fy = [];
+    for (var c = 18; c <= 25; c++) {
+      var Cc = Math.pow(10, c);
+      p.line(Ns, Ns.map(function (n) { return L(n, Cc / (6 * n)); }), { color: '#d8d1c4', width: 1.3 });
+      var o = opt(Cc); p.text(o.N, o.L, '10' + Plot.sup(c), { color: K.dim, size: 10.5, dy: -11, align: 'center', halo: 1 });
+    }
+    for (var lc = 17; lc <= 26; lc += .1) { var oo = opt(Math.pow(10, lc)); fx.push(oo.N); fy.push(oo.L); }
+    p.line(fx, fy, { color: K.ink, width: 1.4, dash: [5, 4] });
+    p.line(Ns, Ns.map(function (n) { return L(n, C / (6 * n)); }), { color: K.acc, width: 2.6 });
+    var o2 = opt(C);
+    p.pt(o2.N, o2.L, { r: 5.5, fill: K.bg, stroke: K.ink });
+    p.pt(Nu, L(Nu, C / (6 * Nu)), { r: 6, fill: K.teal });
+    p.clip(false);
+    p.text(p.W - p.m.r - 4, p.m.t + 8, 'curve labels: FLOPs per budget', { px: 1, align: 'right', color: K.dim, size: 11 });
+  });
+  function upIso() {
+    var C = Math.pow(10, +$('cC').value), Nu = Math.pow(10, +$('cN').value), o = opt(C);
+    var Du = C / (6 * Nu), Lu = L(Nu, Du), Cneed = cFor(Lu), waste = Math.max(0, 1 - Cneed / C);
+    $('cCo').innerHTML = supHTML(sci(C)); $('cNo').textContent = sci(Nu, 1);
+    $('isoread').innerHTML = 'optimum: <b>' + sci(o.N, 1) + '</b> params on <b>' + sci(o.D, 1) + '</b> tokens (' +
+      Math.round(o.D / o.N) + ' tokens/param), loss <b>' + o.L.toFixed(3) + '</b><br>your choice: ' + sci(Nu, 1) + ' params on ' +
+      sci(Du, 1) + ' tokens, loss <b>' + Lu.toFixed(3) + '</b> &nbsp;&middot;&nbsp; an optimal run reaches that loss with <b>' +
+      (100 * (1 - waste)).toFixed(0) + '%</b> of your compute';
+    piso.redraw();
+  }
+  $('cC').addEventListener('input', upIso); $('cN').addEventListener('input', upIso);
+  [].forEach.call(document.querySelectorAll('#fitbtns .btn'), function (b) {
+    b.onclick = function () {
+      [].forEach.call(document.querySelectorAll('#fitbtns .btn'), function (x) { x.classList.remove('on'); });
+      b.classList.add('on'); F = FITS[b.getAttribute('data-fit')]; upIso(); upWall();
+    };
+  });
+
+  // Figure 2: data-constrained frontier.
+  function bestCapped(C, U) {
+    var best = { L: Infinity };
+    for (var e = 5; e <= 14; e += .01) {
+      var N = Math.pow(10, e), D = C / (6 * N), Deff = D, ep = D / U;
+      if (D > U) { var R = D / U - 1; Deff = U + U * RSTAR * (1 - Math.exp(-R / RSTAR)); }
+      var l = L(N, Deff); if (l < best.L) best = { L: l, N: N, D: D, ep: ep };
+    }
+    return best;
+  }
+  var pw = new Plot($('wall'), { aspect: .48, minH: 250, xlim: [1e18, 1e27], ylim: [1.8, 4], xlog: true, xlabel: 'training compute C (FLOPs)', ylabel: 'best achievable loss' }, function (p) {
+    if (!p.cache) return;
+    var d = p.cache; p.o.ylim = [F.E - .05, F.E + 1.6];
+    p.frame(); p.clip(true);
+    p.line(d.C, d.free, { color: '#9a9fa8', width: 2, dash: [6, 5] });
+    p.line(d.C, d.cap, { color: K.acc, width: 2.6 });
+    for (var k = 1; k < d.C.length; k++) if (d.ep[k] > 4) { p.line([d.C[k - 1], d.C[k]], [d.cap[k - 1], d.cap[k]], { color: K.ochre, width: 4 }); }
+    p.line([1e18, 1e27], [F.E, F.E], { color: K.dim, width: 1, dash: [2, 4] });
+    p.text(2e18, F.E, 'irreducible loss E', { color: K.dim, size: 11, dy: -9 });
+    p.clip(false);
+  });
+  function upWall() {
+    var U = Math.pow(10, +$('uU').value), d = { C: [], free: [], cap: [], ep: [] }, c4 = null, plateau = null;
+    for (var lc = 18; lc <= 27.001; lc += .1) {
+      var C = Math.pow(10, lc), b = bestCapped(C, U);
+      d.C.push(C); d.free.push(opt(C).L); d.cap.push(b.L); d.ep.push(b.ep);
+      if (c4 === null && b.ep > 4) c4 = C;
+    }
+    var floor = F.E + F.B / Math.pow(U * (1 + RSTAR), F.b);
+    pw.cache = d; pw.redraw();
+    $('uUo').textContent = sci(U, 1);
+    $('wallread').innerHTML = 'best run first needs more than 4 epochs at <b>' + (c4 ? supHTML(sci(c4)) + ' FLOPs' : 'beyond this range') +
+      '</b> &nbsp;&middot;&nbsp; even infinite compute cannot beat loss <b>' + floor.toFixed(3) + '</b> with this much data (vs E = ' + F.E.toFixed(3) + ')';
+  }
+  $('uU').addEventListener('input', upWall);
+  upIso(); upWall();
+})();
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</body></html>

@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A qubit you can turn by hand</title>
+<meta name="description" content="An interactive Bloch sphere: apply quantum gates, watch the state rotate, see interference, and see why simulating qubits needs a supercomputer.">
+<meta property="og:title" content="A qubit you can turn by hand">
+<meta property="og:description" content="Every single-qubit gate is a rotation. An interactive Bloch sphere.">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/post.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+#sphere{touch-action:none;cursor:grab;max-width:440px;margin:0 auto}
+#sphere:active{cursor:grabbing}
+.amp{font:14px/1.6 var(--mono);color:var(--ink)}
+.amp .lab{font:12px var(--sans);color:var(--dim);letter-spacing:.06em;text-transform:uppercase;margin-top:12px}
+.pbar{display:grid;grid-template-columns:34px 1fr 52px;gap:8px;align-items:center;font:13px var(--mono);margin:5px 0}
+.pbar div{height:12px;background:var(--soft);border-radius:6px;overflow:hidden}
+.pbar span{display:block;height:100%;background:var(--accent);border-radius:6px;transition:width .25s}
+.pbar.one span{background:var(--teal)}
+.hist{font:13px var(--mono);color:var(--dim);margin-top:8px;min-height:20px;word-break:break-all}
+.gates .btn{min-width:40px;font-family:var(--serif);font-size:15px}
+</style>
+</head><body>
+<nav><div class="wrap wide">
+  <a class="me" href="../index.html">Kumar Puran Tripathy</a>
+  <a href="../index.html">Bio</a><a href="../research.html">Research</a><a href="../publications.html">Publications</a><a href="../software.html">Software</a><a href="../writing/" class="on">Writing</a>
+</div></nav>
+
+<article class="post">
+<header class="post-head">
+  <div class="eyebrow">Quantum computing</div>
+  <h1>A qubit you can turn by hand</h1>
+  <p class="dek">A single qubit looks like it needs four real numbers and turns out to need
+  two, which makes it a point on a sphere. Every gate is a rotation of that sphere. Once you
+  can see it, interference stops being mysterious.</p>
+  <div class="byline"><img src="../assets/photo.jpg" alt=""><div><b>Kumar Puran Tripathy</b>October 2026</div></div>
+</header>
+
+<p>A classical bit is 0 or 1. A qubit is a pair of complex numbers, one for each outcome:</p>
+
+$$|\psi\rangle = \alpha\,|0\rangle + \beta\,|1\rangle, \qquad |\alpha|^2 + |\beta|^2 = 1 .$$
+
+<p>Measure it and you get 0 with probability $|\alpha|^2$ and 1 with probability
+$|\beta|^2$. Two complex numbers are four real ones, but two of those are spoken for. The
+normalization removes one, and an overall phase $e^{i\gamma}$ multiplying both amplitudes
+changes no measurement outcome, so it removes another. What is left can always be
+written as</p>
+
+$$|\psi\rangle = \cos\tfrac{\theta}{2}\,|0\rangle + e^{i\varphi}\sin\tfrac{\theta}{2}\,|1\rangle ,$$
+
+<p>and two angles $\theta$ and $\varphi$ are latitude and longitude. Every pure state of a
+qubit is a point on a sphere, the <span class="key">Bloch sphere</span>. $|0\rangle$ is the
+north pole, $|1\rangle$ the south pole, and the equator holds the equal superpositions,
+which differ only in their relative phase $\varphi$.</p>
+
+<figure class="fig breakout"><div class="panel">
+  <div class="twocol">
+    <canvas id="sphere"></canvas>
+    <div>
+      <div class="btns gates" id="gates">
+        <button class="btn" data-g="H">H</button><button class="btn" data-g="X">X</button>
+        <button class="btn" data-g="Y">Y</button><button class="btn" data-g="Z">Z</button>
+        <button class="btn" data-g="S">S</button><button class="btn" data-g="T">T</button>
+      </div>
+      <div class="controls" style="margin-top:12px">
+        <label>R<sub>x</sub>(&theta;) <input type="range" id="th" min="0" max="360" step="15" value="45"><output id="tho"></output></label>
+        <button class="btn" id="rx">apply</button>
+      </div>
+      <div class="btns"><button class="btn accent" id="meas">Measure 100 times</button><button class="btn" id="reset">Reset to |0&#x27E9;</button></div>
+      <div class="amp">
+        <div class="lab">State, up to global phase</div>
+        <div id="psi"></div>
+        <div class="lab">Outcome probabilities</div>
+        <div class="pbar"><b>0</b><div><span id="p0"></span></div><output id="p0o"></output></div>
+        <div class="pbar one"><b>1</b><div><span id="p1"></span></div><output id="p1o"></output></div>
+        <div class="lab">Gates applied</div>
+        <div class="hist" id="hist">none</div>
+      </div>
+    </div>
+  </div>
+</div>
+<figcaption><b>Figure 1.</b> Drag the sphere to turn it. Each gate rotates the state about
+an axis, animated so you can see the path. Probabilities depend only on height: the closer to
+the north pole, the more likely a 0. "Measure" draws 100 independent shots from the current
+state.</figcaption>
+</figure>
+
+<h2>Gates are rotations</h2>
+<p>A quantum gate on one qubit is a $2\times 2$ unitary matrix. The fact that makes the
+sphere useful is that every one of them, up to that irrelevant global phase, acts on the
+Bloch sphere as a rigid rotation<span class="mnote">Formally, $SU(2)$ is a double cover of
+the rotation group $SO(3)$. Two unitaries that differ by a sign give the same
+rotation.</span>. The common gates are:</p>
+<ul>
+  <li>$X$, $Y$, $Z$: half turns ($\pi$) about the $x$, $y$ and $z$ axes. $X$ is the quantum
+  NOT: it swaps the poles.</li>
+  <li>$S$ and $T$: quarter and eighth turns about $z$. They leave probabilities alone and
+  only change the phase $\varphi$. Watch the readout: the bars do not move.</li>
+  <li>$H$, the Hadamard: a half turn about the diagonal axis halfway between $x$ and $z$. It
+  carries the poles to the equator and back.</li>
+</ul>
+
+<h2>Interference, seen from the outside</h2>
+<p>Here is the experiment that separates a qubit from a coin. Start at $|0\rangle$ and apply
+$H$. The state moves to the equator and a measurement gives 0 or 1 with equal odds, exactly
+like a fair coin. Now apply $H$ again. A coin flipped twice is still random. The qubit goes
+straight back to $|0\rangle$ and gives 0 every time.</p>
+
+<p class="btns" style="margin:18px 0"><button class="btn" data-seq="H,H">Run H, H</button>
+<button class="btn" data-seq="H,Z,H">Run H, Z, H</button><button class="btn" data-seq="H,T,H">Run H, T, H</button>
+<button class="btn" data-seq="H,S,S,H">Run H, S, S, H</button></p>
+
+<p>In amplitude terms, the two paths to $|1\rangle$ arrive with opposite signs and cancel,
+while the two paths to $|0\rangle$ add. On the sphere it is less dramatic: two half turns
+about the same axis are a full turn. Now try $H, Z, H$. The $Z$ in the middle changes only a
+phase, which no measurement at that moment could detect, yet the result is a certain 1. The
+invisible phase has been turned into a visible bit. $HZH = X$, and $H, T, H$ lands somewhere
+in between.</p>
+
+<p>That, compressed, is how quantum algorithms work. They steer amplitudes so that wrong
+answers interfere destructively and right answers constructively, then measure. The sphere
+shows one qubit doing it. The power, and the difficulty, comes from many.</p>
+
+<h2>Why simulating qubits needs a supercomputer</h2>
+<p>One qubit is two amplitudes. Two qubits are not four numbers on two spheres; they are
+four amplitudes, one for each of $|00\rangle, |01\rangle, |10\rangle, |11\rangle$, and the
+entangled states among them have no description as two separate points. In general $n$
+qubits need $2^n$ complex amplitudes. At 16 bytes per double-precision complex number that
+grows very fast:</p>
+
+<figure class="fig"><div class="panel">
+  <div class="controls"><label>qubits <i>n</i> <input type="range" id="nq" min="1" max="60" step="1" value="34"><output id="nqo"></output></label></div>
+  <canvas id="mem"></canvas>
+  <div class="readout" id="memread"></div>
+</div>
+<figcaption><b>Figure 2.</b> Memory for a full state vector of <i>n</i> qubits in double
+precision, on a log scale. Reference lines are rough orders of magnitude, not specific
+machines. Each added qubit doubles the bill.</figcaption>
+</figure>
+
+<p>A laptop runs out in the low thirties. A single large GPU adds about two more qubits.
+The aggregate memory of the largest supercomputers is a few to ten petabytes, which runs out
+in the high forties. This is why exact state-vector simulation is an HPC workload, why
+clever approximations like tensor networks matter, and why the near-term future of quantum
+computing looks hybrid: quantum processors attached to classical supercomputers, each doing
+the part it is good at.</p>
+
+<hr>
+<h3>References</h3>
+<ol class="refs">
+  <li>Nielsen, M. A. and Chuang, I. L. (2010). <i>Quantum Computation and Quantum Information</i>, 10th anniversary edition. Cambridge University Press. Sections 1.2 and 4.2.</li>
+  <li>Preskill, J. (2018). Quantum computing in the NISQ era and beyond. <i>Quantum</i>, 2, 79.</li>
+</ol>
+
+<div class="post-foot">The sphere integrates the exact gate matrices; the animation
+rotates the Bloch vector about each gate's axis and the readout comes from the amplitudes.
+<div class="next" id="next"></div></div>
+</article>
+
+<footer><div class="wrap">
+  Oak Ridge, Tennessee.
+  <a href="mailto:tripathypuranbdk@gmail.com">tripathypuranbdk@gmail.com</a>
+</div></footer>
+
+<script src="../assets/js/posts.js"></script>
+<script src="../assets/js/plot.js"></script>
+<script>
+renderNext(document.getElementById('next'), 'bloch-sphere');
+(function () {
+  var K = Plot.COL, $ = function (id) { return document.getElementById(id); };
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // complex helpers: [re, im]
+  function cm(a, b) { return [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]]; }
+  function ca(a, b) { return [a[0] + b[0], a[1] + b[1]]; }
+  var r2 = Math.SQRT1_2, O = [0, 0], I1 = [1, 0];
+  function phase(t) { return [Math.cos(t), Math.sin(t)]; }
+  function Rx(t) { var c = Math.cos(t / 2), s = Math.sin(t / 2); return [[[c, 0], [0, -s]], [[0, -s], [c, 0]]]; }
+  var G = {
+    X: { m: [[O, I1], [I1, O]], ax: [1, 0, 0], a: Math.PI },
+    Y: { m: [[O, [0, -1]], [[0, 1], O]], ax: [0, 1, 0], a: Math.PI },
+    Z: { m: [[I1, O], [O, [-1, 0]]], ax: [0, 0, 1], a: Math.PI },
+    H: { m: [[[r2, 0], [r2, 0]], [[r2, 0], [-r2, 0]]], ax: [r2, 0, r2], a: Math.PI },
+    S: { m: [[I1, O], [O, [0, 1]]], ax: [0, 0, 1], a: Math.PI / 2 },
+    T: { m: [[I1, O], [O, phase(Math.PI / 4)]], ax: [0, 0, 1], a: Math.PI / 4 }
+  };
+  var psi = [[1, 0], [0, 0]], vec = [0, 0, 1], trail = [], hist = [], queue = [], anim = null;
+  function bloch(p) {
+    var a = p[0], b = p[1], ab = cm([a[0], -a[1]], b);
+    return [2 * ab[0], 2 * ab[1], (a[0] * a[0] + a[1] * a[1]) - (b[0] * b[0] + b[1] * b[1])];
+  }
+  function apply(m) { psi = [ca(cm(m[0][0], psi[0]), cm(m[0][1], psi[1])), ca(cm(m[1][0], psi[0]), cm(m[1][1], psi[1]))]; }
+  function rot(v, k, t) { // Rodrigues
+    var c = Math.cos(t), s = Math.sin(t), d = k[0] * v[0] + k[1] * v[1] + k[2] * v[2];
+    var cr = [k[1] * v[2] - k[2] * v[1], k[2] * v[0] - k[0] * v[2], k[0] * v[1] - k[1] * v[0]];
+    return [0, 1, 2].map(function (i) { return v[i] * c + cr[i] * s + k[i] * d * (1 - c); });
+  }
+
+  // view
+  var cv = $('sphere'), g, W, yaw = -1.95, pitch = .32;
+  function size() {
+    var w = cv.clientWidth || 400, d = window.devicePixelRatio || 1;
+    cv.width = w * d; cv.height = w * d; cv.style.height = w + 'px'; W = w;
+    g = cv.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); draw();
+  }
+  function proj(v) {
+    var x1 = v[0] * Math.cos(yaw) - v[1] * Math.sin(yaw), y1 = v[0] * Math.sin(yaw) + v[1] * Math.cos(yaw);
+    var y2 = y1 * Math.cos(pitch) - v[2] * Math.sin(pitch), z2 = y1 * Math.sin(pitch) + v[2] * Math.cos(pitch);
+    var R = W * .36; return { x: W / 2 + R * x1, y: W / 2 - R * z2, d: y2 };
+  }
+  function circle(f, col, lw) {
+    var prev = null;
+    for (var k = 0; k <= 120; k++) {
+      var t = k / 120 * 2 * Math.PI, p = proj(f(t));
+      if (prev) {
+        g.beginPath(); g.moveTo(prev.x, prev.y); g.lineTo(p.x, p.y);
+        g.strokeStyle = col; g.lineWidth = lw; g.globalAlpha = p.d > 0 ? .28 : .75; g.setLineDash(p.d > 0 ? [3, 4] : []); g.stroke();
+      }
+      prev = p;
+    }
+    g.setLineDash([]); g.globalAlpha = 1;
+  }
+  function label(v, s, col) {
+    var p = proj(v); g.font = (p.d > 0 ? '' : '600 ') + '14px Cambria,Georgia,serif'; g.fillStyle = col || K.ink;
+    g.globalAlpha = p.d > 0 ? .45 : 1; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s, p.x, p.y); g.globalAlpha = 1;
+  }
+  function draw() {
+    if (!g) return;
+    g.clearRect(0, 0, W, W);
+    var c = proj([0, 0, 0]), R = W * .36;
+    var grd = g.createRadialGradient(c.x - R * .35, c.y - R * .4, R * .1, c.x, c.y, R);
+    grd.addColorStop(0, 'rgba(31,111,107,.03)'); grd.addColorStop(1, 'rgba(31,111,107,.11)');
+    g.beginPath(); g.arc(c.x, c.y, R, 0, 2 * Math.PI); g.fillStyle = grd; g.fill();
+    g.strokeStyle = K.ink; g.lineWidth = 1.2; g.stroke();
+    circle(function (t) { return [Math.cos(t), Math.sin(t), 0]; }, K.dim, 1.1);
+    circle(function (t) { return [Math.cos(t), 0, Math.sin(t)]; }, K.line, 1);
+    circle(function (t) { return [0, Math.cos(t), Math.sin(t)]; }, K.line, 1);
+    [[1, 0, 0], [0, 1, 0], [0, 0, 1]].forEach(function (a) {
+      var p = proj(a), q = proj(a.map(function (x) { return -x; }));
+      g.beginPath(); g.moveTo(q.x, q.y); g.lineTo(p.x, p.y); g.strokeStyle = K.dim; g.lineWidth = .8; g.globalAlpha = .6; g.stroke(); g.globalAlpha = 1;
+    });
+    label([0, 0, 1.17], '|0⟩'); label([0, 0, -1.17], '|1⟩');
+    label([1.2, 0, 0], '|+⟩', K.dim); label([-1.2, 0, 0], '|−⟩', K.dim);
+    label([0, 1.2, 0], '|+i⟩', K.dim); label([0, -1.2, 0], '|−i⟩', K.dim);
+    if (anim && anim.ax) { var a1 = proj(anim.ax.map(function (x) { return x * 1.08; })), a2 = proj(anim.ax.map(function (x) { return -x * 1.08; }));
+      g.beginPath(); g.moveTo(a2.x, a2.y); g.lineTo(a1.x, a1.y); g.strokeStyle = K.ochre; g.lineWidth = 2; g.setLineDash([6, 4]); g.stroke(); g.setLineDash([]); }
+    for (var k = 1; k < trail.length; k++) {
+      var p0 = proj(trail[k - 1]), p1 = proj(trail[k]);
+      g.beginPath(); g.moveTo(p0.x, p0.y); g.lineTo(p1.x, p1.y); g.strokeStyle = K.acc; g.lineWidth = 1.6; g.globalAlpha = .15 + .55 * k / trail.length; g.stroke();
+    }
+    g.globalAlpha = 1;
+    var tip = proj(vec), base = proj([vec[0] * 0, 0, 0]);
+    g.beginPath(); g.moveTo(base.x, base.y); g.lineTo(tip.x, tip.y); g.strokeStyle = K.acc; g.lineWidth = 3; g.lineCap = 'round'; g.stroke();
+    var foot = proj([vec[0], vec[1], 0]);
+    g.beginPath(); g.moveTo(tip.x, tip.y); g.lineTo(foot.x, foot.y); g.strokeStyle = K.acc; g.lineWidth = 1; g.setLineDash([2, 3]); g.globalAlpha = .5; g.stroke(); g.setLineDash([]); g.globalAlpha = 1;
+    g.beginPath(); g.arc(tip.x, tip.y, tip.d > 0 ? 6 : 7.5, 0, 2 * Math.PI); g.fillStyle = K.acc; g.globalAlpha = tip.d > 0 ? .6 : 1; g.fill();
+    g.strokeStyle = '#fff'; g.lineWidth = 2; g.stroke(); g.globalAlpha = 1;
+  }
+  function fmtc(z) {
+    var re = Math.abs(z[0]) < 5e-4 ? 0 : z[0], im = Math.abs(z[1]) < 5e-4 ? 0 : z[1];
+    if (!im) return re.toFixed(3); if (!re) return im.toFixed(3) + 'i';
+    return re.toFixed(3) + (im < 0 ? ' − ' : ' + ') + Math.abs(im).toFixed(3) + 'i';
+  }
+  function readout() {
+    var a = psi[0], b = psi[1], ma = Math.hypot(a[0], a[1]), ref = ma > 1e-6 ? a : b, mr = Math.hypot(ref[0], ref[1]);
+    var ph = [ref[0] / mr, -ref[1] / mr], A = cm(a, ph), B = cm(b, ph);
+    $('psi').innerHTML = '&alpha; = ' + fmtc(A) + '<br>&beta; = ' + fmtc(B);
+    var p0 = A[0] * A[0] + A[1] * A[1], p1 = 1 - p0;
+    $('p0').style.width = (100 * p0) + '%'; $('p1').style.width = (100 * p1) + '%';
+    $('p0o').textContent = p0.toFixed(3); $('p1o').textContent = p1.toFixed(3);
+    $('hist').textContent = hist.length ? hist.join(' → ') : 'none';
+  }
+  function run(name, m, ax, ang) {
+    queue.push({ name: name, m: m, ax: ax, a: ang });
+    if (!anim) next();
+  }
+  function next() {
+    var q = queue.shift(); if (!q) { anim = null; draw(); return; }
+    var v0 = vec.slice(), dur = reduce ? 1 : 520 + 380 * Math.abs(q.a) / Math.PI, t0 = null;
+    anim = q; trail = [v0];
+    function step(ts) {
+      if (!t0) t0 = ts;
+      var k = Math.min(1, (ts - t0) / dur), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      vec = rot(v0, q.ax, q.a * e); trail.push(vec.slice()); draw();
+      if (k < 1) requestAnimationFrame(step);
+      else { apply(q.m); vec = bloch(psi); hist.push(q.name); if (hist.length > 14) hist.shift(); readout(); setTimeout(next, 120); }
+    }
+    requestAnimationFrame(step);
+  }
+  [].forEach.call(document.querySelectorAll('#gates .btn'), function (b) {
+    b.onclick = function () { var k = b.getAttribute('data-g'); run(k, G[k].m, G[k].ax, G[k].a); };
+  });
+  $('th').addEventListener('input', function () { $('tho').textContent = this.value + '°'; });
+  $('tho').textContent = $('th').value + '°';
+  $('rx').onclick = function () { var t = +$('th').value * Math.PI / 180; run('Rx(' + $('th').value + '°)', Rx(t), [1, 0, 0], t); };
+  function reset() { queue = []; psi = [[1, 0], [0, 0]]; vec = [0, 0, 1]; trail = []; hist = []; readout(); draw(); }
+  $('reset').onclick = reset;
+  [].forEach.call(document.querySelectorAll('[data-seq]'), function (b) {
+    b.onclick = function () {
+      reset(); $('sphere').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+      b.getAttribute('data-seq').split(',').forEach(function (k) { run(k, G[k].m, G[k].ax, G[k].a); });
+    };
+  });
+  $('meas').onclick = function () {
+    var p0 = psi[0][0] * psi[0][0] + psi[0][1] * psi[0][1], n0 = 0;
+    for (var k = 0; k < 100; k++) if (Math.random() < p0) n0++;
+    $('hist').innerHTML = (hist.length ? hist.join(' → ') : 'no gates') + '<br><span style="color:#22242b">100 shots: ' + n0 + ' × 0, ' + (100 - n0) + ' × 1</span>';
+  };
+  var drag = null;
+  cv.addEventListener('pointerdown', function (e) { drag = [e.clientX, e.clientY, yaw, pitch]; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', function (e) {
+    if (!drag) return;
+    yaw = drag[2] + (e.clientX - drag[0]) * .01;
+    pitch = Math.max(-1.2, Math.min(1.2, drag[3] + (e.clientY - drag[1]) * .01)); draw();
+  });
+  cv.addEventListener('pointerup', function () { drag = null; });
+  if (window.ResizeObserver) new ResizeObserver(size).observe(cv); else window.addEventListener('resize', size);
+  size(); readout();
+  // Deep link: bloch-sphere.html#run=H,Z,H applies a gate sequence on load.
+  var m = /run=([HXYZST,]+)/.exec(location.hash);
+  if (m) m[1].split(',').forEach(function (k) { if (G[k]) run(k, G[k].m, G[k].ax, G[k].a); });
+
+  // Figure 2: state-vector memory.
+  var REFS = [[16e9, 'laptop, 16 GB'], [80e9, 'one large GPU, 80 GB'], [1e13, 'large cluster, ~10 TB'], [1e16, 'largest supercomputers, ~10 PB']];
+  function human(b) {
+    var u = [['EB', 1e18], ['PB', 1e15], ['TB', 1e12], ['GB', 1e9], ['MB', 1e6], ['kB', 1e3]];
+    for (var k = 0; k < u.length; k++) if (b >= u[k][1]) return (b / u[k][1]).toPrecision(3) + ' ' + u[k][0];
+    return b + ' bytes';
+  }
+  var pm = new Plot($('mem'), { aspect: .34, minH: 190, xlim: [0, 61], ylim: [10, 1e20], ylog: true, xlabel: 'qubits n', ylabel: 'bytes',
+    yticks: [1e1, 1e5, 1e9, 1e13, 1e17] }, function (p) {
+    var n = +$('nq').value, xs = [], ys = [];
+    for (var k = 1; k <= 60; k++) { xs.push(k); ys.push(16 * Math.pow(2, k)); }
+    p.frame();
+    REFS.forEach(function (r) { p.line([0, 61], [r[0], r[0]], { color: K.dim, width: 1, dash: [3, 4] });
+      p.text(1, r[0], r[1], { color: K.dim, size: 11, dy: -8, halo: 1 }); });
+    p.line(xs, ys, { color: K.ink, width: 2 });
+    p.pt(n, 16 * Math.pow(2, n), { r: 7, fill: K.acc, stroke: K.bg });
+  });
+  function upMem() {
+    var n = +$('nq').value, b = 16 * Math.pow(2, n), fits = 'nothing that exists';
+    for (var k = 0; k < REFS.length; k++) if (b <= REFS[k][0]) { fits = REFS[k][1].split(',')[0]; break; }
+    $('nqo').textContent = n;
+    $('memread').innerHTML = '2<sup>' + n + '</sup> amplitudes &times; 16 bytes = <b>' + human(b) + '</b> &nbsp;&middot;&nbsp; smallest reference that holds it: <b>' + fits + '</b>';
+    pm.redraw();
+  }
+  $('nq').addEventListener('input', upMem); upMem();
+})();
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</body></html>

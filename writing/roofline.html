@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why your GPU is mostly waiting</title>
+<meta name="description" content="The roofline model, interactively: arithmetic intensity, memory bandwidth, and why most scientific kernels never reach a GPU's compute peak.">
+<meta property="og:title" content="Why your GPU is mostly waiting">
+<meta property="og:description" content="The roofline model in one interactive picture.">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/post.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+</head><body>
+<nav><div class="wrap wide">
+  <a class="me" href="../index.html">Kumar Puran Tripathy</a>
+  <a href="../index.html">Bio</a><a href="../research.html">Research</a><a href="../publications.html">Publications</a><a href="../software.html">Software</a><a href="../writing/" class="on">Writing</a>
+</div></nav>
+
+<article class="post">
+<header class="post-head">
+  <div class="eyebrow">HPC &middot; GPUs</div>
+  <h1>Why your GPU is mostly waiting</h1>
+  <p class="dek">A modern accelerator can do hundreds of trillions of operations per second,
+  and most scientific code uses a few percent of that. The roofline model explains why in one
+  picture, and tells you what to change before asking for a bigger allocation.</p>
+  <div class="byline"><img src="../assets/photo.jpg" alt=""><div><b>Kumar Puran Tripathy</b>October 2026</div></div>
+</header>
+
+<p>Move a gridded scientific calculation from a workstation to a GPU node and it usually
+does get faster, but by a factor that has little to do with the ratio of teraflops on the
+two spec sheets. Open a profiler and the reason is plain: the arithmetic units sit idle most
+of the time. They are waiting for memory.</p>
+
+<p>That experience is so common that there is a standard picture for it, introduced by
+Williams, Waterman and Patterson in 2009. It is called the <span class="key">roofline</span>,
+and once you have seen it you start estimating it in your head for every kernel you
+write.</p>
+
+<h2>Two ceilings</h2>
+<p>Any processor has two limits that matter here. It can execute at most $P$ floating point
+operations per second, its <i>peak compute</i>. And it can move at most $B$ bytes per second
+between its main memory and its cores, its <i>memory bandwidth</i>. A kernel that does $W$
+operations while moving $Q$ bytes has an <span class="key">arithmetic intensity</span></p>
+
+$$I = \frac{W}{Q}\quad\text{FLOPs per byte},$$
+
+<p>and it cannot run faster than either ceiling allows:</p>
+
+$$\text{attainable FLOP/s} = \min\big(P,\; I \times B\big).$$
+
+<p>On log axes the first term is a flat roof and the second a slanted one, and they meet at
+the <span class="key">ridge point</span> $I^{*} = P/B$. Kernels to the left of the ridge are
+<i>memory-bound</i>: they would go no faster on a chip with more compute. Kernels to the
+right are <i>compute-bound</i>. Hover over the points, or the kernel names under the plot.</p>
+
+<figure class="fig breakout"><div class="panel">
+  <div class="controls">
+    <span class="btns" id="gpu"><button class="btn on" data-g="h100">H100 SXM</button><button class="btn" data-g="a100">A100 SXM</button><button class="btn" data-g="mi250x">MI250X</button></span>
+    <span class="btns" id="prec"><button class="btn on" data-p="fp64">FP64</button><button class="btn" data-p="bf16">BF16 matrix</button></span>
+    <label>batch size <i>b</i> <input type="range" id="bat" min="0" max="12" step="1" value="0"><output id="bato"></output></label>
+  </div>
+  <canvas id="roof" style="cursor:crosshair"></canvas>
+  <div class="btns" id="klist" style="margin:10px 2px 0"></div>
+  <div class="readout" id="roofread"></div>
+</div>
+<figcaption><b>Figure 1.</b> Roofline for one accelerator, with common kernels placed by
+their ideal arithmetic intensity (each byte moved from main memory exactly once). Switch to
+BF16 and watch the ridge point move right: the compute roof rises far more than the memory
+slope. The batch slider moves the dense-layer point; each step doubles <i>b</i>. Peak
+numbers are vendor specifications and are approximate; sustained values are
+lower.</figcaption>
+</figure>
+
+<h2>Reading the picture</h2>
+<p>Look at where the ridge sits. On an H100 the dense BF16 roof is close to a petaflop per
+second while bandwidth is a few terabytes per second, so the ridge is near
+<b>300 FLOPs per byte</b>. To keep the matrix units busy, a kernel has to do a few hundred
+operations for every byte it reads from memory.</p>
+
+<p>Almost nothing in a typical scientific pipeline does. A vector update $y \leftarrow ax+y$
+does two operations per three numbers moved. A seven-point stencil, the bread and butter of
+finite difference codes, does about eight operations per point while reading and writing
+it. Rolling-window statistics over a time series, which is most of what a drought index
+computes, is in the same family. All of these sit far down the slanted roof, where the only
+thing that helps is moving fewer bytes.</p>
+
+<span class="mnote">This is also why the FP64 and BF16 points for the same kernel differ:
+halving the bytes per number doubles the intensity. Lower precision helps memory-bound code
+even when it never touches a matrix unit.</span>
+
+<p>Dense matrix multiplication is the exception, and it is the reason deep learning and
+GPUs found each other. Multiplying two $n\times n$ matrices does $2n^3$ operations on
+$3n^2$ numbers, so its intensity grows with $n$ without limit. A neural network layer is a
+matrix multiply whose inner dimension is the <i>batch</i>: with one sample it is a
+matrix-vector product, deep in memory-bound territory; slide the batch up and the same
+weights are reused across more samples until the point crosses the ridge. That is the whole
+story of why inference at batch size one is slow and training at batch size a thousand is
+not.</p>
+
+<h2>Moving right</h2>
+<p>Every serious optimization of a memory-bound kernel is a way of raising $I$:</p>
+<ul>
+  <li><b>Fuse kernels.</b> Three elementwise operations run as three kernels read and write
+  the array three times. Fused into one, they read and write it once. Same arithmetic, three
+  times the intensity. FlashAttention is this idea applied with great care to the attention
+  layer.</li>
+  <li><b>Tile for reuse.</b> Load a block into on-chip memory and use it many times before
+  evicting it. Matrix multiply libraries live or die by this.</li>
+  <li><b>Batch.</b> Reuse the same weights or the same operator across many inputs, as in
+  the slider above. For a global gridded calculation this often means processing many cells
+  per kernel launch instead of one.</li>
+  <li><b>Use fewer bytes per number.</b> Single or half precision where the science allows
+  it, compressed storage for inputs that are read many times.</li>
+</ul>
+
+<p>The practical habit I took from this is simple. Before asking for more nodes, compute
+the arithmetic intensity of the hot loop on the back of an envelope and put it on the
+roofline. If it sits on the slope, more compute will not help, and a day spent fusing
+kernels or restructuring the data layout will beat a week in the queue. Profilers such as
+Nsight Compute and ROCm's Omniperf will draw this picture for real kernels, with measured
+rather than ideal intensities.</p>
+
+<hr>
+<h3>References</h3>
+<ol class="refs">
+  <li>Williams, S., Waterman, A. and Patterson, D. (2009). Roofline: an insightful visual performance model for multicore architectures. <i>Communications of the ACM</i>, 52(4), 65&ndash;76.</li>
+  <li>Dao, T., Fu, D. Y., Ermon, S., Rudra, A. and R&eacute;, C. (2022). FlashAttention: fast and memory-efficient exact attention with IO-awareness. <i>Advances in Neural Information Processing Systems 35</i>.</li>
+  <li>NVIDIA A100 and H100 and AMD Instinct MI250X product specifications (peak dense throughput and HBM bandwidth).</li>
+</ol>
+
+<div class="post-foot">Peaks used, dense, in TFLOP/s and TB/s. H100 SXM: FP64 tensor 67,
+BF16 989, 3.35. A100 SXM 80GB: FP64 tensor 19.5, BF16 312, 2.04. MI250X (both dies): FP64
+matrix 95.7, BF16 383, 3.28. Dense layer uses a 4096&times;4096 weight matrix; GEMM uses
+<i>n</i> = 8192.
+<div class="next" id="next"></div></div>
+</article>
+
+<footer><div class="wrap">
+  Oak Ridge, Tennessee.
+  <a href="mailto:tripathypuranbdk@gmail.com">tripathypuranbdk@gmail.com</a>
+</div></footer>
+
+<script src="../assets/js/posts.js"></script>
+<script src="../assets/js/plot.js"></script>
+<script>
+renderNext(document.getElementById('next'), 'roofline');
+(function () {
+  var K = Plot.COL, $ = function (id) { return document.getElementById(id); };
+  var GPU = {
+    h100: { name: 'H100 SXM', fp64: 67, bf16: 989, bw: 3.35 },
+    a100: { name: 'A100 SXM', fp64: 19.5, bf16: 312, bw: 2.039 },
+    mi250x: { name: 'MI250X', fp64: 95.7, bf16: 383, bw: 3.277 }
+  };
+  var g = 'h100', prec = 'fp64', hover = null;
+  function kernels() {
+    var w = prec === 'fp64' ? 8 : 2, b = Math.pow(2, +$('bat').value), M = 4096, n = 8192;
+    return [
+      { k: 'AXPY  y = ax + y', I: 2 / (3 * w), c: K.slate, note: '2 FLOPs per 3 numbers moved' },
+      { k: 'dot product', I: 1 / w, c: K.slate, note: '2 FLOPs per 2 numbers read' },
+      { k: '3 elementwise ops, unfused', I: 1 / (2 * w), c: K.ochre, note: 'each op reads and writes the array' },
+      { k: '3 elementwise ops, fused', I: 1.5 / w, c: K.ochre, note: 'one read, one write, same 3 FLOPs' },
+      { k: '7-point stencil', I: 4 / w, c: K.teal, note: '~8 FLOPs per point, one read and one write' },
+      { k: 'matrix-vector', I: 2 / w, c: K.teal, note: '2n² FLOPs over n² numbers' },
+      { k: 'dense layer, b = ' + b, I: 2 * b * M * M / ((M * M + 2 * b * M) * w), c: K.acc, note: 'weights reused across the batch', big: 1 },
+      { k: 'GEMM, n = ' + n, I: 2 * n / (3 * w), c: K.ink, note: '2n³ FLOPs on 3n² numbers' }
+    ];
+  }
+  function attain(I) { var G = GPU[g]; return Math.min(G[prec], I * G.bw); }
+  var pr = new Plot($('roof'), { aspect: .56, minH: 300, xlim: [0.01, 10000], ylim: [0.01, 2000], xlog: true, ylog: true,
+    xlabel: 'arithmetic intensity (FLOPs per byte)', ylabel: 'attainable TFLOP/s', margin: { t: 30 } }, function (p) {
+    var G = GPU[g], P = G[prec], ridge = P / G.bw, ks = kernels();
+    p.frame(); p.clip(true);
+    var xs = [], ys = []; for (var e = -2; e <= 4.001; e += .02) { var I = Math.pow(10, e); xs.push(I); ys.push(attain(I)); }
+    p.area(xs, ys, 0.01, { color: K.acc, alpha: .05 });
+    p.line(xs, ys, { color: K.ink, width: 2.6 });
+    p.line([ridge, ridge], [0.01, P], { color: K.dim, width: 1, dash: [3, 4] });
+    p.clip(false);
+    p.text(ridge, 0.012, 'ridge ' + (ridge < 10 ? ridge.toFixed(1) : Math.round(ridge)), { color: K.dim, size: 11, dx: 6, base: 'bottom' });
+    p.text(9000, P, 'peak ' + P + ' TFLOP/s', { align: 'right', color: K.ink, size: 11.5, dy: -10 });
+    p.text(0.012, 0.012 * G.bw * 1.6, G.bw + ' TB/s', { color: K.ink, size: 11.5, dy: -12 });
+    ks.forEach(function (k, j) {
+      var y = attain(k.I), on = hover === j;
+      p.pt(k.I, y, { r: on ? 8 : (k.big ? 7 : 5.5), fill: k.c, stroke: on ? K.ink : K.bg, lw: 2 });
+      if (on || (hover == null && (k.big || j === ks.length - 1))) p.text(k.I, y, k.k, { color: K.ink, size: 12, dx: j === ks.length - 1 ? -10 : 12, dy: j === ks.length - 1 ? 14 : 0, align: j === ks.length - 1 ? 'right' : 'left', halo: 1, weight: '600' });
+    });
+    p.ks = ks;
+  });
+  function read(j) {
+    var ks = kernels(), k = ks[j == null ? 6 : j], G = GPU[g], P = G[prec], a = attain(k.I), ridge = P / G.bw;
+    $('roofread').innerHTML = '<b>' + k.k + '</b> (' + k.note + ') &nbsp;&middot;&nbsp; intensity ' + (k.I < 1 ? k.I.toFixed(3) : k.I.toFixed(1)) +
+      ' FLOP/B &nbsp;&middot;&nbsp; attainable ' + (a < 1 ? a.toFixed(2) : a.toFixed(1)) + ' TFLOP/s = <b>' + (100 * a / P).toFixed(a / P < .01 ? 2 : 1) +
+      '% of peak</b> &nbsp;&middot;&nbsp; ' + (k.I < ridge ? 'memory-bound' : 'compute-bound');
+  }
+  function chips() {
+    $('klist').innerHTML = kernels().map(function (k, j) {
+      return '<button class="btn' + (hover === j ? ' on' : '') + '" data-k="' + j + '" style="font-weight:500"><i style="display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:' + k.c + '"></i>' + k.k + '</button>';
+    }).join('');
+    [].forEach.call($('klist').querySelectorAll('.btn'), function (b) {
+      var j = +b.getAttribute('data-k');
+      b.onmouseenter = b.onfocus = b.onclick = function () { if (hover !== j) { hover = j; pr.redraw(); read(j); markChips(); } };
+    });
+  }
+  function markChips() { [].forEach.call($('klist').querySelectorAll('.btn'), function (b) { b.classList.toggle('on', +b.getAttribute('data-k') === hover); }); }
+  function up() { $('bato').textContent = Math.pow(2, +$('bat').value); pr.redraw(); read(hover); chips(); }
+  $('roof').addEventListener('mousemove', function (e) {
+    var r = this.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, best = null, bd = 400;
+    (pr.ks || []).forEach(function (k, j) { var dx = pr.X(k.I) - x, dy = pr.Y(attain(k.I)) - y, d = dx * dx + dy * dy; if (d < bd) { bd = d; best = j; } });
+    if (best !== hover) { hover = best; pr.redraw(); read(hover); markChips(); }
+  });
+  $('roof').addEventListener('mouseleave', function () { hover = null; pr.redraw(); read(null); markChips(); });
+  function group(id, attr, set) {
+    [].forEach.call(document.querySelectorAll('#' + id + ' .btn'), function (b) {
+      b.onclick = function () {
+        [].forEach.call(document.querySelectorAll('#' + id + ' .btn'), function (x) { x.classList.remove('on'); });
+        b.classList.add('on'); set(b.getAttribute(attr)); up();
+      };
+    });
+  }
+  group('gpu', 'data-g', function (v) { g = v; });
+  group('prec', 'data-p', function (v) { prec = v; });
+  $('bat').addEventListener('input', up);
+  up();
+})();
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</body></html>

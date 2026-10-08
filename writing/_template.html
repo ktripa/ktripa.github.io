@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>POST TITLE</title>
+<meta name="description" content="One sentence for search and link previews.">
+<meta property="og:title" content="POST TITLE">
+<meta property="og:description" content="One short line.">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/post.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+</head><body>
+<nav><div class="wrap wide">
+  <a class="me" href="../index.html">Kumar Puran Tripathy</a>
+  <a href="../index.html">Bio</a><a href="../research.html">Research</a><a href="../publications.html">Publications</a><a href="../software.html">Software</a><a href="../writing/" class="on">Writing</a>
+</div></nav>
+
+<article class="post">
+<header class="post-head">
+  <div class="eyebrow">Topic &middot; Topic</div>
+  <h1>POST TITLE</h1>
+  <p class="dek">Two sentences: the question, and why the answer is interesting.</p>
+  <div class="byline"><img src="../assets/photo.jpg" alt=""><div><b>Kumar Puran Tripathy</b>Month Year</div></div>
+</header>
+
+<p>Opening paragraph. Inline math like $c_t = f c_{t-1}$ works.<span class="mnote">Margin note:
+floats right on wide screens, inline on phones.</span></p>
+
+<h2>Section</h2>
+$$L(N,D) = E + \frac{A}{N^{\alpha}}$$
+
+<figure class="fig breakout"><div class="panel">
+  <div class="controls"><label>knob <input type="range" id="k" min="0" max="1" step="0.01" value="0.5"><output id="ko"></output></label></div>
+  <canvas id="c"></canvas>
+</div>
+<figcaption><b>Figure 1.</b> What to look at, and what to try.</figcaption>
+</figure>
+
+<hr>
+<h3>References</h3>
+<ol class="refs"><li>Author, A. (Year). Title. <i>Venue</i>.</li></ol>
+
+<div class="post-foot">How the figures are computed.<div class="next" id="next"></div></div>
+</article>
+
+<footer><div class="wrap">
+  Oak Ridge, Tennessee.
+  <a href="mailto:tripathypuranbdk@gmail.com">tripathypuranbdk@gmail.com</a>
+</div></footer>
+
+<script src="../assets/js/posts.js"></script>
+<script src="../assets/js/plot.js"></script>
+<script>
+renderNext(document.getElementById('next'), 'SLUG');
+(function () {
+  var K = Plot.COL, $ = function (id) { return document.getElementById(id); };
+  var xs = []; for (var i = 0; i <= 100; i++) xs.push(i / 100);
+  var p = new Plot($('c'), { aspect: .45, xlim: [0, 1], ylim: [0, 1], xlabel: 'x', ylabel: 'y' }, function (p) {
+    var k = +$('k').value; p.frame();
+    p.line(xs, xs.map(function (x) { return Math.pow(x, 1 + 4 * k); }), { color: K.acc, width: 2.4 });
+  });
+  $('k').addEventListener('input', function () { $('ko').textContent = this.value; p.redraw(); });
+  $('ko').textContent = $('k').value;
+})();
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</body></html>

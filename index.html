@@ -7,8 +7,7 @@
 </head><body>
 <nav><div class="wrap wide">
   <a class="me" href="index.html">Kumar Puran Tripathy</a>
-  <a href="index.html" class="on">Bio</a><a href="research.html">Research</a>
-  <a href="publications.html">Publications</a><a href="software.html">Software</a>
+  <a href="index.html" class="on">Bio</a><a href="research.html">Research</a><a href="publications.html">Publications</a><a href="software.html">Software</a><a href="writing/">Writing</a>
 </div></nav>
 
 <div class="wrap"><div class="hero">
@@ -45,6 +44,57 @@
 </section>
 
 <section>
+  <h2>Current work: FlashCAT</h2>
+  <p>FlashCAT computes six flash drought indices from a single interface and runs them over
+  the whole globe. The explorer below maps every index at 0.25 degrees for 1980 to 2022 and
+  gives the local record for any land cell you point at.</p>
+  <a href="flashcat/"><img class="shot" src="assets/flashcat-explorer.jpg"
+     alt="FlashCAT global flash drought explorer"></a>
+  <p class="cap">FlashCAT global flash drought explorer.
+  <a href="flashcat/">Open the explorer</a> or read
+  <a href="software.html">more about the package</a>.</p>
+
+  <h3>What the globe looks like</h3>
+  <p>Running all six indices over GLEAM v3.8a gives a per-cell, per-year record of flash
+  drought frequency and duration. Pick an index and a view; click the figure for full
+  resolution.</p>
+  <div class="viewer">
+    <div class="tabs" id="fc-idx" role="tablist" aria-label="Index"></div>
+    <div class="tabs views" id="fc-view" role="tablist" aria-label="View"></div>
+    <a class="vstage" id="fc-link" href="figures/eddi_climatology.jpg"><img id="fc-img" src="figures/eddi_climatology.jpg" alt="EDDI-14 climatology"></a>
+    <p class="vcap" id="fc-cap"></p>
+  </div>
+  <p class="cap" style="margin-top:10px">All 31 figures on one page:
+  <a href="flashcat-figures.html">the full gallery</a>.</p>
+</section>
+
+<section>
+  <div class="eyebrow">New work</div>
+  <h2 style="margin-top:6px">Attributing fire weather with attention</h2>
+  <div class="newwork">
+    <svg id="fwi" viewBox="0 0 520 300" role="img" aria-label="Three-branch model: concurrent weather, twelve antecedent weeks through an LSTM pooled by attention, and static landscape, merged by an MLP into weekly Fire Weather Index"></svg>
+    <div>
+      <p>Why was fire weather extreme in a given week: the weather that week, or the months
+      of drying that came before it? I am building a model to answer that for Texas,
+      Oklahoma, New Mexico and Arizona, weekly at 0.25 degrees from 2001 to 2021.</p>
+      <p>Three branches feed one head. Concurrent weather goes through a dense encoder. The
+      twelve preceding weeks of soil moisture, NDVI and vegetation optical depth go through
+      an LSTM whose hidden states are pooled by additive attention, so the weights say how
+      far back the landscape's memory reaches. Static landscape properties form the third
+      branch. It is built for attribution, not forecasting: the Fire Weather Index is never
+      an input, and every branch subset can be ablated.</p>
+      <p class="small"><a href="https://github.com/ktripa/wf_lstm_attn">Code on GitHub</a></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Writing</h2><a href="writing/">All notes</a></div>
+  <p class="dim" style="margin-top:0">Long-form explainers with figures you can push on.</p>
+  <div id="home-posts"></div>
+</section>
+
+<section>
   <h2>Positions and education</h2>
   <div class="tl"><div class="when">2026 to now</div>
     <div><b>Postdoctoral Research Associate</b>, Oak Ridge National Laboratory</div></div>
@@ -62,21 +112,12 @@
   a note. Otherwise you will usually find me with a novel or in the kitchen.</p>
 </section>
 
-<section>
-  <h2>Current work</h2>
-  <p>FlashCAT computes six flash drought indices from a single interface and runs them over
-  the whole globe. The explorer below maps every index at 0.25 degrees for 1980 to 2022 and
-  gives the local record for any land cell you point at.</p>
-  <a href="flashcat/"><img class="shot" src="assets/flashcat-explorer.jpg"
-     alt="FlashCAT global flash drought explorer"></a>
-  <p class="cap">FlashCAT global flash drought explorer.
-  <a href="flashcat/">Open the explorer</a> or read
-  <a href="software.html">more about the package</a>.</p>
-</section>
 </div>
 
 <footer><div class="wrap">
   Oak Ridge, Tennessee.
   <a href="mailto:tripathypuranbdk@gmail.com">tripathypuranbdk@gmail.com</a>
 </div></footer>
+<script src="assets/js/posts.js"></script>
+<script src="assets/js/home.js"></script>
 </body></html>
