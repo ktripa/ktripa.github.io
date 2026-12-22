@@ -1,0 +1,56 @@
+# Installation
+
+FlashCAT needs Python 3.9 or newer. The core package depends only on NumPy, pandas and SciPy.
+
+## With pip
+
+```bash
+pip install flashcat
+```
+
+Optional extras add support for gridded data and the web service:
+
+| Command | Adds | Needed for |
+|---|---|---|
+| `pip install "flashcat[netcdf]"` | xarray, netCDF4, dask | reading and writing NetCDF, gridded input |
+| `pip install "flashcat[plot]"` | matplotlib | the plots in these pages |
+| `pip install "flashcat[geo]"` | geopandas, rioxarray | clipping grids to shapefiles |
+| `pip install "flashcat[api]"` | FastAPI, uvicorn | the HTTP service in {mod}`flashcat.api` |
+| `pip install "flashcat[full]"` | all of the above | everything |
+
+Most users want `pip install "flashcat[netcdf,plot]"`.
+
+## In a conda environment
+
+A conda-forge package is in review. Until it is available, create an environment with conda and install FlashCAT into it with pip:
+
+```bash
+conda create -n flashcat -c conda-forge python=3.12 numpy pandas scipy xarray netcdf4 matplotlib
+conda activate flashcat
+pip install flashcat
+```
+
+## From source
+
+```bash
+git clone https://github.com/ktripa/flashcat.git
+cd flashcat
+pip install -e ".[full,dev]"
+pytest tests
+```
+
+## Check the installation
+
+```python
+import flashcat as fc
+print(fc.__version__)
+```
+
+## Sample data
+
+The examples in these pages use two small extracts of GLEAM v3.8a (Martens et al., 2017), with daily potential evaporation `Ep`, actual evaporation `E` and root-zone soil moisture `SM`:
+
+- {download}`gleam_point_30.125N_97.375W_1980_2022.csv <_data/gleam_point_30.125N_97.375W_1980_2022.csv>`: one grid cell near Austin, Texas, 1980 to 2022, as CSV (0.5 MB).
+- {download}`gleam_central_texas_2000_2022.nc <_data/gleam_central_texas_2000_2022.nc>`: a 10 by 10 grid over central Texas at 0.25°, 2000 to 2022, as NetCDF (7 MB).
+
+Download them into your working folder to run the code on these pages as written.

@@ -1,0 +1,6 @@
+flashcat.calc_spei
+==================
+
+.. currentmodule:: flashcat
+
+.. autofunction:: calc_spei

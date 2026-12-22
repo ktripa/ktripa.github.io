@@ -1,0 +1,6 @@
+flashcat.fit_gamma
+==================
+
+.. currentmodule:: flashcat
+
+.. autofunction:: fit_gamma

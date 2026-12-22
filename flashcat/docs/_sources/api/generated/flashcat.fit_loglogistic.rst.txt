@@ -1,0 +1,6 @@
+flashcat.fit_loglogistic
+========================
+
+.. currentmodule:: flashcat
+
+.. autofunction:: fit_loglogistic

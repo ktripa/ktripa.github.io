@@ -1,0 +1,6 @@
+flashcat.calc_smpd
+==================
+
+.. currentmodule:: flashcat
+
+.. autofunction:: calc_smpd

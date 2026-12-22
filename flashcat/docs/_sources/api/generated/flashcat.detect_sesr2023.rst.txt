@@ -1,0 +1,6 @@
+flashcat.detect_sesr2023
+========================
+
+.. currentmodule:: flashcat
+
+.. autofunction:: detect_sesr2023

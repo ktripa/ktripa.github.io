@@ -1,0 +1,143 @@
+---
+file_format: mystnb
+kernelspec:
+  name: python3
+  display_name: Python 3
+---
+
+# Identifying flash drought events
+
+```{code-cell} ipython3
+:tags: [remove-cell]
+import os, warnings
+os.chdir("../_data")
+warnings.filterwarnings("ignore")
+import matplotlib.pyplot as plt
+plt.rcParams.update({"date.converter": "concise", "figure.dpi": 110, "font.size": 10, "axes.spines.top": False, "axes.spines.right": False})
+```
+
+An index is a time series; an event is a period with a start, a peak and an end. FlashCAT's detectors turn an index into an **event table** with one row per event. This page explains that table, the duration bounds every detector accepts, and the tools for summarizing events.
+
+```{code-cell} ipython3
+import pandas as pd
+import flashcat as fc
+
+df = pd.read_csv("gleam_point_30.125N_97.375W_1980_2022.csv", index_col="date", parse_dates=True)
+eddi = fc.calc_eddi(df["Ep"], scale=14)
+smpd = fc.calc_smpd(df["SM"])
+```
+
+## The detectors
+
+| Detector | Input | Rule |
+|---|---|---|
+| {func}`~flashcat.detect_flash_drought` | any daily percentile or z-score index (EDDI, ESI, SPI, ...) | percentile change over a window ending in drought, then persistence |
+| {func}`~flashcat.detect_sesr` | output of {func}`~flashcat.calc_sesr` | Christian et al. (2019) |
+| {func}`~flashcat.detect_sesr2023` | output of {func}`~flashcat.calc_sesr2023` | Christian et al. (2023) |
+| {func}`~flashcat.detect_smvi` | output of {func}`~flashcat.calc_smvi` | Osman et al. (2021) |
+| {func}`~flashcat.detect_smpd` | output of {func}`~flashcat.calc_smpd` | Ford and Labosier (2017) |
+| {func}`~flashcat.detect_fd_rzsm` | output of {func}`~flashcat.calc_smpd` | Yuan et al. (2019) |
+| {func}`~flashcat.detect_rci` | output of {func}`~flashcat.calc_rci` | RCI with the ESI drought state |
+| {func}`~flashcat.detect_fdii` | output of {func}`~flashcat.calc_fdii` | Otkin et al. (2021, 2024) |
+| {func}`~flashcat.detect_fd_spei` | output of {func}`~flashcat.calc_spei_daily` | Noguera et al. (2020) |
+
+Every threshold of every rule is a keyword argument with the published value as its default, so a rule can be tested with other thresholds:
+
+```{code-cell} ipython3
+strict = fc.detect_flash_drought(eddi, scale=14, onset_change=60, threshold=90)
+default = fc.detect_flash_drought(eddi, scale=14)
+print(f"default rule: {len(default)} events; 60-point change to the 90th percentile: {len(strict)} events")
+```
+
+## The event table
+
+```{code-cell} ipython3
+events = fc.detect_flash_drought(eddi, scale=14, max_days=90, min_days=15)
+events.iloc[-1]
+```
+
+Columns shared by all detectors:
+
+`event_id`
+: Sequential number of the event (per cell on a grid).
+
+`onset_date`, `peak_date`, `end_date`
+: When the drought state was reached, when the index was most extreme, and the last day of the event.
+
+`duration_days`
+: Days from onset to end.
+
+`onset_percentile`, `peak_percentile`, `mean_percentile`
+: Index percentile at onset, at peak, and averaged over the event. For dry-high indices like EDDI the percentiles are high; for dry-low indices they are low.
+
+`terminated`
+: `True` if the index left the drought state before the record ended.
+
+Rate and severity columns depend on the time step. Daily detectors report `onset_rate_pct_per_day`, `days_to_peak` and `severity_pct_days`. Pentad detectors report `decline_start_date`, `duration_pentads`, `onset_rate_pct_per_pentad` and `severity_pct_pentads`. Each rule adds its own diagnostics, for example `n_changes` and `mean_dsesr_star_pct` for SESR, `min_smvi` for SMVI, `onset_stage_days` and `mean_relative_depletion` for FD-RZSM, and `max_fdii` for FDII.
+
+To keep only some columns, pass `columns=`:
+
+```{code-cell} ipython3
+fc.detect_flash_drought(eddi, scale=14, columns=["onset_date", "end_date", "peak_percentile"]).tail(3)
+```
+
+## The flash window: `max_days` and `min_days`
+
+A published rule ends an event only when the index leaves the drought state. Where a flash drought develops into a long drought, one "event" can therefore last for seasons. Flash drought is the rapid *onset*, so FlashCAT separates the two with `max_days`:
+
+- `max_days=90` caps the **flash duration** at 90 days. Events still in drought after 90 days are kept but labeled `outcome="transitioned"`, meaning the flash drought became a conventional drought. Events that ended within the window are labeled `"recovered"`.
+- `min_days=15` drops events shorter than 15 days (three pentads), which for pentad rules are often a single dry pentad or two.
+
+Both bounds add three columns: `flash_duration_days` (capped at `max_days`), `total_dry_days` (not capped) and `outcome`.
+
+```{code-cell} ipython3
+ev = fc.detect_fd_rzsm(smpd, max_days=90, min_days=15)
+ev[["onset_date", "end_date", "total_dry_days", "flash_duration_days", "outcome"]]
+```
+
+Both arguments default to `None` (no bound) in the detectors, so that the published rule is reproduced exactly unless you ask otherwise. The same bounds can be applied afterwards to any table with {func}`~flashcat.constrain_events`, whose defaults are 90 and 15 days:
+
+```{code-cell} ipython3
+raw = fc.detect_fd_rzsm(smpd)
+bounded = fc.constrain_events(raw)                # max_days=90, min_days=15
+print(f"{len(raw)} events by the published rule, {len(bounded)} after the bounds; "
+      f"{(bounded.outcome == 'transitioned').sum()} transitioned to drought")
+```
+
+## Summaries
+
+{func}`~flashcat.summarize_events` reduces a table to counts and mean and extreme statistics. On a grid it groups by cell; pass `by=` for any other grouping.
+
+```{code-cell} ipython3
+events["decade"] = (pd.to_datetime(events["onset_date"]).dt.year // 10) * 10
+fc.summarize_events(events, by=["decade"]).round(1)
+```
+
+When does flash drought begin through the year?
+
+```{code-cell} ipython3
+month = pd.to_datetime(events["onset_date"]).dt.month
+counts = month.value_counts().reindex(range(1, 13), fill_value=0)
+fig, ax = plt.subplots(figsize=(7, 2.6))
+ax.bar(counts.index, counts.values, color="#c0392b")
+ax.set_xticks(range(1, 13), ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"])
+ax.set_ylabel("events"); ax.set_title("Onset month of EDDI-14 flash droughts, 1980–2022", loc="left");
+```
+
+## Rapid intensification only
+
+{func}`~flashcat.detect_rapid_intensification` flags every time step that meets the onset criterion, without the persistence and termination tests. It is useful for mapping how often rapid intensification happens, whether or not a drought follows.
+
+```{code-cell} ipython3
+flags = fc.detect_rapid_intensification(eddi, scale=14)
+flags.groupby(flags.index.year).sum().loc[2005:2015]
+```
+
+## Saving event tables
+
+Pass `output_file=` to any detector or to {func}`~flashcat.summarize_events`, or use pandas:
+
+```python
+fc.detect_smvi(fc.calc_smvi(sm), max_days=90, min_days=15, output_file="smvi_events.csv")
+events.to_parquet("eddi_events.parquet")
+```

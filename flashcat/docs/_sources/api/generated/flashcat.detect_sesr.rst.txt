@@ -1,0 +1,6 @@
+flashcat.detect_sesr
+====================
+
+.. currentmodule:: flashcat
+
+.. autofunction:: detect_sesr

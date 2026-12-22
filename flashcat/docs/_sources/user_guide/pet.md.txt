@@ -1,0 +1,101 @@
+---
+file_format: mystnb
+kernelspec:
+  name: python3
+  display_name: Python 3
+---
+
+# Potential evapotranspiration
+
+```{code-cell} ipython3
+:tags: [remove-cell]
+import warnings
+warnings.filterwarnings("ignore")
+import matplotlib.pyplot as plt
+plt.rcParams.update({"date.converter": "concise", "figure.dpi": 110, "font.size": 10, "axes.spines.top": False, "axes.spines.right": False})
+```
+
+EDDI, ESI, SESR, RCI, SPEI and PDSI all need potential evapotranspiration (PET). If your dataset already provides it, as GLEAM, ERA5-Land and many land surface models do, use that. Otherwise FlashCAT estimates it with one of four methods.
+
+| Function | Time step | Inputs | Use when |
+|---|---|---|---|
+| {func}`~flashcat.calc_penman_monteith` | daily | temperature, humidity, wind, radiation | full weather data are available; the FAO-56 reference standard |
+| {func}`~flashcat.calc_priestley_taylor` | daily | temperature, radiation | radiation is known but wind and humidity are not |
+| {func}`~flashcat.calc_hargreaves` | daily | minimum and maximum temperature, latitude | only temperature is available |
+| {func}`~flashcat.calc_thornthwaite` | monthly | mean temperature, latitude | monthly indices such as SPEI and PDSI from temperature alone |
+
+All four return mm per day (Thornthwaite returns mm per month), in the type they were given, and all accept gridded input with latitude read from the coordinates.
+
+## An example year
+
+The weather below is **made up for illustration**: a smooth seasonal cycle plus noise, at latitude 30°N.
+
+```{code-cell} ipython3
+import numpy as np
+import pandas as pd
+import flashcat as fc
+
+rng = np.random.default_rng(1)
+dates = pd.date_range("2020-01-01", "2020-12-31", freq="D")
+season = np.sin(2 * np.pi * (dates.day_of_year - 105) / 365)
+
+tmean = 20 + 9 * season + rng.normal(0, 1.5, len(dates))      # °C
+tmin, tmax = tmean - 6, tmean + 6
+rh = 65 - 10 * season + rng.normal(0, 5, len(dates))           # %
+wind = 3 + rng.normal(0, 0.5, len(dates)).clip(-2, 2)          # m/s at 2 m
+rs = 18 + 8 * season + rng.normal(0, 2, len(dates))            # incoming solar, MJ m-2 day-1
+
+w = pd.DataFrame({"tmean": tmean, "tmin": tmin, "tmax": tmax, "rh": rh, "wind": wind, "rs": rs}, index=dates)
+w.head(3).round(1)
+```
+
+### FAO-56 Penman-Monteith
+
+Pass net radiation, or incoming solar radiation with `radiation_kind="solar"`. With solar radiation, FlashCAT derives net radiation through FAO-56 equations 37 to 40, which need latitude and the daily temperature range. Elevation sets the psychrometric constant.
+
+```{code-cell} ipython3
+pm = fc.calc_penman_monteith(w["tmean"], w["rh"], w["wind"], w["rs"], lat=30.0, elevation=150,
+                             tmin=w["tmin"], tmax=w["tmax"], radiation_kind="solar")
+pm.describe().round(2)
+```
+
+The implementation reproduces FAO-56 Example 17 (Brussels, 6 July), with 3.88 mm per day against the published 3.9 mm per day.
+
+### Priestley-Taylor, Hargreaves and Thornthwaite
+
+```{code-cell} ipython3
+pt = fc.calc_priestley_taylor(w["tmean"], w["rs"], lat=30.0, elevation=150,
+                              tmin=w["tmin"], tmax=w["tmax"], rh=w["rh"], radiation_kind="solar")
+hg = fc.calc_hargreaves(w["tmin"], w["tmax"], lat=30.0)
+
+t_month = fc.daily_to_monthly(w["tmean"])                     # monthly mean temperature
+th = fc.calc_thornthwaite(t_month, lat=30.0)                   # mm per month
+th_daily = th / th.index.days_in_month                         # mm per day, to compare
+
+fig, ax = plt.subplots(figsize=(9, 3.2))
+for s, label, c in [(pm, "Penman-Monteith", "#1f6f8b"), (pt, "Priestley-Taylor", "#6a9f58"), (hg, "Hargreaves", "#b3541e")]:
+    ax.plot(s.rolling(7, center=True).mean(), label=label, color=c, lw=1.6)
+ax.step(th_daily.index, th_daily, where="post", color="0.3", lw=1.6, label="Thornthwaite (monthly)")
+ax.set_ylabel("PET (mm day$^{-1}$)"); ax.legend(frameon=False, ncol=2)
+ax.set_title("Four PET estimates for the same weather, 7-day means", loc="left");
+```
+
+The methods differ by design: temperature-only methods cannot see humidity or wind, which is why Penman-Monteith is the reference.
+
+## On a grid
+
+Gridded inputs work the same way. Hargreaves and Thornthwaite take the latitude of each cell from the `lat` coordinate, so no `lat=` argument is needed:
+
+```python
+import xarray as xr
+met = xr.open_dataset("era5_daily.nc")
+pet = fc.calc_hargreaves(met["tmin"], met["tmax"])            # DataArray, mm/day
+pet.to_netcdf("pet_hargreaves.nc")
+```
+
+## Notes on each method
+
+- **Penman-Monteith** treats ground heat flux as zero at the daily step (FAO-56 equation 42). Without `tmin` and `tmax` the saturation vapour pressure is taken at the mean temperature, which biases it low.
+- **Priestley-Taylor** uses `alpha=1.26` by default.
+- **Hargreaves** uses the diurnal temperature range as a proxy for cloudiness, with extraterrestrial radiation computed from latitude and day of year.
+- **Thornthwaite** computes the heat index over each calendar year, so supply whole years. At or above 26.5 °C it uses the Willmott et al. (1985) quadratic, without which PET is overestimated by about 1.8 times at 36 °C.

@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Getting started &#8212; FlashCAT 1.0.0</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=607ec07a" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="_static/documentation_options.js?v=8d563738"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=fd10adb8"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'quickstart';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Installation" href="installation.html" />
+    <link rel="prev" title="FlashCAT" href="index.html" />
+<script>
+  try { localStorage.setItem("mode", "light"); localStorage.setItem("theme", "light"); } catch (e) {}
+  document.documentElement.dataset.mode = "light";
+  document.documentElement.dataset.theme = "light";
+</script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.0.0" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">FlashCAT</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="user_guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="gallery.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="references.html">
+    References
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="citing.html">
+    Citing FlashCAT
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="changelog.html">
+    Release notes
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ktripa/flashcat" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/flashcat/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="user_guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="gallery.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="references.html">
+    References
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="citing.html">
+    Citing FlashCAT
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="changelog.html">
+    Release notes
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ktripa/flashcat" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/flashcat/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Getting started</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="getting-started">
+<h1>Getting started<a class="headerlink" href="#getting-started" title="Link to this heading">#</a></h1>
+<p>This page goes from a daily weather series to a table of flash drought events in a few calls. It uses the <a class="reference download internal" download="" href="_downloads/769c6e80f9f2abe583744215bf3cb3a4/gleam_point_30.125N_97.375W_1980_2022.csv"><code class="xref download docutils literal notranslate"><span class="pre">sample</span> <span class="pre">CSV</span></code></a>: daily GLEAM potential evaporation <code class="docutils literal notranslate"><span class="pre">Ep</span></code>, actual evaporation <code class="docutils literal notranslate"><span class="pre">E</span></code> and root-zone soil moisture <code class="docutils literal notranslate"><span class="pre">SM</span></code> at one grid cell in central Texas, 1980 to 2022. Install FlashCAT first (<a class="reference internal" href="installation.html"><span class="doc">Installation</span></a>).</p>
+<section id="read-the-data">
+<span id="1-read-the-data"></span><h2>1. Read the data<a class="headerlink" href="#read-the-data" title="Link to this heading">#</a></h2>
+<p>FlashCAT works on ordinary pandas and xarray objects, so read the data the usual way.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">flashcat</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">fc</span>
+
+<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"gleam_point_30.125N_97.375W_1980_2022.csv"</span><span class="p">,</span>
+                 <span class="n">index_col</span><span class="o">=</span><span class="s2">"date"</span><span class="p">,</span> <span class="n">parse_dates</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">df</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Ep</th>
+      <th>E</th>
+      <th>SM</th>
+    </tr>
+    <tr>
+      <th>date</th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>1980-01-01</th>
+      <td>1.10884</td>
+      <td>0.92670</td>
+      <td>0.29577</td>
+    </tr>
+    <tr>
+      <th>1980-01-02</th>
+      <td>0.51351</td>
+      <td>0.46445</td>
+      <td>0.29893</td>
+    </tr>
+    <tr>
+      <th>1980-01-03</th>
+      <td>1.15829</td>
+      <td>1.10495</td>
+      <td>0.29860</td>
+    </tr>
+    <tr>
+      <th>1980-01-04</th>
+      <td>1.02505</td>
+      <td>0.88317</td>
+      <td>0.29783</td>
+    </tr>
+    <tr>
+      <th>1980-01-05</th>
+      <td>1.13375</td>
+      <td>0.95866</td>
+      <td>0.29701</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+<section id="compute-an-index">
+<span id="2-compute-an-index"></span><h2>2. Compute an index<a class="headerlink" href="#compute-an-index" title="Link to this heading">#</a></h2>
+<p>The Evaporative Demand Drought Index (EDDI) standardizes potential evaporation, accumulated over a window, against its calendar-day climatology. Positive EDDI means unusually high evaporative demand.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">eddi</span> <span class="o">=</span> <span class="n">fc</span><span class="o">.</span><span class="n">calc_eddi</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"Ep"</span><span class="p">],</span> <span class="n">scale</span><span class="o">=</span><span class="mi">14</span><span class="p">)</span>     <span class="c1"># 14-day accumulation</span>
+<span class="n">eddi</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"2011-06-01"</span><span class="p">:</span><span class="s2">"2011-06-07"</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>date
+2011-06-01    0.927155
+2011-06-02    1.541986
+2011-06-03    2.160044
+2011-06-04    2.160044
+2011-06-05    2.160044
+2011-06-06    2.160044
+2011-06-07    1.541986
+Name: eddi_14, dtype: float64
+</pre></div>
+</div>
+</div>
+</div>
+<p>The result is a Series named <code class="docutils literal notranslate"><span class="pre">eddi_14</span></code> with the same dates as the input. The first 13 days are NaN because the accumulation looks back 14 days.</p>
+</section>
+<section id="identify-flash-drought-events">
+<span id="3-identify-flash-drought-events"></span><h2>3. Identify flash drought events<a class="headerlink" href="#identify-flash-drought-events" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="api/generated/flashcat.detect_flash_drought.html#flashcat.detect_flash_drought" title="flashcat.detect_flash_drought"><code class="xref py py-func docutils literal notranslate"><span class="pre">detect_flash_drought()</span></code></a> applies a percentile-change rule. Onset is a rise of at least 50 percentile points over the accumulation window that ends in the dry state (above the 80th percentile for EDDI). The index must then stay in the dry state for at least the accumulation window. The function reads the dry tail from the series name, so <code class="docutils literal notranslate"><span class="pre">eddi_14</span></code> is treated as dry when high.</p>
+<p><code class="docutils literal notranslate"><span class="pre">max_days=90</span></code> caps the flash phase at 90 days and labels events that are still dry after that as having <em>transitioned</em> to conventional drought. <code class="docutils literal notranslate"><span class="pre">min_days=15</span></code> drops events shorter than 15 days.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">events</span> <span class="o">=</span> <span class="n">fc</span><span class="o">.</span><span class="n">detect_flash_drought</span><span class="p">(</span><span class="n">eddi</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span> <span class="n">max_days</span><span class="o">=</span><span class="mi">90</span><span class="p">,</span> <span class="n">min_days</span><span class="o">=</span><span class="mi">15</span><span class="p">)</span>
+<span class="n">events</span><span class="p">[[</span><span class="s2">"onset_date"</span><span class="p">,</span> <span class="s2">"peak_date"</span><span class="p">,</span> <span class="s2">"end_date"</span><span class="p">,</span> <span class="s2">"flash_duration_days"</span><span class="p">,</span>
+        <span class="s2">"onset_rate_pct_per_day"</span><span class="p">,</span> <span class="s2">"peak_percentile"</span><span class="p">,</span> <span class="s2">"outcome"</span><span class="p">]]</span><span class="o">.</span><span class="n">tail</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>onset_date</th>
+      <th>peak_date</th>
+      <th>end_date</th>
+      <th>flash_duration_days</th>
+      <th>onset_rate_pct_per_day</th>
+      <th>peak_percentile</th>
+      <th>outcome</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>67</th>
+      <td>2020-10-08</td>
+      <td>2020-10-12</td>
+      <td>2020-10-23</td>
+      <td>16</td>
+      <td>4.780</td>
+      <td>98.46</td>
+      <td>recovered</td>
+    </tr>
+    <tr>
+      <th>68</th>
+      <td>2021-03-15</td>
+      <td>2021-03-28</td>
+      <td>2021-03-30</td>
+      <td>16</td>
+      <td>5.110</td>
+      <td>84.62</td>
+      <td>recovered</td>
+    </tr>
+    <tr>
+      <th>69</th>
+      <td>2022-03-22</td>
+      <td>2022-03-25</td>
+      <td>2022-04-18</td>
+      <td>28</td>
+      <td>5.934</td>
+      <td>98.46</td>
+      <td>recovered</td>
+    </tr>
+    <tr>
+      <th>70</th>
+      <td>2022-05-09</td>
+      <td>2022-05-13</td>
+      <td>2022-08-05</td>
+      <td>89</td>
+      <td>5.110</td>
+      <td>98.46</td>
+      <td>recovered</td>
+    </tr>
+    <tr>
+      <th>71</th>
+      <td>2022-09-18</td>
+      <td>2022-09-29</td>
+      <td>2022-10-31</td>
+      <td>44</td>
+      <td>5.769</td>
+      <td>98.46</td>
+      <td>recovered</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p>Each row is one event. The columns are explained in <a class="reference internal" href="user_guide/events.html"><span class="doc">Identifying flash drought events</span></a>.</p>
+</section>
+<section id="look-at-a-year">
+<span id="4-look-at-a-year"></span><h2>4. Look at a year<a class="headerlink" href="#look-at-a-year" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">eddi</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"2011"</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#c0392b"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.4</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mf">0.84</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"k"</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.8</span><span class="p">)</span>            <span class="c1"># z-score of the 80th percentile</span>
+<span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">ev</span> <span class="ow">in</span> <span class="n">events</span><span class="o">.</span><span class="n">iterrows</span><span class="p">():</span>
+    <span class="n">on</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">(</span><span class="n">ev</span><span class="o">.</span><span class="n">onset_date</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">axvspan</span><span class="p">(</span><span class="n">on</span><span class="p">,</span> <span class="n">on</span> <span class="o">+</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">ev</span><span class="o">.</span><span class="n">flash_duration_days</span><span class="p">)),</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#c0392b"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">(</span><span class="s2">"2011-01-01"</span><span class="p">),</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">(</span><span class="s2">"2011-12-31"</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"EDDI-14 (z-score)"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"EDDI-14 in 2011, flash drought events shaded"</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s2">"left"</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/a34e6baa665ffb999464f379855ddb937bca534ff004aa65a971f69c8ef7c9f1.png" src="_images/a34e6baa665ffb999464f379855ddb937bca534ff004aa65a971f69c8ef7c9f1.png" />
+</div>
+</div>
+</section>
+<section id="summarize">
+<span id="5-summarize"></span><h2>5. Summarize<a class="headerlink" href="#summarize" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="api/generated/flashcat.summarize_events.html#flashcat.summarize_events" title="flashcat.summarize_events"><code class="xref py py-func docutils literal notranslate"><span class="pre">summarize_events()</span></code></a> turns an event table into statistics; for a grid it does this cell by cell.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fc</span><span class="o">.</span><span class="n">summarize_events</span><span class="p">(</span><span class="n">events</span><span class="p">)</span><span class="o">.</span><span class="n">T</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>0</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>n_events</th>
+      <td>72.000</td>
+    </tr>
+    <tr>
+      <th>mean_duration_days</th>
+      <td>30.819</td>
+    </tr>
+    <tr>
+      <th>max_duration_days</th>
+      <td>96.000</td>
+    </tr>
+    <tr>
+      <th>mean_onset_rate_pct_per_day</th>
+      <td>4.811</td>
+    </tr>
+    <tr>
+      <th>max_onset_rate_pct_per_day</th>
+      <td>6.264</td>
+    </tr>
+    <tr>
+      <th>mean_peak_percentile</th>
+      <td>95.932</td>
+    </tr>
+    <tr>
+      <th>mean_severity_pct_days</th>
+      <td>327.781</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+<section id="save">
+<span id="6-save"></span><h2>6. Save<a class="headerlink" href="#save" title="Link to this heading">#</a></h2>
+<p>Event tables are DataFrames and index grids are DataArrays, so save them with pandas and xarray, or pass <code class="docutils literal notranslate"><span class="pre">output_file=</span></code> to the detector.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">events</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="s2">"eddi14_events.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">eddi</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="s2">"eddi14.csv"</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="the-same-calls-on-a-netcdf-grid">
+<h2>The same calls on a NetCDF grid<a class="headerlink" href="#the-same-calls-on-a-netcdf-grid" title="Link to this heading">#</a></h2>
+<p>Nothing changes for gridded data except the input. FlashCAT reads latitude and time from the coordinates, computes every cell at once, and the event table gains <code class="docutils literal notranslate"><span class="pre">cell_id</span></code>, <code class="docutils literal notranslate"><span class="pre">lat</span></code> and <code class="docutils literal notranslate"><span class="pre">lon</span></code> columns.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">xarray</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xr</span>
+
+<span class="n">ds</span> <span class="o">=</span> <span class="n">xr</span><span class="o">.</span><span class="n">open_dataset</span><span class="p">(</span><span class="s2">"gleam_central_texas_2000_2022.nc"</span><span class="p">)</span>
+<span class="n">eddi_grid</span> <span class="o">=</span> <span class="n">fc</span><span class="o">.</span><span class="n">calc_eddi</span><span class="p">(</span><span class="n">ds</span><span class="p">[</span><span class="s2">"Ep"</span><span class="p">],</span> <span class="n">scale</span><span class="o">=</span><span class="mi">14</span><span class="p">)</span>
+<span class="n">events_grid</span> <span class="o">=</span> <span class="n">fc</span><span class="o">.</span><span class="n">detect_flash_drought</span><span class="p">(</span><span class="n">eddi_grid</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span> <span class="n">max_days</span><span class="o">=</span><span class="mi">90</span><span class="p">,</span> <span class="n">min_days</span><span class="o">=</span><span class="mi">15</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="n">eddi_grid</span><span class="o">.</span><span class="n">sizes</span><span class="p">))</span>
+<span class="n">events_grid</span><span class="p">[[</span><span class="s2">"cell_id"</span><span class="p">,</span> <span class="s2">"lat"</span><span class="p">,</span> <span class="s2">"lon"</span><span class="p">,</span> <span class="s2">"onset_date"</span><span class="p">,</span> <span class="s2">"flash_duration_days"</span><span class="p">,</span> <span class="s2">"outcome"</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{'time': 8401, 'lat': 10, 'lon': 10}
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>cell_id</th>
+      <th>lat</th>
+      <th>lon</th>
+      <th>onset_date</th>
+      <th>flash_duration_days</th>
+      <th>outcome</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>1</td>
+      <td>29.625</td>
+      <td>-98.875</td>
+      <td>2000-02-15</td>
+      <td>27</td>
+      <td>recovered</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>1</td>
+      <td>29.625</td>
+      <td>-98.875</td>
+      <td>2000-04-26</td>
+      <td>22</td>
+      <td>recovered</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>1</td>
+      <td>29.625</td>
+      <td>-98.875</td>
+      <td>2000-06-30</td>
+      <td>29</td>
+      <td>recovered</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>1</td>
+      <td>29.625</td>
+      <td>-98.875</td>
+      <td>2000-08-27</td>
+      <td>40</td>
+      <td>recovered</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>1</td>
+      <td>29.625</td>
+      <td>-98.875</td>
+      <td>2001-05-18</td>
+      <td>37</td>
+      <td>recovered</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+<section id="where-next">
+<h2>Where next<a class="headerlink" href="#where-next" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="user_guide/data.html"><span class="doc">Data input, NetCDF and time aggregation</span></a> for every input form, NetCDF options, time aggregation and calibration periods.</p></li>
+<li><p><a class="reference internal" href="user_guide/flash_drought_indices.html"><span class="doc">Flash drought indices</span></a> for all eight indices, what each needs and how it is computed.</p></li>
+<li><p><a class="reference internal" href="user_guide/events.html"><span class="doc">Identifying flash drought events</span></a> for the published event rules and the event table.</p></li>
+<li><p><a class="reference internal" href="user_guide/gridded.html"><span class="doc">Gridded data: maps, per-cell statistics and hotspots</span></a> for maps, per-cell statistics and hotspots.</p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="index.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">FlashCAT</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="installation.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Installation</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#read-the-data">1. Read the data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#compute-an-index">2. Compute an index</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#identify-flash-drought-events">3. Identify flash drought events</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#look-at-a-year">4. Look at a year</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summarize">5. Summarize</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#save">6. Save</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-same-calls-on-a-netcdf-grid">The same calls on a NetCDF grid</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#where-next">Where next</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2025-2026, Kumar Puran Tripathy.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

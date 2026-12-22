@@ -1,0 +1,13 @@
+/* FlashCAT documentation: small adjustments to the PyData theme */
+.hero-title { font-size: 2.6rem; font-weight: 700; margin-bottom: 0.2rem; }
+.sd-card-title { font-weight: 600; }
+table.index-table td, table.index-table th { padding: 0.35rem 0.6rem; }
+div.cell_output img { max-width: 100%; }
+.hero-sub { font-size: 1.2rem; opacity: 0.75; margin-bottom: 1.4rem; }
+/* Accent colours shared with ktripa.github.io: terracotta and teal */
+html[data-theme="light"] { --pst-color-primary: #b1471a; --pst-color-secondary: #1f6f6b; --pst-color-link: #b1471a; --pst-color-link-hover: #1f6f6b; }
+html[data-theme="dark"] { --pst-color-primary: #e0875a; --pst-color-secondary: #5fb8b0; --pst-color-link: #e0875a; --pst-color-link-hover: #5fb8b0; }
+/* API index tables */
+table.api-table { font-size: 0.92rem; }
+table.api-table td { vertical-align: top; }
+table.api-table td p { margin-bottom: 0.3rem; }

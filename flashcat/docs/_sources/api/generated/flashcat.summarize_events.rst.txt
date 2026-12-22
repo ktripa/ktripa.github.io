@@ -1,0 +1,6 @@
+flashcat.summarize_events
+=========================
+
+.. currentmodule:: flashcat
+
+.. autofunction:: summarize_events

@@ -1,0 +1,6 @@
+flashcat.calc_mfdi
+==================
+
+.. currentmodule:: flashcat
+
+.. autofunction:: calc_mfdi

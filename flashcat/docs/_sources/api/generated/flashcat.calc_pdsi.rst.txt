@@ -1,0 +1,6 @@
+flashcat.calc_pdsi
+==================
+
+.. currentmodule:: flashcat
+
+.. autofunction:: calc_pdsi

@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Flash drought indices &#8212; FlashCAT 1.0.0</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=607ec07a" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../_static/documentation_options.js?v=8d563738"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=fd10adb8"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/flash_drought_indices';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Identifying flash drought events" href="events.html" />
+    <link rel="prev" title="Drought indices: SPI, SPEI, PDSI" href="drought_indices.html" />
+<script>
+  try { localStorage.setItem("mode", "light"); localStorage.setItem("theme", "light"); } catch (e) {}
+  document.documentElement.dataset.mode = "light";
+  document.documentElement.dataset.theme = "light";
+</script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.0.0" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">FlashCAT</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../quickstart.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../gallery.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../references.html">
+    References
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../citing.html">
+    Citing FlashCAT
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../changelog.html">
+    Release notes
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ktripa/flashcat" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/flashcat/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../quickstart.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../gallery.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../references.html">
+    References
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../citing.html">
+    Citing FlashCAT
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../changelog.html">
+    Release notes
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ktripa/flashcat" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/flashcat/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="data.html">Data input, NetCDF and time aggregation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pet.html">Potential evapotranspiration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drought_indices.html">Drought indices: SPI, SPEI, PDSI</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Flash drought indices</a></li>
+<li class="toctree-l1"><a class="reference internal" href="events.html">Identifying flash drought events</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gridded.html">Gridded data: maps, per-cell statistics and hotspots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web_api.html">Web service</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">User guide</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Flash drought indices</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="flash-drought-indices">
+<h1>Flash drought indices<a class="headerlink" href="#flash-drought-indices" title="Link to this heading">#</a></h1>
+<p>A flash drought is a drought that develops unusually fast, over a few weeks, and its definition has two parts: a rapid intensification and an end state of drought. Each published index measures intensification with a different variable and a different rule. FlashCAT implements eight of them. Each index has a <code class="docutils literal notranslate"><span class="pre">calc_*</span></code> function that computes it and a <code class="docutils literal notranslate"><span class="pre">detect_*</span></code> function that applies its published event rule.</p>
+<section id="choosing-an-index">
+<h2>Choosing an index<a class="headerlink" href="#choosing-an-index" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Index</p></th>
+<th class="head"><p>Variable</p></th>
+<th class="head"><p>Step</p></th>
+<th class="head"><p>Functions</p></th>
+<th class="head"><p>Reference</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>EDDI</p></td>
+<td><p>PET</p></td>
+<td><p>daily</p></td>
+<td><p><a class="reference internal" href="../api/generated/flashcat.calc_eddi.html#flashcat.calc_eddi" title="flashcat.calc_eddi"><code class="xref py py-func docutils literal notranslate"><span class="pre">calc_eddi()</span></code></a>, <a class="reference internal" href="../api/generated/flashcat.detect_flash_drought.html#flashcat.detect_flash_drought" title="flashcat.detect_flash_drought"><code class="xref py py-func docutils literal notranslate"><span class="pre">detect_flash_drought()</span></code></a></p></td>
+<td><p>Hobbins et al. (2016)</p></td>
+</tr>
+<tr class="row-odd"><td><p>ESI</p></td>
+<td><p>ET / PET</p></td>
+<td><p>daily</p></td>
+<td><p><a class="reference internal" href="../api/generated/flashcat.calc_esi.html#flashcat.calc_esi" title="flashcat.calc_esi"><code class="xref py py-func docutils literal notranslate"><span class="pre">calc_esi()</span></code></a>, <a class="reference internal" href="../api/generated/flashcat.detect_flash_drought.html#flashcat.detect_flash_drought" title="flashcat.detect_flash_drought"><code class="xref py py-func docutils literal notranslate"><span class="pre">detect_flash_drought()</span></code></a></p></td>
+<td><p>Anderson et al. (2011)</p></td>
+</tr>
+<tr class="row-even"><td><p>SESR</p></td>
+<td><p>ET / PET</p></td>
+<td><p>pentad</p></td>
+<td><p><a class="reference internal" href="../api/generated/flashcat.calc_sesr.html#flashcat.calc_sesr" title="flashcat.calc_sesr"><code class="xref py py-func docutils literal notranslate"><span class="pre">calc_sesr()</span></code></a>, <a class="reference internal" href="../api/generated/flashcat.detect_sesr.html#flashcat.detect_sesr" title="flashcat.detect_sesr"><code class="xref py py-func docutils literal notranslate"><span class="pre">detect_sesr()</span></code></a></p></td>
+<td><p>Christian et al. (2019)</p></td>
+</tr>
+<tr class="row-odd"><td><p>SESR 2023</p></td>
+<td><p>ET / PET, soil moisture</p></td>
+<td><p>pentad</p></td>
+<td><p><a class="reference internal" href="../api/generated/flashcat.calc_sesr2023.html#flashcat.calc_sesr2023" title="flashcat.calc_sesr2023"><code class="xref py py-func docutils literal notranslate"><span class="pre">calc_sesr2023()</span></code></a>, <a class="reference internal" href="../api/generated/flashcat.detect_sesr2023.html#flashcat.detect_sesr2023" title="flashcat.detect_sesr2023"><code class="xref py py-func docutils literal notranslate"><span class="pre">detect_sesr2023()</span></code></a></p></td>
+<td><p>Christian et al. (2023)</p></td>
+</tr>
+<tr class="row-even"><td><p>SMVI</p></td>
+<td><p>soil moisture</p></td>
+<td><p>pentad</p></td>
+<td><p><a class="reference internal" href="../api/generated/flashcat.calc_smvi.html#flashcat.calc_smvi" title="flashcat.calc_smvi"><code class="xref py py-func docutils literal notranslate"><span class="pre">calc_smvi()</span></code></a>, <a class="reference internal" href="../api/generated/flashcat.detect_smvi.html#flashcat.detect_smvi" title="flashcat.detect_smvi"><code class="xref py py-func docutils literal notranslate"><span class="pre">detect_smvi()</span></code></a></p></td>
+<td><p>Osman et al. (2021)</p></td>
+</tr>
+<tr class="row-odd"><td><p>SMPD</p></td>
+<td><p>soil moisture</p></td>
+<td><p>pentad</p></td>
+<td><p><a class="reference internal" href="../api/generated/flashcat.calc_smpd.html#flashcat.calc_smpd" title="flashcat.calc_smpd"><code class="xref py py-func docutils literal notranslate"><span class="pre">calc_smpd()</span></code></a>, <a class="reference internal" href="../api/generated/flashcat.detect_smpd.html#flashcat.detect_smpd" title="flashcat.detect_smpd"><code class="xref py py-func docutils literal notranslate"><span class="pre">detect_smpd()</span></code></a></p></td>
+<td><p>Ford and Labosier (2017)</p></td>
+</tr>
+<tr class="row-even"><td><p>FD-RZSM</p></td>
+<td><p>soil moisture</p></td>
+<td><p>pentad</p></td>
+<td><p><a class="reference internal" href="../api/generated/flashcat.calc_smpd.html#flashcat.calc_smpd" title="flashcat.calc_smpd"><code class="xref py py-func docutils literal notranslate"><span class="pre">calc_smpd()</span></code></a>, <a class="reference internal" href="../api/generated/flashcat.detect_fd_rzsm.html#flashcat.detect_fd_rzsm" title="flashcat.detect_fd_rzsm"><code class="xref py py-func docutils literal notranslate"><span class="pre">detect_fd_rzsm()</span></code></a></p></td>
+<td><p>Yuan et al. (2019)</p></td>
+</tr>
+<tr class="row-odd"><td><p>RCI</p></td>
+<td><p>change in ESI</p></td>
+<td><p>daily</p></td>
+<td><p><a class="reference internal" href="../api/generated/flashcat.calc_rci.html#flashcat.calc_rci" title="flashcat.calc_rci"><code class="xref py py-func docutils literal notranslate"><span class="pre">calc_rci()</span></code></a>, <a class="reference internal" href="../api/generated/flashcat.detect_rci.html#flashcat.detect_rci" title="flashcat.detect_rci"><code class="xref py py-func docutils literal notranslate"><span class="pre">detect_rci()</span></code></a></p></td>
+<td><p>Otkin et al. (2014)</p></td>
+</tr>
+<tr class="row-even"><td><p>FDII</p></td>
+<td><p>any driver</p></td>
+<td><p>pentad or week</p></td>
+<td><p><a class="reference internal" href="../api/generated/flashcat.calc_fdii.html#flashcat.calc_fdii" title="flashcat.calc_fdii"><code class="xref py py-func docutils literal notranslate"><span class="pre">calc_fdii()</span></code></a>, <a class="reference internal" href="../api/generated/flashcat.detect_fdii.html#flashcat.detect_fdii" title="flashcat.detect_fdii"><code class="xref py py-func docutils literal notranslate"><span class="pre">detect_fdii()</span></code></a></p></td>
+<td><p>Otkin et al. (2021, 2024)</p></td>
+</tr>
+<tr class="row-odd"><td><p>SPEI</p></td>
+<td><p>P − PET</p></td>
+<td><p>daily</p></td>
+<td><p><a class="reference internal" href="../api/generated/flashcat.calc_spei_daily.html#flashcat.calc_spei_daily" title="flashcat.calc_spei_daily"><code class="xref py py-func docutils literal notranslate"><span class="pre">calc_spei_daily()</span></code></a>, <a class="reference internal" href="../api/generated/flashcat.detect_fd_spei.html#flashcat.detect_fd_spei" title="flashcat.detect_fd_spei"><code class="xref py py-func docutils literal notranslate"><span class="pre">detect_fd_spei()</span></code></a></p></td>
+<td><p>Noguera et al. (2020)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Full references are on the <a class="reference internal" href="../references.html"><span class="doc">References</span></a> page.</p>
+<p>The choice depends on what your data provide and what you want to capture:</p>
+<ul class="simple">
+<li><p><strong>Evaporative demand</strong> (EDDI) responds first, often before any impact. It needs only PET.</p></li>
+<li><p><strong>Evaporative stress</strong> (ESI, SESR, RCI) shows the land surface responding. It needs both ET and PET.</p></li>
+<li><p><strong>Soil moisture</strong> (SMVI, SMPD, FD-RZSM) is the agricultural deficit itself.</p></li>
+<li><p><strong>FDII</strong> gives one intensity number that combines the speed of drying with the severity that follows. It can be computed from any driver and combined across drivers.</p></li>
+</ul>
+<p>The rules disagree on when, and even whether, an event occurred; that is a property of the definitions, not of the code. Comparing several rules on the same data is a common reason to use FlashCAT.</p>
+</section>
+<section id="data-used-on-this-page">
+<h2>Data used on this page<a class="headerlink" href="#data-used-on-this-page" title="Link to this heading">#</a></h2>
+<p>All examples use the sample point near Austin, Texas, 1980 to 2022 (<a class="reference download internal" download="" href="../_downloads/769c6e80f9f2abe583744215bf3cb3a4/gleam_point_30.125N_97.375W_1980_2022.csv"><code class="xref download docutils literal notranslate"><span class="pre">CSV</span></code></a>). Every panel shows 2011, the year of the record Texas drought. The darker shading is each event’s flash window, up to 90 days from onset. The lighter shading continues while the drought persists beyond it: those events transitioned to conventional drought (see <a class="reference internal" href="events.html"><span class="doc">Identifying flash drought events</span></a>).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">flashcat</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">fc</span>
+
+<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"gleam_point_30.125N_97.375W_1980_2022.csv"</span><span class="p">,</span> <span class="n">index_col</span><span class="o">=</span><span class="s2">"date"</span><span class="p">,</span> <span class="n">parse_dates</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">ep</span><span class="p">,</span> <span class="n">et</span><span class="p">,</span> <span class="n">sm</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"Ep"</span><span class="p">],</span> <span class="n">df</span><span class="p">[</span><span class="s2">"E"</span><span class="p">],</span> <span class="n">df</span><span class="p">[</span><span class="s2">"SM"</span><span class="p">]</span>          <span class="c1"># mm/day, mm/day, m3/m3</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="eddi-evaporative-demand-drought-index">
+<h2>EDDI: Evaporative Demand Drought Index<a class="headerlink" href="#eddi-evaporative-demand-drought-index" title="Link to this heading">#</a></h2>
+<p>EDDI takes the mean PET over the last <code class="docutils literal notranslate"><span class="pre">scale</span></code> days, ranks it against the same calendar day in every year of the calibration period, and converts the percentile to a z-score. <strong>Positive EDDI is dry.</strong> The accumulation period is free: EDDI-7, EDDI-14 and EDDI-28 are <code class="docutils literal notranslate"><span class="pre">scale=7</span></code>, <code class="docutils literal notranslate"><span class="pre">14</span></code> and <code class="docutils literal notranslate"><span class="pre">28</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">eddi</span> <span class="o">=</span> <span class="n">fc</span><span class="o">.</span><span class="n">calc_eddi</span><span class="p">(</span><span class="n">ep</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mi">14</span><span class="p">)</span>
+<span class="n">ev_eddi</span> <span class="o">=</span> <span class="n">fc</span><span class="o">.</span><span class="n">detect_flash_drought</span><span class="p">(</span><span class="n">eddi</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span> <span class="n">max_days</span><span class="o">=</span><span class="mi">90</span><span class="p">,</span> <span class="n">min_days</span><span class="o">=</span><span class="mi">15</span><span class="p">)</span>
+<span class="n">panel</span><span class="p">(</span><span class="n">eddi</span><span class="p">,</span> <span class="n">ev_eddi</span><span class="p">,</span> <span class="s2">"#c0392b"</span><span class="p">,</span> <span class="s2">"z-score"</span><span class="p">,</span> <span class="s2">"EDDI-14 with events of the percentile-change rule"</span><span class="p">,</span> <span class="n">lines</span><span class="o">=</span><span class="p">[</span><span class="mf">0.84</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/8d621fe1bd16be0a5812a26e9daf40c3f4f65455c284ac5a09580a5b05f5d1f6.png" src="../_images/8d621fe1bd16be0a5812a26e9daf40c3f4f65455c284ac5a09580a5b05f5d1f6.png" />
+</div>
+</div>
+<p>The rule in <a class="reference internal" href="../api/generated/flashcat.detect_flash_drought.html#flashcat.detect_flash_drought" title="flashcat.detect_flash_drought"><code class="xref py py-func docutils literal notranslate"><span class="pre">detect_flash_drought()</span></code></a> asks for a change of at least <code class="docutils literal notranslate"><span class="pre">onset_change=50</span></code> percentile points over <code class="docutils literal notranslate"><span class="pre">window</span></code> steps (by default <code class="docutils literal notranslate"><span class="pre">scale</span></code>) that ends beyond the drought threshold (80th percentile for EDDI). The index must then stay beyond the threshold for <code class="docutils literal notranslate"><span class="pre">persist</span></code> steps. The event ends after <code class="docutils literal notranslate"><span class="pre">recovery</span></code> steps outside the drought state.</p>
+</section>
+<section id="esi-evaporative-stress-index">
+<h2>ESI: Evaporative Stress Index<a class="headerlink" href="#esi-evaporative-stress-index" title="Link to this heading">#</a></h2>
+<p>ESI is built in the same way from the ratio of actual to potential evaporation, so it measures how far ET falls behind demand. <strong>Negative ESI is dry.</strong> Pass ET and PET in the same units.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">esi</span> <span class="o">=</span> <span class="n">fc</span><span class="o">.</span><span class="n">calc_esi</span><span class="p">(</span><span class="n">et</span><span class="p">,</span> <span class="n">ep</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mi">14</span><span class="p">)</span>
+<span class="n">ev_esi</span> <span class="o">=</span> <span class="n">fc</span><span class="o">.</span><span class="n">detect_flash_drought</span><span class="p">(</span><span class="n">esi</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span> <span class="n">max_days</span><span class="o">=</span><span class="mi">90</span><span class="p">,</span> <span class="n">min_days</span><span class="o">=</span><span class="mi">15</span><span class="p">)</span>
+<span class="n">panel</span><span class="p">(</span><span class="n">esi</span><span class="p">,</span> <span class="n">ev_esi</span><span class="p">,</span> <span class="s2">"#1f6f8b"</span><span class="p">,</span> <span class="s2">"z-score"</span><span class="p">,</span> <span class="s2">"ESI-14 with events of the percentile-change rule"</span><span class="p">,</span> <span class="n">lines</span><span class="o">=</span><span class="p">[</span><span class="o">-</span><span class="mf">0.84</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/568166b183eb81c078364357c12f062097b13699d37aa98574c0184de7391c91.png" src="../_images/568166b183eb81c078364357c12f062097b13699d37aa98574c0184de7391c91.png" />
+</div>
+</div>
+<p><a class="reference internal" href="../api/generated/flashcat.detect_flash_drought.html#flashcat.detect_flash_drought" title="flashcat.detect_flash_drought"><code class="xref py py-func docutils literal notranslate"><span class="pre">detect_flash_drought()</span></code></a> reads the dry tail from the series name (<code class="docutils literal notranslate"><span class="pre">eddi_14</span></code> is high, <code class="docutils literal notranslate"><span class="pre">esi_14</span></code> is low). For a series with another name, pass <code class="docutils literal notranslate"><span class="pre">direction=&quot;high&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;low&quot;</span></code>. It also accepts index values as percentiles and works out which scale it was given (<code class="docutils literal notranslate"><span class="pre">input_kind=&quot;auto&quot;</span></code>).</p>
+<p>The unstandardized ratio is available from <a class="reference internal" href="../api/generated/flashcat.calc_esr.html#flashcat.calc_esr" title="flashcat.calc_esr"><code class="xref py py-func docutils literal notranslate"><span class="pre">calc_esr()</span></code></a>.</p>
+</section>
+<section id="sesr-standardized-evaporative-stress-ratio">
+<h2>SESR: Standardized Evaporative Stress Ratio<a class="headerlink" href="#sesr-standardized-evaporative-stress-ratio" title="Link to this heading">#</a></h2>
+<p>SESR standardizes the pentad ET/PET ratio and also its pentad-to-pentad change, so that both the level and the speed of drying are on one scale. Two rules are provided.</p>
+<p><strong>2019 rule</strong> (<a class="reference internal" href="../api/generated/flashcat.calc_sesr.html#flashcat.calc_sesr" title="flashcat.calc_sesr"><code class="xref py py-func docutils literal notranslate"><span class="pre">calc_sesr()</span></code></a> and <a class="reference internal" href="../api/generated/flashcat.detect_sesr.html#flashcat.detect_sesr" title="flashcat.detect_sesr"><code class="xref py py-func docutils literal notranslate"><span class="pre">detect_sesr()</span></code></a>). An event needs at least six pentads of consecutive decline, with every change at or below the 40th percentile (one exception allowed) and the mean change below the 25th. The final SESR must be at or below the 20th percentile.</p>
+<p><strong>2023 rule</strong> (<a class="reference internal" href="../api/generated/flashcat.calc_sesr2023.html#flashcat.calc_sesr2023" title="flashcat.calc_sesr2023"><code class="xref py py-func docutils literal notranslate"><span class="pre">calc_sesr2023()</span></code></a> and <a class="reference internal" href="../api/generated/flashcat.detect_sesr2023.html#flashcat.detect_sesr2023" title="flashcat.detect_sesr2023"><code class="xref py py-func docutils literal notranslate"><span class="pre">detect_sesr2023()</span></code></a>). SESR and soil moisture are first smoothed with a Savitzky-Golay filter. The smoothed changes must stay at or below the 25th percentile for six pentads, and the drought test is on smoothed root-zone soil moisture (at or below the 20th percentile) instead of SESR. This needs soil moisture as a third input.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">sesr19</span> <span class="o">=</span> <span class="n">fc</span><span class="o">.</span><span class="n">calc_sesr</span><span class="p">(</span><span class="n">et</span><span class="p">,</span> <span class="n">ep</span><span class="p">)</span>
+<span class="n">ev_sesr19</span> <span class="o">=</span> <span class="n">fc</span><span class="o">.</span><span class="n">detect_sesr</span><span class="p">(</span><span class="n">sesr19</span><span class="p">,</span> <span class="n">max_days</span><span class="o">=</span><span class="mi">90</span><span class="p">,</span> <span class="n">min_days</span><span class="o">=</span><span class="mi">15</span><span class="p">)</span>
+
+<span class="n">sesr23</span> <span class="o">=</span> <span class="n">fc</span><span class="o">.</span><span class="n">calc_sesr2023</span><span class="p">(</span><span class="n">et</span><span class="p">,</span> <span class="n">ep</span><span class="p">,</span> <span class="n">sm</span><span class="p">)</span>
+<span class="n">ev_sesr23</span> <span class="o">=</span> <span class="n">fc</span><span class="o">.</span><span class="n">detect_sesr2023</span><span class="p">(</span><span class="n">sesr23</span><span class="p">,</span> <span class="n">max_days</span><span class="o">=</span><span class="mi">90</span><span class="p">,</span> <span class="n">min_days</span><span class="o">=</span><span class="mi">15</span><span class="p">)</span>
+
+<span class="n">sesr23</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"2011-05"</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>sesr</th>
+      <th>sesr_smooth</th>
+      <th>sesr_smooth_pct</th>
+      <th>dsesr_star_pct</th>
+      <th>rzsm_smooth_pct</th>
+      <th>rzsm_pct</th>
+    </tr>
+    <tr>
+      <th>time</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>2011-05-01</th>
+      <td>-4.60</td>
+      <td>-4.04</td>
+      <td>1.54</td>
+      <td>96.15</td>
+      <td>1.54</td>
+      <td>1.54</td>
+    </tr>
+    <tr>
+      <th>2011-05-06</th>
+      <td>-5.17</td>
+      <td>-3.89</td>
+      <td>1.54</td>
+      <td>96.15</td>
+      <td>1.54</td>
+      <td>1.54</td>
+    </tr>
+    <tr>
+      <th>2011-05-11</th>
+      <td>-2.86</td>
+      <td>-3.81</td>
+      <td>1.54</td>
+      <td>86.92</td>
+      <td>1.54</td>
+      <td>1.54</td>
+    </tr>
+    <tr>
+      <th>2011-05-16</th>
+      <td>-2.96</td>
+      <td>-3.60</td>
+      <td>1.54</td>
+      <td>96.15</td>
+      <td>1.54</td>
+      <td>1.54</td>
+    </tr>
+    <tr>
+      <th>2011-05-21</th>
+      <td>-1.05</td>
+      <td>-3.34</td>
+      <td>1.54</td>
+      <td>96.15</td>
+      <td>1.54</td>
+      <td>3.85</td>
+    </tr>
+    <tr>
+      <th>2011-05-26</th>
+      <td>-3.63</td>
+      <td>-3.10</td>
+      <td>1.54</td>
+      <td>93.85</td>
+      <td>1.54</td>
+      <td>1.54</td>
+    </tr>
+    <tr>
+      <th>2011-05-31</th>
+      <td>-3.53</td>
+      <td>-2.88</td>
+      <td>1.54</td>
+      <td>93.85</td>
+      <td>1.54</td>
+      <td>1.54</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">panel</span><span class="p">(</span><span class="n">sesr23</span><span class="p">[</span><span class="s2">"sesr_smooth"</span><span class="p">],</span> <span class="n">ev_sesr23</span><span class="p">,</span> <span class="s2">"#d35400"</span><span class="p">,</span> <span class="s2">"z-score"</span><span class="p">,</span> <span class="s2">"Smoothed SESR with events of the 2023 rule"</span><span class="p">,</span> <span class="n">lines</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/5f48cc7576835b4f5c0bed31e7e34e133cfd1f82db8582e6f884b4f9699c9654.png" src="../_images/5f48cc7576835b4f5c0bed31e7e34e133cfd1f82db8582e6f884b4f9699c9654.png" />
+</div>
+</div>
+</section>
+<section id="smvi-soil-moisture-volatility-index">
+<h2>SMVI: Soil Moisture Volatility Index<a class="headerlink" href="#smvi-soil-moisture-volatility-index" title="Link to this heading">#</a></h2>
+<p>SMVI compares pentad root-zone soil moisture with its own 20-day (four-pentad) running mean. An event needs two conditions together for at least four pentads: soil moisture below the running mean (it is drying) and at or below the 20th percentile (it is dry). The event ends when either condition fails.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">smvi</span> <span class="o">=</span> <span class="n">fc</span><span class="o">.</span><span class="n">calc_smvi</span><span class="p">(</span><span class="n">sm</span><span class="p">)</span>
+<span class="n">ev_smvi</span> <span class="o">=</span> <span class="n">fc</span><span class="o">.</span><span class="n">detect_smvi</span><span class="p">(</span><span class="n">smvi</span><span class="p">,</span> <span class="n">max_days</span><span class="o">=</span><span class="mi">90</span><span class="p">,</span> <span class="n">min_days</span><span class="o">=</span><span class="mi">15</span><span class="p">)</span>
+<span class="n">panel</span><span class="p">(</span><span class="n">smvi</span><span class="p">[</span><span class="s2">"rzsm_pct"</span><span class="p">],</span> <span class="n">ev_smvi</span><span class="p">,</span> <span class="s2">"#8e44ad"</span><span class="p">,</span> <span class="s2">"percentile"</span><span class="p">,</span> <span class="s2">"Root-zone soil moisture percentile with SMVI events"</span><span class="p">,</span> <span class="n">lines</span><span class="o">=</span><span class="p">[</span><span class="mi">20</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/2addfab44411c909b0f9b17dd9c228b25b0c5a4544d0c745c2ea042ea569836a.png" src="../_images/2addfab44411c909b0f9b17dd9c228b25b0c5a4544d0c745c2ea042ea569836a.png" />
+</div>
+</div>
+</section>
+<section id="smpd-soil-moisture-percentile-decline">
+<h2>SMPD: Soil Moisture Percentile Decline<a class="headerlink" href="#smpd-soil-moisture-percentile-decline" title="Link to this heading">#</a></h2>
+<p>SMPD follows the soil moisture percentile, which must fall from at or above the 40th to at or below the 20th within four pentads. The event lasts while the percentile stays at or below the 20th and ends after three consecutive pentads above it.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">smpd</span> <span class="o">=</span> <span class="n">fc</span><span class="o">.</span><span class="n">calc_smpd</span><span class="p">(</span><span class="n">sm</span><span class="p">)</span>
+<span class="n">ev_smpd</span> <span class="o">=</span> <span class="n">fc</span><span class="o">.</span><span class="n">detect_smpd</span><span class="p">(</span><span class="n">smpd</span><span class="p">,</span> <span class="n">max_days</span><span class="o">=</span><span class="mi">90</span><span class="p">,</span> <span class="n">min_days</span><span class="o">=</span><span class="mi">15</span><span class="p">)</span>
+<span class="n">panel</span><span class="p">(</span><span class="n">smpd</span><span class="p">[</span><span class="s2">"rzsm_pct"</span><span class="p">],</span> <span class="n">ev_smpd</span><span class="p">,</span> <span class="s2">"#7f6000"</span><span class="p">,</span> <span class="s2">"percentile"</span><span class="p">,</span> <span class="s2">"Root-zone soil moisture percentile with SMPD events"</span><span class="p">,</span> <span class="n">lines</span><span class="o">=</span><span class="p">[</span><span class="mi">40</span><span class="p">,</span> <span class="mi">20</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/3270606f24b2e981529be2aa101503504c3ed4a0225a5d1fac68860989f8c698.png" src="../_images/3270606f24b2e981529be2aa101503504c3ed4a0225a5d1fac68860989f8c698.png" />
+</div>
+</div>
+</section>
+<section id="fd-rzsm-root-zone-soil-moisture-decline">
+<h2>FD-RZSM: root-zone soil moisture decline<a class="headerlink" href="#fd-rzsm-root-zone-soil-moisture-decline" title="Link to this heading">#</a></h2>
+<p>The rule of Yuan et al. (2019) uses the same percentile: a fall from above the 40th to below the 20th at a mean rate of at least 5 percentile points per pentad, lasting at least four pentads. The event is split at its driest pentad into an onset stage and a recovery stage. It also reports the severity and the mean relative depletion that <a class="reference internal" href="../api/generated/flashcat.calc_mfdi.html#flashcat.calc_mfdi" title="flashcat.calc_mfdi"><code class="xref py py-func docutils literal notranslate"><span class="pre">calc_mfdi()</span></code></a> uses.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ev_rzsm</span> <span class="o">=</span> <span class="n">fc</span><span class="o">.</span><span class="n">detect_fd_rzsm</span><span class="p">(</span><span class="n">smpd</span><span class="p">,</span> <span class="n">max_days</span><span class="o">=</span><span class="mi">90</span><span class="p">,</span> <span class="n">min_days</span><span class="o">=</span><span class="mi">15</span><span class="p">)</span>
+<span class="n">ev_rzsm</span><span class="p">[[</span><span class="s2">"onset_date"</span><span class="p">,</span> <span class="s2">"end_date"</span><span class="p">,</span> <span class="s2">"onset_stage_days"</span><span class="p">,</span> <span class="s2">"recovery_stage_days"</span><span class="p">,</span>
+         <span class="s2">"severity_pct_drop"</span><span class="p">,</span> <span class="s2">"mean_relative_depletion"</span><span class="p">,</span> <span class="s2">"outcome"</span><span class="p">]]</span><span class="o">.</span><span class="n">tail</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>onset_date</th>
+      <th>end_date</th>
+      <th>onset_stage_days</th>
+      <th>recovery_stage_days</th>
+      <th>severity_pct_drop</th>
+      <th>mean_relative_depletion</th>
+      <th>outcome</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>2</th>
+      <td>2010-10-28</td>
+      <td>2011-11-22</td>
+      <td>175</td>
+      <td>235</td>
+      <td>27.69</td>
+      <td>21.19</td>
+      <td>transitioned</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>2012-11-22</td>
+      <td>2013-01-01</td>
+      <td>30</td>
+      <td>35</td>
+      <td>25.38</td>
+      <td>16.92</td>
+      <td>recovered</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>2020-10-23</td>
+      <td>2020-12-27</td>
+      <td>45</td>
+      <td>40</td>
+      <td>30.00</td>
+      <td>27.12</td>
+      <td>recovered</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>2022-10-08</td>
+      <td>2022-11-02</td>
+      <td>25</td>
+      <td>25</td>
+      <td>43.85</td>
+      <td>28.41</td>
+      <td>recovered</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+<section id="rci-rapid-change-index">
+<h2>RCI: Rapid Change Index<a class="headerlink" href="#rci-rapid-change-index" title="Link to this heading">#</a></h2>
+<p>RCI accumulates weekly standardized changes in ESI while they stay negative, so it grows more negative the longer drying continues and resets when it stops. Otkin et al. (2014) published RCI as an early-warning series, without an event rule. <a class="reference internal" href="../api/generated/flashcat.detect_rci.html#flashcat.detect_rci" title="flashcat.detect_rci"><code class="xref py py-func docutils literal notranslate"><span class="pre">detect_rci()</span></code></a> starts an event when RCI reaches −2 while ESI is at or below the 20th percentile, and ends it when ESI stays above the 20th percentile for 14 days.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">rci</span> <span class="o">=</span> <span class="n">fc</span><span class="o">.</span><span class="n">calc_rci</span><span class="p">(</span><span class="n">et</span><span class="p">,</span> <span class="n">ep</span><span class="p">)</span>
+<span class="n">ev_rci</span> <span class="o">=</span> <span class="n">fc</span><span class="o">.</span><span class="n">detect_rci</span><span class="p">(</span><span class="n">rci</span><span class="p">,</span> <span class="n">max_days</span><span class="o">=</span><span class="mi">90</span><span class="p">,</span> <span class="n">min_days</span><span class="o">=</span><span class="mi">15</span><span class="p">)</span>
+<span class="n">panel</span><span class="p">(</span><span class="n">rci</span><span class="p">[</span><span class="s2">"rci"</span><span class="p">],</span> <span class="n">ev_rci</span><span class="p">,</span> <span class="s2">"#16a085"</span><span class="p">,</span> <span class="s2">"RCI"</span><span class="p">,</span> <span class="s2">"Rapid Change Index with events"</span><span class="p">,</span> <span class="n">lines</span><span class="o">=</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/d4f0acbda01b9ea237fe34b6ef384c72265145c2a09ab5e74810322b5d4baae9.png" src="../_images/d4f0acbda01b9ea237fe34b6ef384c72265145c2a09ab5e74810322b5d4baae9.png" />
+</div>
+</div>
+</section>
+<section id="fdii-flash-drought-intensity-index">
+<h2>FDII: Flash Drought Intensity Index<a class="headerlink" href="#fdii-flash-drought-intensity-index" title="Link to this heading">#</a></h2>
+<p>FDII multiplies two terms:</p>
+<ul class="simple">
+<li><p><strong>FD_INT</strong>, the fastest drying over 2 to 10 pentads relative to a baseline rate of 15 percentile points in four pentads;</p></li>
+<li><p><strong>DRO_SEV</strong>, the mean deficit below the 20th percentile over the following 18 pentads.</p></li>
+</ul>
+<p>It is positive only where rapid drying is followed by drought. At this point the soil was already dry from late 2010 into 2011, so the soil moisture FDII marks the flash drought that started the 2011 drought, in October 2010, rather than anything within 2011. <code class="docutils literal notranslate"><span class="pre">calc_fdii</span></code> accepts any driver: soil moisture, ESI, EDDI (with <code class="docutils literal notranslate"><span class="pre">direction=&quot;high&quot;</span></code>), SPI or SPEI. <code class="docutils literal notranslate"><span class="pre">step=&quot;pentad&quot;</span></code> follows Otkin et al. (2021) and <code class="docutils literal notranslate"><span class="pre">step=&quot;week&quot;</span></code> follows Otkin et al. (2024).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fdii</span> <span class="o">=</span> <span class="n">fc</span><span class="o">.</span><span class="n">calc_fdii</span><span class="p">(</span><span class="n">sm</span><span class="p">)</span>                                  <span class="c1"># soil moisture, pentad form</span>
+<span class="n">ev_fdii</span> <span class="o">=</span> <span class="n">fc</span><span class="o">.</span><span class="n">detect_fdii</span><span class="p">(</span><span class="n">fdii</span><span class="p">,</span> <span class="n">max_days</span><span class="o">=</span><span class="mi">90</span><span class="p">,</span> <span class="n">min_days</span><span class="o">=</span><span class="mi">15</span><span class="p">)</span>
+<span class="n">panel</span><span class="p">(</span><span class="n">fdii</span><span class="p">[</span><span class="s2">"fdii"</span><span class="p">],</span> <span class="n">ev_fdii</span><span class="p">,</span> <span class="s2">"#a0522d"</span><span class="p">,</span> <span class="s2">"FDII"</span><span class="p">,</span> <span class="s2">"FDII from root-zone soil moisture, 2010"</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s2">"bar"</span><span class="p">,</span> <span class="n">year</span><span class="o">=</span><span class="s2">"2010"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/5304121b6364b929841f19328f8b771b34ce1b3091dfbae13bace13ddef7fe1a.png" src="../_images/5304121b6364b929841f19328f8b771b34ce1b3091dfbae13bace13ddef7fe1a.png" />
+</div>
+</div>
+<p>FDII values from several drivers can be combined with <a class="reference internal" href="../api/generated/flashcat.combine_fdii.html#flashcat.combine_fdii" title="flashcat.combine_fdii"><code class="xref py py-func docutils literal notranslate"><span class="pre">combine_fdii()</span></code></a>. The combined value is their mean, set to zero unless at least <code class="docutils literal notranslate"><span class="pre">min_agree</span></code> drivers show flash drought at that step.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fdii_esi</span> <span class="o">=</span> <span class="n">fc</span><span class="o">.</span><span class="n">calc_fdii</span><span class="p">(</span><span class="n">fc</span><span class="o">.</span><span class="n">calc_esi</span><span class="p">(</span><span class="n">et</span><span class="p">,</span> <span class="n">ep</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mi">14</span><span class="p">))</span>
+<span class="n">combined</span> <span class="o">=</span> <span class="n">fc</span><span class="o">.</span><span class="n">combine_fdii</span><span class="p">(</span><span class="n">fdii</span><span class="p">,</span> <span class="n">fdii_esi</span><span class="p">,</span> <span class="n">min_agree</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">combined</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"2010"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"fdii"</span><span class="p">,</span> <span class="s2">"n_agree"</span><span class="p">]]</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s2">"fdii &gt; 0"</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>fdii</th>
+      <th>n_agree</th>
+    </tr>
+    <tr>
+      <th>time</th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>2010-10-28</th>
+      <td>23.45</td>
+      <td>2.0</td>
+    </tr>
+    <tr>
+      <th>2010-11-02</th>
+      <td>18.97</td>
+      <td>2.0</td>
+    </tr>
+    <tr>
+      <th>2010-11-07</th>
+      <td>16.98</td>
+      <td>2.0</td>
+    </tr>
+    <tr>
+      <th>2010-11-12</th>
+      <td>14.77</td>
+      <td>2.0</td>
+    </tr>
+    <tr>
+      <th>2010-11-17</th>
+      <td>14.05</td>
+      <td>2.0</td>
+    </tr>
+    <tr>
+      <th>2010-11-22</th>
+      <td>12.49</td>
+      <td>2.0</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+<section id="spei-flash-drought-rule">
+<h2>SPEI flash drought rule<a class="headerlink" href="#spei-flash-drought-rule" title="Link to this heading">#</a></h2>
+<p>Noguera et al. (2020) evaluate a 1-month SPEI every week and flag a flash drought when it falls by at least two z-units in four weeks to −1.28 or below. <a class="reference internal" href="../api/generated/flashcat.calc_spei_daily.html#flashcat.calc_spei_daily" title="flashcat.calc_spei_daily"><code class="xref py py-func docutils literal notranslate"><span class="pre">calc_spei_daily()</span></code></a> computes a daily SPEI over a trailing window, and <a class="reference internal" href="../api/generated/flashcat.detect_fd_spei.html#flashcat.detect_fd_spei" title="flashcat.detect_fd_spei"><code class="xref py py-func docutils literal notranslate"><span class="pre">detect_fd_spei()</span></code></a> applies the rule. It needs precipitation, which the sample data do not include, so this example is not run:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">spei30</span> <span class="o">=</span> <span class="n">fc</span><span class="o">.</span><span class="n">calc_spei_daily</span><span class="p">(</span><span class="n">precip</span><span class="p">,</span> <span class="n">pet</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
+<span class="n">events</span> <span class="o">=</span> <span class="n">fc</span><span class="o">.</span><span class="n">detect_fd_spei</span><span class="p">(</span><span class="n">spei30</span><span class="p">,</span> <span class="n">max_days</span><span class="o">=</span><span class="mi">90</span><span class="p">,</span> <span class="n">min_days</span><span class="o">=</span><span class="mi">15</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="multivariate-flash-drought-indicator">
+<h2>Multivariate Flash Drought Indicator<a class="headerlink" href="#multivariate-flash-drought-indicator" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../api/generated/flashcat.calc_mfdi.html#flashcat.calc_mfdi" title="flashcat.calc_mfdi"><code class="xref py py-func docutils literal notranslate"><span class="pre">calc_mfdi()</span></code></a> summarizes the FD-RZSM events at each location into one score. It combines the number of events, their mean severity and their mean intensification rate by the Mazziotta-Pareto method (Mukherjee and Mishra, 2022). Values are scaled around 100, and locations above 100 are hotspots. It needs many locations, so it is shown in <a class="reference internal" href="gridded.html"><span class="doc">Gridded data: maps, per-cell statistics and hotspots</span></a>.</p>
+</section>
+<section id="comparing-the-rules">
+<h2>Comparing the rules<a class="headerlink" href="#comparing-the-rules" title="Link to this heading">#</a></h2>
+<p>All detectors return tables with the same core columns, so the rules can be compared directly:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">tables</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"EDDI-14"</span><span class="p">:</span> <span class="n">ev_eddi</span><span class="p">,</span> <span class="s2">"ESI-14"</span><span class="p">:</span> <span class="n">ev_esi</span><span class="p">,</span> <span class="s2">"SESR 2019"</span><span class="p">:</span> <span class="n">ev_sesr19</span><span class="p">,</span> <span class="s2">"SESR 2023"</span><span class="p">:</span> <span class="n">ev_sesr23</span><span class="p">,</span>
+          <span class="s2">"SMVI"</span><span class="p">:</span> <span class="n">ev_smvi</span><span class="p">,</span> <span class="s2">"SMPD"</span><span class="p">:</span> <span class="n">ev_smpd</span><span class="p">,</span> <span class="s2">"FD-RZSM"</span><span class="p">:</span> <span class="n">ev_rzsm</span><span class="p">,</span> <span class="s2">"RCI"</span><span class="p">:</span> <span class="n">ev_rci</span><span class="p">,</span> <span class="s2">"FDII"</span><span class="p">:</span> <span class="n">ev_fdii</span><span class="p">}</span>
+<span class="n">years</span> <span class="o">=</span> <span class="mi">43</span>
+<span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="n">name</span><span class="p">:</span> <span class="p">{</span><span class="s2">"events"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">t</span><span class="p">),</span>
+           <span class="s2">"per year"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="o">/</span> <span class="n">years</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span>
+           <span class="s2">"median flash duration (days)"</span><span class="p">:</span> <span class="n">t</span><span class="p">[</span><span class="s2">"flash_duration_days"</span><span class="p">]</span><span class="o">.</span><span class="n">median</span><span class="p">(),</span>
+           <span class="s2">"onset in 2011"</span><span class="p">:</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">onset_date</span><span class="p">)</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">year</span> <span class="o">==</span> <span class="mi">2011</span><span class="p">,</span> <span class="s2">"onset_date"</span><span class="p">])</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">"</span><span class="si">%d</span><span class="s2"> %b"</span><span class="p">))}</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">tables</span><span class="o">.</span><span class="n">items</span><span class="p">()})</span><span class="o">.</span><span class="n">T</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>events</th>
+      <th>per year</th>
+      <th>median flash duration (days)</th>
+      <th>onset in 2011</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>EDDI-14</th>
+      <td>72</td>
+      <td>1.67</td>
+      <td>24.0</td>
+      <td>12 Apr, 03 Jun, 05 Aug</td>
+    </tr>
+    <tr>
+      <th>ESI-14</th>
+      <td>5</td>
+      <td>0.12</td>
+      <td>90.0</td>
+      <td></td>
+    </tr>
+    <tr>
+      <th>SESR 2019</th>
+      <td>15</td>
+      <td>0.35</td>
+      <td>20.0</td>
+      <td>21 Apr, 02 Nov</td>
+    </tr>
+    <tr>
+      <th>SESR 2023</th>
+      <td>20</td>
+      <td>0.47</td>
+      <td>27.5</td>
+      <td>17 Mar, 06 Apr</td>
+    </tr>
+    <tr>
+      <th>SMVI</th>
+      <td>40</td>
+      <td>0.93</td>
+      <td>30.0</td>
+      <td>31 Jan, 31 May, 05 Jul, 23 Oct</td>
+    </tr>
+    <tr>
+      <th>SMPD</th>
+      <td>10</td>
+      <td>0.23</td>
+      <td>75.0</td>
+      <td></td>
+    </tr>
+    <tr>
+      <th>FD-RZSM</th>
+      <td>6</td>
+      <td>0.14</td>
+      <td>80.0</td>
+      <td></td>
+    </tr>
+    <tr>
+      <th>RCI</th>
+      <td>19</td>
+      <td>0.44</td>
+      <td>75.0</td>
+      <td>15 Mar</td>
+    </tr>
+    <tr>
+      <th>FDII</th>
+      <td>30</td>
+      <td>0.7</td>
+      <td>55.0</td>
+      <td></td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="drought_indices.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Drought indices: SPI, SPEI, PDSI</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="events.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Identifying flash drought events</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#choosing-an-index">Choosing an index</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-used-on-this-page">Data used on this page</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#eddi-evaporative-demand-drought-index">EDDI: Evaporative Demand Drought Index</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#esi-evaporative-stress-index">ESI: Evaporative Stress Index</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sesr-standardized-evaporative-stress-ratio">SESR: Standardized Evaporative Stress Ratio</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#smvi-soil-moisture-volatility-index">SMVI: Soil Moisture Volatility Index</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#smpd-soil-moisture-percentile-decline">SMPD: Soil Moisture Percentile Decline</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fd-rzsm-root-zone-soil-moisture-decline">FD-RZSM: root-zone soil moisture decline</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rci-rapid-change-index">RCI: Rapid Change Index</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fdii-flash-drought-intensity-index">FDII: Flash Drought Intensity Index</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#spei-flash-drought-rule">SPEI flash drought rule</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#multivariate-flash-drought-indicator">Multivariate Flash Drought Indicator</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#comparing-the-rules">Comparing the rules</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2025-2026, Kumar Puran Tripathy.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

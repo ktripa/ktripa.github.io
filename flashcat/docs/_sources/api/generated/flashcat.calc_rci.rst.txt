@@ -1,0 +1,6 @@
+flashcat.calc_rci
+=================
+
+.. currentmodule:: flashcat
+
+.. autofunction:: calc_rci

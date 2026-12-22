@@ -1,205 +1,593 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FlashCAT — Documentation</title>
-<style>
-:root{--bg:#0f1115;--panel:#171a21;--line:#272c36;--fg:#e8eaed;--dim:#9aa3b2;--accent:#e2574c;
-      --code:#12141a}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);
- font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-header{padding:34px 32px 26px;border-bottom:1px solid var(--line)}
-h1{margin:0;font-size:30px;letter-spacing:-.4px}h1 span{color:var(--accent)}
-.tag{color:var(--dim);margin-top:7px}
-.layout{display:grid;grid-template-columns:216px 1fr;gap:34px;max-width:1180px;
-        margin:0 auto;padding:26px 32px 70px}
-@media(max-width:900px){.layout{grid-template-columns:1fr}nav{position:static!important}}
-nav{position:sticky;top:22px;align-self:start;font-size:14px}
-nav a{display:block;color:var(--dim);text-decoration:none;padding:5px 0;border-left:2px solid transparent;padding-left:11px}
-nav a:hover{color:var(--fg);border-left-color:var(--accent)}
-nav .grp{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#5c6472;margin:16px 0 6px}
-h2{font-size:22px;margin:40px 0 12px;padding-bottom:7px;border-bottom:1px solid var(--line)}
-h2:first-child{margin-top:0}
-h3{font-size:16px;margin:26px 0 8px;color:#cfd5de}
-p{margin:11px 0}
-code{background:var(--code);padding:2px 6px;border-radius:4px;font-size:13px;
-     font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-pre{background:var(--code);border:1px solid var(--line);border-radius:9px;padding:15px 17px;
-    overflow-x:auto;font-size:13px;line-height:1.55}
-pre code{background:none;padding:0}
-table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14px}
-th,td{text-align:left;padding:8px 11px;border-bottom:1px solid var(--line);vertical-align:top}
-th{color:var(--dim);font-weight:600;font-size:12px;letter-spacing:.05em;text-transform:uppercase}
-a{color:#7fb2ff}
-.note{background:#1a1d25;border-left:3px solid var(--accent);padding:12px 16px;margin:16px 0;
-      border-radius:0 7px 7px 0}
-.note b{color:var(--accent)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:13px;margin:18px 0}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:15px}
-.card h4{margin:0 0 5px;font-size:14px}
-.card p{margin:0;color:var(--dim);font-size:13px}
-footer{border-top:1px solid var(--line);padding:22px 32px 40px;color:var(--dim);font-size:13px}
-</style></head><body>
-<header>
-  <h1>Flash<span>CAT</span></h1>
-  <div class="tag">Flash drought Computation and Analytics Toolkit — documentation<br>
-  Kumar P Tripathy · Texas A&amp;M University and Oak Ridge National Laboratory</div>
-</header>
-<div class="layout">
-<nav>
-  <div class="grp">Getting started</div>
-  <a href="#install">Installation</a><a href="#quick">Quick start</a><a href="#input">Data input</a>
-  <div class="grp">Methods</div>
-  <a href="#pet">Evapotranspiration</a><a href="#flash">Flash drought indices</a>
-  <a href="#classical">Classical indices</a><a href="#detect">Event detection</a>
-  <div class="grp">More</div>
-  <a href="#api">HTTP service</a><a href="#dataset">Global dataset</a>
-  <a href="#gotchas">Known behaviours</a>
-  <a href="api/index.html">API reference →</a>
-  <a href="figures.html">Global figures →</a>
-  <a href="https://ktripa.github.io/flashcat/">Interactive explorer →</a>
-</nav>
-<main>
+<!DOCTYPE html>
 
-<h2 id="install">Installation</h2>
-<pre><code>pip install flashcat                # core: numpy, pandas, scipy
-pip install "flashcat[netcdf]"      # adds xarray, netCDF4, dask
-pip install "flashcat[full]"        # everything, including the HTTP service</code></pre>
-<p>Python 3.9 or later. <code>xarray</code> is optional and imported lazily, so the core
-installs and runs in constrained environments; NetCDF support activates only when
-gridded input actually appears.</p>
 
-<h2 id="quick">Quick start</h2>
-<pre><code>import xarray as xr
-from flashcat import calc_eddi, calc_esi, detect_flash_drought
+<html lang="en" data-content_root="./" data-theme="light">
 
-ds   = xr.open_dataset("gleam.nc")             # Ep, E on (time, lat, lon)
-eddi = calc_eddi(ds["Ep"], scale=14)           # -> DataArray named eddi_14
-esi  = calc_esi(ds["E"], ds["Ep"], scale=14)
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-events = detect_flash_drought(eddi, scale=14, output_file="events.csv")
-events.head()</code></pre>
+    <title>FlashCAT &#8212; FlashCAT 1.0.0</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
 
-<h2 id="input">Data input</h2>
-<p>Every public function accepts six input forms and <b>returns the same type it was
-given</b>, so a station record and a continental grid share one call:</p>
-<table><tr><th>Input</th><th>Returns</th><th>Notes</th></tr>
-<tr><td><code>numpy.ndarray</code></td><td>ndarray</td><td>One location; <code>dates</code> required</td></tr>
-<tr><td><code>pandas.Series</code></td><td>Series</td><td>Dates from the index</td></tr>
-<tr><td>CSV path</td><td>Series</td><td>Date column plus one value column</td></tr>
-<tr><td>NetCDF path</td><td>DataArray</td><td>Coordinates read from the file</td></tr>
-<tr><td>NetCDF glob or list</td><td>DataArray</td><td>Opened lazily and concatenated</td></tr>
-<tr><td><code>xarray.DataArray</code> / <code>Dataset</code></td><td>DataArray</td><td><code>var=</code> selects from a Dataset</td></tr>
-</table>
-<p>For gridded input, latitude and the time axis come from the file, so neither is
-passed. Coordinate names such as <code>latitude</code>/<code>longitude</code> are
-recognised, longitudes on a 0–360° grid are wrapped to ±180°, and latitude is
-sorted ascending internally.</p>
-<div class="note"><b>Latitude order.</b> Because latitude is sorted ascending
-internally, a gridded result may not share the row order of a descending-latitude
-source such as GLEAM. Event tables carry correct <code>lat</code>/<code>lon</code>
-columns regardless; only code that maps cell indices back by hand needs care.</div>
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
-<h2 id="pet">Evapotranspiration</h2>
-<table><tr><th>Function</th><th>Method</th><th>Step</th><th>Forcing</th></tr>
-<tr><td><code>calc_thornthwaite</code></td><td>Thornthwaite (1948)</td><td>monthly</td><td>mean T, latitude</td></tr>
-<tr><td><code>calc_hargreaves</code></td><td>Hargreaves &amp; Samani (1985)</td><td>daily</td><td>Tmin, Tmax, latitude</td></tr>
-<tr><td><code>calc_penman_monteith</code></td><td>FAO-56</td><td>daily</td><td>T, RH, wind, radiation, elevation</td></tr>
-<tr><td><code>calc_priestley_taylor</code></td><td>Priestley &amp; Taylor (1972)</td><td>daily</td><td>T, net radiation, elevation</td></tr>
-</table>
-<p>Reproduces the FAO-56 Example 17 worked case to three significant figures:
-R<sub>a</sub> 41.09, N 16.1 h, R<sub>n</sub> 13.28 MJ m⁻² d⁻¹, ET₀ 3.9 mm d⁻¹.
-Thornthwaite switches to the Willmott et al. (1985) quadratic above 26.5 °C, where
-the temperature-only form is undefined; omitting that branch overestimates PET by
-about 1.8× at 36 °C.</p>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=607ec07a" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-<h2 id="flash">Flash drought indices</h2>
-<table><tr><th>Function</th><th>Index</th><th>Resolution</th><th>Dry tail</th></tr>
-<tr><td><code>calc_eddi</code></td><td>Evaporative Demand Drought Index</td><td>any <code>scale</code></td><td>high</td></tr>
-<tr><td><code>calc_esi</code></td><td>Evaporative Stress Index</td><td>any <code>scale</code></td><td>low</td></tr>
-<tr><td><code>calc_sesr</code></td><td>Standardized Evaporative Stress Ratio</td><td>pentad</td><td>low</td></tr>
-<tr><td><code>calc_rzsm_percentile</code></td><td>Root-zone soil moisture percentile</td><td>pentad</td><td>low</td></tr>
-<tr><td><code>calc_smvi</code></td><td>Soil Moisture Volatility Index</td><td>pentad</td><td>low</td></tr>
-<tr><td><code>calc_smpd</code></td><td>Soil Moisture Percentile Decline</td><td>pentad</td><td>low</td></tr>
-</table>
-<p><code>scale</code> is free: <code>7</code>, <code>14</code>, <code>28</code> give
-EDDI-7/14/28 and ESI-7/14/28. Indices whose definition yields several series —
-SESR with its pentad change, SMVI with its running mean — return a DataFrame or
-Dataset with one named variable each.</p>
+    <script src="_static/documentation_options.js?v=8d563738"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=fd10adb8"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'index';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Getting started" href="quickstart.html" />
+<script>
+  try { localStorage.setItem("mode", "light"); localStorage.setItem("theme", "light"); } catch (e) {}
+  document.documentElement.dataset.mode = "light";
+  document.documentElement.dataset.theme = "light";
+</script>
 
-<h2 id="classical">Classical indices</h2>
-<table><tr><th>Function</th><th>Index</th><th>Distribution</th></tr>
-<tr><td><code>calc_spi</code></td><td>Standardized Precipitation Index</td><td>gamma, mixed for zeros</td></tr>
-<tr><td><code>calc_spei</code></td><td>Standardized Precipitation-Evapotranspiration Index</td><td>3-parameter log-logistic</td></tr>
-<tr><td><code>calc_pdsi</code> / <code>calc_scpdsi</code></td><td>Palmer, and the self-calibrating variant</td><td>water balance</td></tr>
-</table>
-<p>Distributions are fitted by L-moments, which is closed form and therefore
-vectorises over grid cells, and is more robust than maximum likelihood on the short
-samples per-calendar-month fitting produces. These require <b>monthly</b> input;
-use <code>daily_to_monthly(x, dates, how="sum")</code> first. Palmer's indices are
-computed in inches internally, since the constant 17.67 and the climatic
-characteristic are defined there; pass <code>units="mm"</code> or
-<code>"inch"</code>.</p>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.0.0" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
 
-<h2 id="detect">Event detection</h2>
-<p>Each method's published rule is implemented as published, but all return the same
-core columns, so inventories from different methods concatenate without reshaping.</p>
-<table><tr><th>Function</th><th>Rule</th></tr>
-<tr><td><code>detect_flash_drought</code></td><td>Percentile rise/drop over the accumulation period (EDDI, ESI)</td></tr>
-<tr><td><code>detect_sesr</code></td><td>Christian et al. (2019), four simultaneous criteria</td></tr>
-<tr><td><code>detect_smvi</code></td><td>Osman et al. (2021), dual threshold</td></tr>
-<tr><td><code>detect_smpd</code></td><td>Ford &amp; Labosier (2017)</td></tr>
-<tr><td><code>detect_fd_rzsm</code></td><td>Yuan et al. (2019), with onset and recovery stages</td></tr>
-</table>
-<pre><code>onset_date  peak_date  end_date  duration_days  onset_percentile
-peak_percentile  mean_percentile  onset_rate  recovery_rate
-severity  terminated</code></pre>
-<p>Gridded input is scanned cell by cell and gains <code>cell_id</code>,
-<code>lat</code> and <code>lon</code>. <code>summarize_events</code> aggregates
-per cell or overall.</p>
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
 
-<h2 id="api">HTTP service</h2>
-<pre><code>pip install "flashcat[api]"
-flashcat-api --reload          # docs at /docs, schema at /openapi.json</code></pre>
-<div class="cards">
-<div class="card"><h4>GET /methods</h4><p>Machine-readable catalogue of every method, its required series and parameters</p></div>
-<div class="card"><h4>POST /pet/{method}</h4><p>The four evapotranspiration estimators</p></div>
-<div class="card"><h4>POST /indices/{name}</h4><p>Any index; a CSV upload variant is also available</p></div>
-<div class="card"><h4>POST /detect/{method}</h4><p>Event tables as JSON</p></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
-<p>Missing values cross the wire as JSON <code>null</code>, since NaN is not valid
-JSON. Parameters a method does not accept are rejected rather than ignored, and the
-library's own error messages pass through as HTTP 422.</p>
 
-<h2 id="dataset">Global dataset</h2>
-<p>A companion product covers all six flash drought indices over global land,
-1980–2022, from GLEAM v3.8a at 0.25°: per grid cell and per year, the number of
-events and their mean duration, over both the calendar year and the
-hemisphere-appropriate growing season (April–October north, October–April south).</p>
-<pre><code>dims   (index, year, lat, lon)
-vars   n_events_annual, mean_duration_days_annual,
-       n_events_season, mean_duration_days_season, land_mask</code></pre>
-<p>Soil moisture is the depth-weighted blend 0.1·SM<sub>surf</sub> +
-0.9·SM<sub>root</sub>. Explore it in the
-<a href="https://ktripa.github.io/flashcat/">interactive map</a>.</p>
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
 
-<h2 id="gotchas">Known behaviours</h2>
-<p>Three properties of the published methods look like defects and are not.</p>
-<h3>Rank-based indices are bounded by record length</h3>
-<p>EDDI and ESI use day-of-year ranks, so an <i>n</i>-year record admits only
-<i>n</i> distinct values, capped at Φ⁻¹((n−⅓)/(n+⅓)) — ±2.16 for 43 years. SESR
-uses the mean and standard deviation instead and is unbounded.</p>
-<h3>SPI is provably non-normal in arid regions</h3>
-<p>A point mass at zero maps every dry month to the same Φ⁻¹(q), displacing the
-series mean to q·Φ⁻¹(q) + φ(Φ⁻¹(q)) rather than 0.</p>
-<h3>SESR rejects step changes</h3>
-<p>Its criteria require roughly 30 days of <i>continuous</i> intensification, so an
-abrupt one-off drop is correctly not a flash drought.</p>
+  
+    
+  
 
-</main></div>
-<footer>MIT licence ·
-<a href="https://github.com/ktripa/flashcat">github.com/ktripa/flashcat</a> ·
-<a href="api/index.html">API reference</a> ·
-<a href="figures.html">Global figures</a> ·
-<a href="https://ktripa.github.io/flashcat/">Interactive explorer</a></footer>
-</body></html>
+<a class="navbar-brand logo" href="#">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">FlashCAT</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="quickstart.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="user_guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="gallery.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="references.html">
+    References
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="citing.html">
+    Citing FlashCAT
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="changelog.html">
+    Release notes
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ktripa/flashcat" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/flashcat/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="quickstart.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="user_guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="gallery.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="references.html">
+    References
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="citing.html">
+    Citing FlashCAT
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="changelog.html">
+    Release notes
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ktripa/flashcat" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/flashcat/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none"></div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="flashcat">
+<h1>FlashCAT<a class="headerlink" href="#flashcat" title="Link to this heading">#</a></h1>
+<p class="hero-sub">Flash drought Computation and Analysis Toolkit</p><p><strong>FlashCAT</strong> is a Python package for computing flash drought and drought indices and for identifying flash drought events. The same function works on a point time series or on a gridded NetCDF archive. It provides eight published flash drought indices with their event rules, the classical drought indices (SPI, SPEI, PDSI, scPDSI) and four potential evapotranspiration methods. It returns event tables that have the same columns whichever rule produced them.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"flashcat[netcdf]"</span>
+</pre></div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">flashcat</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">fc</span>
+
+<span class="n">eddi</span> <span class="o">=</span> <span class="n">fc</span><span class="o">.</span><span class="n">calc_eddi</span><span class="p">(</span><span class="s2">"gleam.nc"</span><span class="p">,</span> <span class="n">var</span><span class="o">=</span><span class="s2">"Ep"</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mi">14</span><span class="p">)</span>          <span class="c1"># NetCDF in, DataArray out</span>
+<span class="n">events</span> <span class="o">=</span> <span class="n">fc</span><span class="o">.</span><span class="n">detect_flash_drought</span><span class="p">(</span><span class="n">eddi</span><span class="p">,</span> <span class="n">max_days</span><span class="o">=</span><span class="mi">90</span><span class="p">,</span> <span class="n">min_days</span><span class="o">=</span><span class="mi">15</span><span class="p">)</span>
+<span class="n">events</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>                                                <span class="c1"># one row per event and grid cell</span>
+</pre></div>
+</div>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
+<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-2 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-3 sd-g-xs-3 sd-g-sm-3 sd-g-md-3 sd-g-lg-3 docutils">
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+<span class="fas fa-rocket"></span> Getting started</div>
+<p class="sd-card-text">Install FlashCAT and go from a daily series to a table of flash drought events in ten minutes.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="quickstart.html"><span class="doc">Getting started</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+<span class="fas fa-book-open"></span> User guide</div>
+<p class="sd-card-text">How to read data, aggregate it in time, compute every index, identify events and work with grids.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="user_guide/index.html"><span class="doc">User guide</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+<span class="fas fa-code"></span> API reference</div>
+<p class="sd-card-text">Every public function, its parameters, its returns, and the equations it implements.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="api/index.html"><span class="doc">API reference</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+<span class="fas fa-chart-line"></span> Examples</div>
+<p class="sd-card-text">Three worked notebooks on GLEAM data from central Texas, around the 2011 flash drought.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="gallery.html"><span class="doc">Examples</span></a></div>
+</div>
+</div>
+</div>
+<section id="what-is-in-the-package">
+<h2>What is in the package<a class="headerlink" href="#what-is-in-the-package" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Group</p></th>
+<th class="head"><p>Functions</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Flash drought indices</p></td>
+<td><p>EDDI, ESI, SESR (2019 and 2023 rules), SMVI, SMPD, FD-RZSM, RCI, FDII, daily SPEI (Noguera rule), MFDI</p></td>
+</tr>
+<tr class="row-odd"><td><p>Event identification</p></td>
+<td><p>one detector per published rule, plus a general percentile-change rule, all returning the same event columns</p></td>
+</tr>
+<tr class="row-even"><td><p>Drought indices</p></td>
+<td><p>SPI, SPEI, PDSI, self-calibrating PDSI</p></td>
+</tr>
+<tr class="row-odd"><td><p>Potential evapotranspiration</p></td>
+<td><p>Thornthwaite, Hargreaves, FAO-56 Penman-Monteith, Priestley-Taylor</p></td>
+</tr>
+<tr class="row-even"><td><p>Utilities</p></td>
+<td><p>percentiles and z-scores against a calendar-day climatology, pentad and monthly aggregation, L-moment fitting</p></td>
+</tr>
+<tr class="row-odd"><td><p>Web service</p></td>
+<td><p>an optional FastAPI application that serves the point-series functions over HTTP</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Every function accepts a NumPy array with dates, a pandas Series, a CSV path, a NetCDF path or glob, an xarray DataArray or a Dataset, and returns the same kind of object it was given.</p>
+<div class="toctree-wrapper compound">
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="right-next"
+       href="quickstart.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Getting started</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2025-2026, Kumar Puran Tripathy.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+flashcat.calc_penman_monteith
+=============================
+
+.. currentmodule:: flashcat
+
+.. autofunction:: calc_penman_monteith

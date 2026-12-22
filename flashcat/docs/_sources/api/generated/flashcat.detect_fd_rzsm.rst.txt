@@ -1,0 +1,6 @@
+flashcat.detect_fd_rzsm
+=======================
+
+.. currentmodule:: flashcat
+
+.. autofunction:: detect_fd_rzsm

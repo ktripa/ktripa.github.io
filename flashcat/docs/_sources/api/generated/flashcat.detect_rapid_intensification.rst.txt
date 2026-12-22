@@ -1,0 +1,6 @@
+flashcat.detect_rapid_intensification
+=====================================
+
+.. currentmodule:: flashcat
+
+.. autofunction:: detect_rapid_intensification

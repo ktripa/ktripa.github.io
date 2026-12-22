@@ -1,0 +1,6 @@
+flashcat.calc_spi
+=================
+
+.. currentmodule:: flashcat
+
+.. autofunction:: calc_spi

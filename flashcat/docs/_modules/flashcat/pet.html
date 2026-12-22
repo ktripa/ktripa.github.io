@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>flashcat.pet &#8212; FlashCAT 1.0.0</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=607ec07a" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../_static/documentation_options.js?v=8d563738"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=fd10adb8"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/flashcat/pet';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+<script>
+  try { localStorage.setItem("mode", "light"); localStorage.setItem("theme", "light"); } catch (e) {}
+  document.documentElement.dataset.mode = "light";
+  document.documentElement.dataset.theme = "light";
+</script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.0.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">FlashCAT</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../quickstart.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../user_guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../gallery.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../references.html">
+    References
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../citing.html">
+    Citing FlashCAT
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../changelog.html">
+    Release notes
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ktripa/flashcat" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/flashcat/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../quickstart.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../user_guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../gallery.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../references.html">
+    References
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../citing.html">
+    Citing FlashCAT
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../changelog.html">
+    Release notes
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ktripa/flashcat" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/flashcat/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">flashcat.pet</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for flashcat.pet</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Potential and reference evapotranspiration estimators.</span>
+
+<span class="sd">Four methods in one module:</span>
+
+<span class="sd">=====================  =======  ================================================</span>
+<span class="sd">Function               Step     Required forcing</span>
+<span class="sd">=====================  =======  ================================================</span>
+<span class="sd">calc_thornthwaite      monthly  mean T, latitude</span>
+<span class="sd">calc_hargreaves        daily    Tmin, Tmax, latitude</span>
+<span class="sd">calc_penman_monteith   daily    T, RH, wind, radiation, latitude, elevation</span>
+<span class="sd">calc_priestley_taylor  daily    T, net radiation, elevation</span>
+<span class="sd">=====================  =======  ================================================</span>
+
+<span class="sd">Every estimator accepts a point series (``numpy`` array, ``pandas`` Series, or a</span>
+<span class="sd">single-column CSV) **or** a gridded NetCDF file / ``xarray`` object, and returns</span>
+<span class="sd">the same type it was given. Gridded input needs no ``lat`` or ``dates``: both are</span>
+<span class="sd">read from the coordinates.</span>
+
+<span class="sd">Equation numbers refer to Allen et al. (1998), FAO Irrigation and Drainage Paper</span>
+<span class="sd">56 (FAO-56). The radiation and Penman-Monteith code reproduces the FAO-56</span>
+<span class="sd">Example 17 worked case (Brussels, 6 July) to three significant figures:</span>
+<span class="sd">Ra 41.09, N 16.1 h, Rso 30.90, Rn 13.28 MJ m-2 day-1, ET0 3.9 mm day-1.</span>
+
+<span class="sd">Developed by Kumar Puran Tripathy.</span>
+
+<span class="sd">References</span>
+<span class="sd">----------</span>
+<span class="sd">Allen, R.G., Pereira, L.S., Raes, D., Smith, M. (1998). Crop evapotranspiration:</span>
+<span class="sd">    guidelines for computing crop water requirements. FAO Irrigation and</span>
+<span class="sd">    Drainage Paper 56. FAO, Rome.</span>
+<span class="sd">Hargreaves, G.H., Samani, Z.A. (1985). Reference crop evapotranspiration from</span>
+<span class="sd">    temperature. Applied Engineering in Agriculture, 1(2), 96-99.</span>
+<span class="sd">Priestley, C.H.B., Taylor, R.J. (1972). On the assessment of surface heat flux</span>
+<span class="sd">    and evaporation using large-scale parameters. Monthly Weather Review,</span>
+<span class="sd">    100(2), 81-92.</span>
+<span class="sd">Thornthwaite, C.W. (1948). An approach toward a rational classification of</span>
+<span class="sd">    climate. Geographical Review, 38(1), 55-94.</span>
+<span class="sd">Willmott, C.J., Rowe, C.M., Mintz, Y. (1985). Climatology of the terrestrial</span>
+<span class="sd">    seasonal water cycle. Journal of Climatology, 5(6), 589-606.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">Context</span> <span class="k">as</span> <span class="n">_Context</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">over_time</span> <span class="k">as</span> <span class="n">_over_time</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">resolve</span> <span class="k">as</span> <span class="n">_resolve</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">wrap</span> <span class="k">as</span> <span class="n">_wrap</span>
+
+<span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"calc_thornthwaite"</span><span class="p">,</span>
+    <span class="s2">"calc_hargreaves"</span><span class="p">,</span>
+    <span class="s2">"calc_penman_monteith"</span><span class="p">,</span>
+    <span class="s2">"calc_priestley_taylor"</span><span class="p">,</span>
+    <span class="s2">"atmospheric_pressure"</span><span class="p">,</span>
+    <span class="s2">"psychrometric_constant"</span><span class="p">,</span>
+    <span class="s2">"saturation_vapour_pressure"</span><span class="p">,</span>
+    <span class="s2">"actual_vapour_pressure"</span><span class="p">,</span>
+    <span class="s2">"vapour_pressure_slope"</span><span class="p">,</span>
+    <span class="s2">"solar_declination"</span><span class="p">,</span>
+    <span class="s2">"sunset_hour_angle"</span><span class="p">,</span>
+    <span class="s2">"daylight_hours"</span><span class="p">,</span>
+    <span class="s2">"extraterrestrial_radiation"</span><span class="p">,</span>
+    <span class="s2">"net_radiation"</span><span class="p">,</span>
+<span class="p">]</span>
+
+<span class="c1"># --------------------------------------------------------------------------- #</span>
+<span class="c1"># Physical constants (FAO-56)</span>
+<span class="c1"># --------------------------------------------------------------------------- #</span>
+<span class="n">GSC</span> <span class="o">=</span> <span class="mf">0.0820</span>        <span class="c1">#: Solar constant, MJ m-2 min-1 (eq 28).</span>
+<span class="n">SIGMA</span> <span class="o">=</span> <span class="mf">4.903e-9</span>    <span class="c1">#: Stefan-Boltzmann constant, MJ K-4 m-2 day-1 (eq 39).</span>
+<span class="n">ALBEDO</span> <span class="o">=</span> <span class="mf">0.23</span>       <span class="c1">#: Reflection coefficient of the reference grass crop (eq 38).</span>
+<span class="n">LAMBDA</span> <span class="o">=</span> <span class="mf">2.45</span>       <span class="c1">#: Latent heat of vaporisation at ~20 C, MJ kg-1 (eq 1).</span>
+<span class="n">MM_PER_MJ</span> <span class="o">=</span> <span class="mf">0.408</span>   <span class="c1">#: 1 / LAMBDA, converts MJ m-2 day-1 to mm day-1 (eq 20).</span>
+
+<span class="c1">#: Thornthwaite's temperature-only formula is undefined above this value; the</span>
+<span class="c1">#: Willmott et al. (1985) quadratic is used at or above it.</span>
+<span class="n">THORNTHWAITE_T_MAX</span> <span class="o">=</span> <span class="mf">26.5</span>
+
+
+<span class="c1"># --------------------------------------------------------------------------- #</span>
+<span class="c1"># Psychrometric helpers</span>
+<span class="c1"># --------------------------------------------------------------------------- #</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">atmospheric_pressure</span><span class="p">(</span><span class="n">elevation</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Atmospheric pressure from elevation, kPa. FAO-56 eq 7.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    elevation : float</span>
+<span class="sd">        Height above sea level, m.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    float</span>
+<span class="sd">        Atmospheric pressure, kPa.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="mf">101.3</span> <span class="o">*</span> <span class="p">((</span><span class="mf">293.0</span> <span class="o">-</span> <span class="mf">0.0065</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="n">elevation</span><span class="p">))</span> <span class="o">/</span> <span class="mf">293.0</span><span class="p">)</span> <span class="o">**</span> <span class="mf">5.26</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">psychrometric_constant</span><span class="p">(</span><span class="n">elevation</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Psychrometric constant gamma, kPa/degC. FAO-56 eq 8.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    elevation : float</span>
+<span class="sd">        Height above sea level, m.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    float</span>
+<span class="sd">        Psychrometric constant, kPa/degC.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="mf">0.000665</span> <span class="o">*</span> <span class="n">atmospheric_pressure</span><span class="p">(</span><span class="n">elevation</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">saturation_vapour_pressure</span><span class="p">(</span><span class="n">temp</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Saturation vapour pressure e0(T), kPa. FAO-56 eq 11.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    temp : array_like</span>
+<span class="sd">        Air temperature, degC.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    array_like</span>
+<span class="sd">        Saturation vapour pressure, kPa. Same type as ``temp``.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="mf">0.6108</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="mf">17.27</span> <span class="o">*</span> <span class="n">temp</span> <span class="o">/</span> <span class="p">(</span><span class="n">temp</span> <span class="o">+</span> <span class="mf">237.3</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">actual_vapour_pressure</span><span class="p">(</span><span class="n">es</span><span class="p">,</span> <span class="n">rh</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Actual vapour pressure from mean relative humidity, kPa. FAO-56 eq 19.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    es : array_like</span>
+<span class="sd">        Saturation vapour pressure, kPa.</span>
+<span class="sd">    rh : array_like</span>
+<span class="sd">        Mean relative humidity, percent.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    array_like</span>
+<span class="sd">        Actual vapour pressure, kPa.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">es</span> <span class="o">*</span> <span class="n">rh</span> <span class="o">/</span> <span class="mf">100.0</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">vapour_pressure_slope</span><span class="p">(</span><span class="n">temp</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Slope of the saturation vapour-pressure curve, kPa/degC. FAO-56 eq 13.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    temp : array_like</span>
+<span class="sd">        Air temperature, degC.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    array_like</span>
+<span class="sd">        d(es)/dT, kPa/degC.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="mf">4098.0</span> <span class="o">*</span> <span class="n">saturation_vapour_pressure</span><span class="p">(</span><span class="n">temp</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">temp</span> <span class="o">+</span> <span class="mf">237.3</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span>
+
+
+<span class="c1"># --------------------------------------------------------------------------- #</span>
+<span class="c1"># Solar geometry and radiation</span>
+<span class="c1"># --------------------------------------------------------------------------- #</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">solar_declination</span><span class="p">(</span><span class="n">doy</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Solar declination, radians. FAO-56 eq 24.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    doy : array_like</span>
+<span class="sd">        Day of year, 1-366.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    array_like</span>
+<span class="sd">        Solar declination, radians.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="mf">0.409</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mf">365.0</span> <span class="o">*</span> <span class="n">doy</span> <span class="o">-</span> <span class="mf">1.39</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">sunset_hour_angle</span><span class="p">(</span><span class="n">lat_rad</span><span class="p">,</span> <span class="n">declination</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Sunset hour angle, radians. FAO-56 eq 25.</span>
+
+<span class="sd">    The ``arccos`` argument is clipped to [-1, 1] so that polar night and polar</span>
+<span class="sd">    day return 0 and pi instead of NaN.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    lat_rad : float or array_like</span>
+<span class="sd">        Latitude, radians (negative in the southern hemisphere).</span>
+<span class="sd">    declination : array_like</span>
+<span class="sd">        Solar declination, radians.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    array_like</span>
+<span class="sd">        Sunset hour angle, radians.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">arccos</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">tan</span><span class="p">(</span><span class="n">lat_rad</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">tan</span><span class="p">(</span><span class="n">declination</span><span class="p">),</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">daylight_hours</span><span class="p">(</span><span class="n">lat_rad</span><span class="p">,</span> <span class="n">declination</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Maximum daylight duration N, hours. FAO-56 eq 34.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    lat_rad : float or array_like</span>
+<span class="sd">        Latitude, radians.</span>
+<span class="sd">    declination : array_like</span>
+<span class="sd">        Solar declination, radians.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    array_like</span>
+<span class="sd">        Daylight duration, hours.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="mf">24.0</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">sunset_hour_angle</span><span class="p">(</span><span class="n">lat_rad</span><span class="p">,</span> <span class="n">declination</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">extraterrestrial_radiation</span><span class="p">(</span><span class="n">doy</span><span class="p">,</span> <span class="n">lat_rad</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Extraterrestrial radiation Ra, MJ m-2 day-1. FAO-56 eq 21.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    doy : array_like</span>
+<span class="sd">        Day of year, 1-366.</span>
+<span class="sd">    lat_rad : float or array_like</span>
+<span class="sd">        Latitude, radians (negative in the southern hemisphere).</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    array_like</span>
+<span class="sd">        Daily extraterrestrial radiation, floored at 0. Broadcasts over</span>
+<span class="sd">        latitude, so gridded input returns a (time, lat) field.</span>
+<span class="sd">    """</span>
+    <span class="n">dr</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">+</span> <span class="mf">0.033</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mf">365.0</span> <span class="o">*</span> <span class="n">doy</span><span class="p">)</span>      <span class="c1"># eq 23</span>
+    <span class="n">decl</span> <span class="o">=</span> <span class="n">solar_declination</span><span class="p">(</span><span class="n">doy</span><span class="p">)</span>
+    <span class="n">ws</span> <span class="o">=</span> <span class="n">sunset_hour_angle</span><span class="p">(</span><span class="n">lat_rad</span><span class="p">,</span> <span class="n">decl</span><span class="p">)</span>
+    <span class="n">ra</span> <span class="o">=</span> <span class="p">(</span><span class="mf">24.0</span> <span class="o">*</span> <span class="mf">60.0</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span> <span class="o">*</span> <span class="n">GSC</span> <span class="o">*</span> <span class="n">dr</span> <span class="o">*</span> <span class="p">(</span>
+        <span class="n">ws</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">lat_rad</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">decl</span><span class="p">)</span>
+        <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">lat_rad</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">decl</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">ws</span><span class="p">)</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">ra</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">net_radiation</span><span class="p">(</span><span class="n">rs</span><span class="p">,</span> <span class="n">ra</span><span class="p">,</span> <span class="n">tmin</span><span class="p">,</span> <span class="n">tmax</span><span class="p">,</span> <span class="n">ea</span><span class="p">,</span> <span class="n">elevation</span><span class="p">:</span> <span class="nb">float</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Net radiation Rn from measured solar radiation. FAO-56 eqs 37-40.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    rs : array_like</span>
+<span class="sd">        Incoming shortwave radiation, MJ m-2 day-1.</span>
+<span class="sd">    ra : array_like</span>
+<span class="sd">        Extraterrestrial radiation, MJ m-2 day-1.</span>
+<span class="sd">    tmin, tmax : array_like</span>
+<span class="sd">        Daily minimum and maximum air temperature, degC.</span>
+<span class="sd">    ea : array_like</span>
+<span class="sd">        Actual vapour pressure, kPa.</span>
+<span class="sd">    elevation : float</span>
+<span class="sd">        Height above sea level, m.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    array_like</span>
+<span class="sd">        Net radiation at the crop surface, MJ m-2 day-1.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    The relative shortwave ratio Rs/Rso is clipped to [0.33, 1.0]. FAO-56 caps</span>
+<span class="sd">    it at 1; the lower bound keeps the cloudiness factor ``1.35 Rs/Rso - 0.35``</span>
+<span class="sd">    non-negative, which otherwise makes Rn exceed net shortwave under very dense</span>
+<span class="sd">    cloud or near the poles.</span>
+<span class="sd">    """</span>
+    <span class="n">rns</span> <span class="o">=</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">ALBEDO</span><span class="p">)</span> <span class="o">*</span> <span class="n">rs</span>                                  <span class="c1"># eq 38</span>
+    <span class="n">rso</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.75</span> <span class="o">+</span> <span class="mf">2e-5</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="n">elevation</span><span class="p">))</span> <span class="o">*</span> <span class="n">ra</span>                <span class="c1"># eq 37</span>
+    <span class="n">ratio</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">rso</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">rs</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">rso</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">rso</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span> <span class="mf">1.0</span><span class="p">),</span> <span class="mf">0.33</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+    <span class="n">rnl</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">SIGMA</span>
+        <span class="o">*</span> <span class="p">((</span><span class="n">tmax</span> <span class="o">+</span> <span class="mf">273.16</span><span class="p">)</span> <span class="o">**</span> <span class="mi">4</span> <span class="o">+</span> <span class="p">(</span><span class="n">tmin</span> <span class="o">+</span> <span class="mf">273.16</span><span class="p">)</span> <span class="o">**</span> <span class="mi">4</span><span class="p">)</span> <span class="o">/</span> <span class="mf">2.0</span>
+        <span class="o">*</span> <span class="p">(</span><span class="mf">0.34</span> <span class="o">-</span> <span class="mf">0.14</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">ea</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)))</span>         <span class="c1"># eq 39</span>
+        <span class="o">*</span> <span class="p">(</span><span class="mf">1.35</span> <span class="o">*</span> <span class="n">ratio</span> <span class="o">-</span> <span class="mf">0.35</span><span class="p">)</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">rns</span> <span class="o">-</span> <span class="n">rnl</span>                                           <span class="c1"># eq 40</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_resolve_radiation</span><span class="p">(</span><span class="n">radiation</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">kind</span><span class="p">,</span> <span class="n">tmin</span><span class="p">,</span> <span class="n">tmax</span><span class="p">,</span> <span class="n">ea</span><span class="p">,</span> <span class="n">elevation</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return net radiation, deriving it from solar radiation when asked."""</span>
+    <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"net"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">radiation</span>
+    <span class="k">if</span> <span class="n">kind</span> <span class="o">!=</span> <span class="s2">"solar"</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"radiation_kind must be 'net' or 'solar', got </span><span class="si">{</span><span class="n">kind</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">tmin</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">tmax</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="s2">"radiation_kind='solar' needs tmin and tmax: the longwave term "</span>
+            <span class="s2">"(FAO-56 eq 39) is a function of both temperature extremes."</span>
+        <span class="p">)</span>
+    <span class="n">doy</span> <span class="o">=</span> <span class="n">_over_time</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dates</span><span class="o">.</span><span class="n">day_of_year</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(),</span> <span class="n">ctx</span><span class="p">)</span>
+    <span class="n">ra</span> <span class="o">=</span> <span class="n">extraterrestrial_radiation</span><span class="p">(</span><span class="n">doy</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">lat</span><span class="p">))</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"deriving net radiation from solar radiation (FAO-56 eqs 37-40)"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">net_radiation</span><span class="p">(</span><span class="n">radiation</span><span class="p">,</span> <span class="n">ra</span><span class="p">,</span> <span class="n">tmin</span><span class="p">,</span> <span class="n">tmax</span><span class="p">,</span> <span class="n">ea</span><span class="p">,</span> <span class="n">elevation</span><span class="p">)</span>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_require_monthly</span><span class="p">(</span><span class="n">dates</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Reject sub-monthly input.</span>
+
+<span class="sd">    Thornthwaite accumulates a heat index over the twelve months of each year;</span>
+<span class="sd">    fed daily values it sums 365 terms, the index explodes and every month</span>
+<span class="sd">    comes back as zero. That is a silent wrong answer, so refuse it instead.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">dates</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">: need at least two time steps, got </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">dates</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">spacing</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">dates</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">"datetime64[ns]"</span><span class="p">))</span>
+                              <span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s2">"timedelta64[D]"</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)))</span>
+    <span class="k">if</span> <span class="n">spacing</span> <span class="o">&lt;</span> <span class="mf">20.0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">: input looks </span><span class="si">{</span><span class="n">spacing</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">-daily, but monthly mean temperature "</span>
+            <span class="s2">"is required. Aggregate first, for example "</span>
+            <span class="s2">"flashcat.utils.daily_to_monthly(temp, dates, how='mean')."</span>
+        <span class="p">)</span>
+
+<span class="c1"># --------------------------------------------------------------------------- #</span>
+<span class="c1"># 1. Thornthwaite (1948) -- monthly</span>
+<span class="c1"># --------------------------------------------------------------------------- #</span>
+<div class="viewcode-block" id="calc_thornthwaite">
+<a class="viewcode-back" href="../../api/generated/flashcat.calc_thornthwaite.html#flashcat.calc_thornthwaite">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">calc_thornthwaite</span><span class="p">(</span><span class="n">temp</span><span class="p">,</span> <span class="n">lat</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">dates</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">var</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">time_dim</span><span class="o">=</span><span class="s2">"time"</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Monthly PET by the Thornthwaite (1948) temperature method.</span>
+
+<span class="sd">    .. math::</span>
+<span class="sd">        PET = 16 \\left(\\frac{10 T}{I}\\right)^{a} \\frac{N}{12} \\frac{d}{30}</span>
+
+<span class="sd">    The annual heat index ``I = sum((T/5)**1.514)`` accumulates over each</span>
+<span class="sd">    calendar year, so PET in a given month depends on the other months of its</span>
+<span class="sd">    year; supply whole years. Months at or below 0 degC contribute nothing. At</span>
+<span class="sd">    or above 26.5 degC the temperature-only form is undefined and the Willmott</span>
+<span class="sd">    et al. (1985) quadratic ``-415.85 + 32.24 T - 0.43 T**2`` is used instead;</span>
+<span class="sd">    omitting that branch overestimates PET by roughly 1.8x at 36 degC.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    temp : array_like, pandas.Series, str, or xarray.DataArray</span>
+<span class="sd">        Monthly mean air temperature, degC. A path is read as a single-column</span>
+<span class="sd">        CSV or as NetCDF.</span>
+<span class="sd">    lat : float or array_like, optional</span>
+<span class="sd">        Latitude in degrees, negative in the southern hemisphere. Read from the</span>
+<span class="sd">        ``lat`` coordinate for gridded input.</span>
+<span class="sd">    dates : pandas.DatetimeIndex, optional</span>
+<span class="sd">        Monthly time stamps. Taken from the input's index or time coordinate</span>
+<span class="sd">        when available; the day component is ignored.</span>
+<span class="sd">    var : str, optional</span>
+<span class="sd">        Variable to select from a multi-variable NetCDF file or Dataset.</span>
+<span class="sd">    time_dim : str, optional</span>
+<span class="sd">        Name of the time dimension for gridded input. Default ``"time"``.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    numpy.ndarray, pandas.Series, or xarray.DataArray</span>
+<span class="sd">        Monthly PET, mm/month, matching the input type. Years whose heat index</span>
+<span class="sd">        is zero return 0.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If latitude or dates cannot be determined, or the inputs disagree in</span>
+<span class="sd">        length.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    The two branches are not continuous at 26.5 degC: the Willmott quadratic</span>
+<span class="sd">    does not depend on the heat index, so it sits about 2.7 percent above the</span>
+<span class="sd">    temperature-only form at the switch. The gap closes as temperature rises</span>
+<span class="sd">    (6.4 mm/month at 26.0 degC, 0.8 mm/month at 27.0 degC) and the branches</span>
+<span class="sd">    cross near 27.1 degC. This is a property of the standard three-branch</span>
+<span class="sd">    formulation, not of this implementation.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import numpy as np, pandas as pd</span>
+<span class="sd">    &gt;&gt;&gt; dates = pd.date_range("2001-01-01", periods=12, freq="MS")</span>
+<span class="sd">    &gt;&gt;&gt; t = np.array([2., 4., 8., 13., 18., 22., 25., 24., 20., 14., 8., 3.])</span>
+<span class="sd">    &gt;&gt;&gt; pet = calc_thornthwaite(t, lat=45.0, dates=dates)</span>
+<span class="sd">    &gt;&gt;&gt; float(np.round(pet.sum(), 1))</span>
+<span class="sd">    779.1</span>
+<span class="sd">    """</span>
+    <span class="n">data</span><span class="p">,</span> <span class="n">ctx</span> <span class="o">=</span> <span class="n">_resolve</span><span class="p">({</span><span class="s2">"temp"</span><span class="p">:</span> <span class="n">temp</span><span class="p">},</span> <span class="n">dates</span><span class="o">=</span><span class="n">dates</span><span class="p">,</span> <span class="n">lat</span><span class="o">=</span><span class="n">lat</span><span class="p">,</span> <span class="n">var</span><span class="o">=</span><span class="n">var</span><span class="p">,</span>
+                         <span class="n">time_dim</span><span class="o">=</span><span class="n">time_dim</span><span class="p">,</span> <span class="n">needs_lat</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">"temp"</span><span class="p">]</span>
+    <span class="n">_require_monthly</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dates</span><span class="p">,</span> <span class="s2">"calc_thornthwaite"</span><span class="p">)</span>
+    <span class="n">is_grid</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="s2">"grid"</span>
+
+    <span class="n">t_eff</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>                       <span class="c1"># sub-zero months add nothing</span>
+    <span class="n">heat</span> <span class="o">=</span> <span class="p">(</span><span class="n">t_eff</span> <span class="o">/</span> <span class="mf">5.0</span><span class="p">)</span> <span class="o">**</span> <span class="mf">1.514</span>
+    <span class="k">if</span> <span class="n">is_grid</span><span class="p">:</span>
+        <span class="n">by_year</span> <span class="o">=</span> <span class="n">heat</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">ctx</span><span class="o">.</span><span class="n">time_dim</span><span class="si">}</span><span class="s2">.year"</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">time_dim</span><span class="p">)</span>
+        <span class="n">annual_i</span> <span class="o">=</span> <span class="n">by_year</span><span class="o">.</span><span class="n">sel</span><span class="p">(</span><span class="n">year</span><span class="o">=</span><span class="n">heat</span><span class="p">[</span><span class="n">ctx</span><span class="o">.</span><span class="n">time_dim</span><span class="p">]</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">year</span><span class="p">)</span><span class="o">.</span><span class="n">drop_vars</span><span class="p">(</span><span class="s2">"year"</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">annual_i</span> <span class="o">=</span> <span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">heat</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">))</span>
+                    <span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dates</span><span class="o">.</span><span class="n">year</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">())</span>
+                    <span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="s2">"sum"</span><span class="p">)</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">())</span>
+
+    <span class="n">a</span> <span class="o">=</span> <span class="p">(</span><span class="mf">6.75e-7</span> <span class="o">*</span> <span class="n">annual_i</span> <span class="o">**</span> <span class="mi">3</span> <span class="o">-</span> <span class="mf">7.71e-5</span> <span class="o">*</span> <span class="n">annual_i</span> <span class="o">**</span> <span class="mi">2</span>
+         <span class="o">+</span> <span class="mf">1.792e-2</span> <span class="o">*</span> <span class="n">annual_i</span> <span class="o">+</span> <span class="mf">0.49239</span><span class="p">)</span>
+
+    <span class="c1"># Mid-month day of year, so the answer does not depend on how the monthly</span>
+    <span class="c1"># stamps are anchored (month start, mid-month, or month end).</span>
+    <span class="n">mid</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">dates</span><span class="o">.</span><span class="n">to_period</span><span class="p">(</span><span class="s2">"M"</span><span class="p">)</span><span class="o">.</span><span class="n">to_timestamp</span><span class="p">()</span> <span class="o">+</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">14</span><span class="p">)</span>
+    <span class="n">decl</span> <span class="o">=</span> <span class="n">solar_declination</span><span class="p">(</span><span class="n">_over_time</span><span class="p">(</span><span class="n">mid</span><span class="o">.</span><span class="n">day_of_year</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(),</span> <span class="n">ctx</span><span class="p">))</span>
+    <span class="n">n_hours</span> <span class="o">=</span> <span class="n">daylight_hours</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">lat</span><span class="p">),</span> <span class="n">decl</span><span class="p">)</span>
+    <span class="n">days</span> <span class="o">=</span> <span class="n">_over_time</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dates</span><span class="o">.</span><span class="n">days_in_month</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">),</span> <span class="n">ctx</span><span class="p">)</span>
+
+    <span class="n">has_heat</span> <span class="o">=</span> <span class="n">annual_i</span> <span class="o">&gt;</span> <span class="mf">0.0</span>
+    <span class="n">safe_i</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">has_heat</span><span class="p">,</span> <span class="n">annual_i</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>       <span class="c1"># avoid 0/0 in frozen years</span>
+    <span class="n">standard</span> <span class="o">=</span> <span class="mf">16.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">power</span><span class="p">(</span><span class="mf">10.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span><span class="n">t_eff</span><span class="p">,</span> <span class="n">THORNTHWAITE_T_MAX</span><span class="p">)</span> <span class="o">/</span> <span class="n">safe_i</span><span class="p">,</span> <span class="n">a</span><span class="p">)</span>
+    <span class="n">hot</span> <span class="o">=</span> <span class="o">-</span><span class="mf">415.85</span> <span class="o">+</span> <span class="mf">32.24</span> <span class="o">*</span> <span class="n">t_eff</span> <span class="o">-</span> <span class="mf">0.43</span> <span class="o">*</span> <span class="n">t_eff</span> <span class="o">**</span> <span class="mi">2</span>          <span class="c1"># Willmott et al. 1985</span>
+    <span class="n">unadjusted</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">t_eff</span> <span class="o">&gt;=</span> <span class="n">THORNTHWAITE_T_MAX</span><span class="p">,</span> <span class="n">hot</span><span class="p">,</span> <span class="n">standard</span><span class="p">)</span>
+
+    <span class="n">pet</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">has_heat</span><span class="p">,</span> <span class="n">unadjusted</span> <span class="o">*</span> <span class="p">(</span><span class="n">n_hours</span> <span class="o">/</span> <span class="mf">12.0</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">days</span> <span class="o">/</span> <span class="mf">30.0</span><span class="p">),</span> <span class="mf">0.0</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">_wrap</span><span class="p">(</span><span class="n">pet</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="s2">"pet_thornthwaite"</span><span class="p">,</span> <span class="s2">"mm/month"</span><span class="p">)</span></div>
+
+
+
+<span class="c1"># --------------------------------------------------------------------------- #</span>
+<span class="c1"># 2. Hargreaves &amp; Samani (1985) -- daily</span>
+<span class="c1"># --------------------------------------------------------------------------- #</span>
+<div class="viewcode-block" id="calc_hargreaves">
+<a class="viewcode-back" href="../../api/generated/flashcat.calc_hargreaves.html#flashcat.calc_hargreaves">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">calc_hargreaves</span><span class="p">(</span><span class="n">tmin</span><span class="p">,</span> <span class="n">tmax</span><span class="p">,</span> <span class="n">lat</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">dates</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">tmean</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">var</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                    <span class="n">time_dim</span><span class="o">=</span><span class="s2">"time"</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Daily PET by the Hargreaves &amp; Samani (1985) radiation method.</span>
+
+<span class="sd">    .. math::</span>
+<span class="sd">        PET = 0.0023 (T_{mean} + 17.8) \\sqrt{T_{max} - T_{min}}\\, \\times 0.408 R_a</span>
+
+<span class="sd">    A temperature-only estimator for sites without humidity, wind, or measured</span>
+<span class="sd">    radiation; the diurnal temperature range stands in for cloudiness.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    tmin, tmax : array_like, pandas.Series, str, or xarray.DataArray</span>
+<span class="sd">        Daily minimum and maximum air temperature, degC.</span>
+<span class="sd">    lat : float or array_like, optional</span>
+<span class="sd">        Latitude in degrees. Read from the ``lat`` coordinate for gridded input.</span>
+<span class="sd">    dates : pandas.DatetimeIndex, optional</span>
+<span class="sd">        Daily time stamps, taken from the input when available.</span>
+<span class="sd">    tmean : array_like, optional</span>
+<span class="sd">        Daily mean air temperature, degC. Defaults to ``(tmin + tmax) / 2``.</span>
+<span class="sd">    var : str, optional</span>
+<span class="sd">        Variable to select from a multi-variable NetCDF file or Dataset.</span>
+<span class="sd">    time_dim : str, optional</span>
+<span class="sd">        Name of the time dimension for gridded input.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    numpy.ndarray, pandas.Series, or xarray.DataArray</span>
+<span class="sd">        Daily PET, mm/day, matching the input type.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If latitude or dates cannot be determined, or the inputs disagree in</span>
+<span class="sd">        length.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import pandas as pd</span>
+<span class="sd">    &gt;&gt;&gt; dates = pd.date_range("2020-06-01", periods=3, freq="D")</span>
+<span class="sd">    &gt;&gt;&gt; pet = calc_hargreaves([14.0, 15.1, 13.8], [27.2, 28.0, 26.5],</span>
+<span class="sd">    ...                       lat=33.4, dates=dates)</span>
+<span class="sd">    &gt;&gt;&gt; pet.round(2)</span>
+<span class="sd">    array([5.39, 5.46, 5.23])</span>
+<span class="sd">    """</span>
+    <span class="n">data</span><span class="p">,</span> <span class="n">ctx</span> <span class="o">=</span> <span class="n">_resolve</span><span class="p">({</span><span class="s2">"tmin"</span><span class="p">:</span> <span class="n">tmin</span><span class="p">,</span> <span class="s2">"tmax"</span><span class="p">:</span> <span class="n">tmax</span><span class="p">,</span> <span class="s2">"tmean"</span><span class="p">:</span> <span class="n">tmean</span><span class="p">},</span>
+                         <span class="n">dates</span><span class="o">=</span><span class="n">dates</span><span class="p">,</span> <span class="n">lat</span><span class="o">=</span><span class="n">lat</span><span class="p">,</span> <span class="n">var</span><span class="o">=</span><span class="n">var</span><span class="p">,</span> <span class="n">time_dim</span><span class="o">=</span><span class="n">time_dim</span><span class="p">,</span>
+                         <span class="n">needs_lat</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">tmin_v</span><span class="p">,</span> <span class="n">tmax_v</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">"tmin"</span><span class="p">],</span> <span class="n">data</span><span class="p">[</span><span class="s2">"tmax"</span><span class="p">]</span>
+    <span class="n">tmean_v</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">"tmean"</span><span class="p">]</span> <span class="k">if</span> <span class="n">data</span><span class="p">[</span><span class="s2">"tmean"</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">(</span><span class="n">tmin_v</span> <span class="o">+</span> <span class="n">tmax_v</span><span class="p">)</span> <span class="o">/</span> <span class="mf">2.0</span>
+
+    <span class="n">trange</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">tmax_v</span> <span class="o">-</span> <span class="n">tmin_v</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>        <span class="c1"># a negative range is unphysical</span>
+    <span class="n">doy</span> <span class="o">=</span> <span class="n">_over_time</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dates</span><span class="o">.</span><span class="n">day_of_year</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(),</span> <span class="n">ctx</span><span class="p">)</span>
+    <span class="n">ra</span> <span class="o">=</span> <span class="n">extraterrestrial_radiation</span><span class="p">(</span><span class="n">doy</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">lat</span><span class="p">))</span>
+
+    <span class="n">pet</span> <span class="o">=</span> <span class="mf">0.0023</span> <span class="o">*</span> <span class="p">(</span><span class="n">tmean_v</span> <span class="o">+</span> <span class="mf">17.8</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">trange</span><span class="p">)</span> <span class="o">*</span> <span class="n">MM_PER_MJ</span> <span class="o">*</span> <span class="n">ra</span>
+    <span class="k">return</span> <span class="n">_wrap</span><span class="p">(</span><span class="n">pet</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="s2">"pet_hargreaves"</span><span class="p">,</span> <span class="s2">"mm/day"</span><span class="p">)</span></div>
+
+
+
+<span class="c1"># --------------------------------------------------------------------------- #</span>
+<span class="c1"># 3. FAO-56 Penman-Monteith -- daily</span>
+<span class="c1"># --------------------------------------------------------------------------- #</span>
+<div class="viewcode-block" id="calc_penman_monteith">
+<a class="viewcode-back" href="../../api/generated/flashcat.calc_penman_monteith.html#flashcat.calc_penman_monteith">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">calc_penman_monteith</span><span class="p">(</span><span class="n">temp</span><span class="p">,</span> <span class="n">rh</span><span class="p">,</span> <span class="n">wind</span><span class="p">,</span> <span class="n">radiation</span><span class="p">,</span> <span class="n">lat</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">elevation</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+                         <span class="n">dates</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">tmin</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">tmax</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                         <span class="n">radiation_kind</span><span class="o">=</span><span class="s2">"net"</span><span class="p">,</span> <span class="n">var</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">time_dim</span><span class="o">=</span><span class="s2">"time"</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Daily reference evapotranspiration by FAO-56 Penman-Monteith.</span>
+
+<span class="sd">    .. math::</span>
+<span class="sd">        ET_0 = \\frac{0.408 \\Delta (R_n - G)</span>
+<span class="sd">                      + \\gamma \\frac{900}{T + 273} u_2 (e_s - e_a)}</span>
+<span class="sd">                     {\\Delta + \\gamma (1 + 0.34 u_2)}</span>
+
+<span class="sd">    Ground heat flux G is taken as zero at the daily step (FAO-56 eq 42).</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    temp : array_like, pandas.Series, str, or xarray.DataArray</span>
+<span class="sd">        Mean daily air temperature, degC.</span>
+<span class="sd">    rh : array_like</span>
+<span class="sd">        Mean relative humidity, percent.</span>
+<span class="sd">    wind : array_like</span>
+<span class="sd">        Wind speed at 2 m, m/s.</span>
+<span class="sd">    radiation : array_like</span>
+<span class="sd">        Net radiation, MJ m-2 day-1, or incoming solar radiation when</span>
+<span class="sd">        ``radiation_kind="solar"``.</span>
+<span class="sd">    lat : float or array_like, optional</span>
+<span class="sd">        Latitude in degrees. Needed only for ``radiation_kind="solar"``; read</span>
+<span class="sd">        from the ``lat`` coordinate for gridded input.</span>
+<span class="sd">    elevation : float, optional</span>
+<span class="sd">        Height above sea level, m. Sets pressure and hence gamma. Default 0.</span>
+<span class="sd">    dates : pandas.DatetimeIndex, optional</span>
+<span class="sd">        Daily time stamps, taken from the input when available.</span>
+<span class="sd">    tmin, tmax : array_like, optional</span>
+<span class="sd">        Daily temperature extremes, degC. When given, ``es`` follows FAO-56</span>
+<span class="sd">        eqs 11-12; otherwise it falls back to ``e0(Tmean)``, which biases</span>
+<span class="sd">        ``es`` low. Required for ``radiation_kind="solar"``.</span>
+<span class="sd">    radiation_kind : {"net", "solar"}, optional</span>
+<span class="sd">        Whether ``radiation`` is net radiation or incoming shortwave. With</span>
+<span class="sd">        ``"solar"``, Rn is derived through FAO-56 eqs 37-40.</span>
+<span class="sd">    var : str, optional</span>
+<span class="sd">        Variable to select from a multi-variable NetCDF file or Dataset.</span>
+<span class="sd">    time_dim : str, optional</span>
+<span class="sd">        Name of the time dimension for gridded input.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    numpy.ndarray, pandas.Series, or xarray.DataArray</span>
+<span class="sd">        Reference ET0, mm/day, matching the input type.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If ``radiation_kind`` is unknown, if ``"solar"`` is requested without</span>
+<span class="sd">        ``tmin``/``tmax``, or if the inputs disagree in length.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    Reproduces FAO-56 Example 17 (Brussels, 6 July): ET0 = 3.88 mm/day against</span>
+<span class="sd">    the published 3.9 mm/day.</span>
+<span class="sd">    """</span>
+    <span class="n">data</span><span class="p">,</span> <span class="n">ctx</span> <span class="o">=</span> <span class="n">_resolve</span><span class="p">(</span>
+        <span class="p">{</span><span class="s2">"temp"</span><span class="p">:</span> <span class="n">temp</span><span class="p">,</span> <span class="s2">"rh"</span><span class="p">:</span> <span class="n">rh</span><span class="p">,</span> <span class="s2">"wind"</span><span class="p">:</span> <span class="n">wind</span><span class="p">,</span> <span class="s2">"radiation"</span><span class="p">:</span> <span class="n">radiation</span><span class="p">,</span>
+         <span class="s2">"tmin"</span><span class="p">:</span> <span class="n">tmin</span><span class="p">,</span> <span class="s2">"tmax"</span><span class="p">:</span> <span class="n">tmax</span><span class="p">},</span>
+        <span class="n">dates</span><span class="o">=</span><span class="n">dates</span><span class="p">,</span> <span class="n">lat</span><span class="o">=</span><span class="n">lat</span><span class="p">,</span> <span class="n">var</span><span class="o">=</span><span class="n">var</span><span class="p">,</span> <span class="n">time_dim</span><span class="o">=</span><span class="n">time_dim</span><span class="p">,</span>
+        <span class="n">needs_lat</span><span class="o">=</span><span class="p">(</span><span class="n">radiation_kind</span> <span class="o">==</span> <span class="s2">"solar"</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">t</span><span class="p">,</span> <span class="n">rh_v</span><span class="p">,</span> <span class="n">u2</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">"temp"</span><span class="p">],</span> <span class="n">data</span><span class="p">[</span><span class="s2">"rh"</span><span class="p">],</span> <span class="n">data</span><span class="p">[</span><span class="s2">"wind"</span><span class="p">]</span>
+    <span class="n">tmin_v</span><span class="p">,</span> <span class="n">tmax_v</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">"tmin"</span><span class="p">],</span> <span class="n">data</span><span class="p">[</span><span class="s2">"tmax"</span><span class="p">]</span>
+
+    <span class="n">delta</span> <span class="o">=</span> <span class="n">vapour_pressure_slope</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+    <span class="n">gamma</span> <span class="o">=</span> <span class="n">psychrometric_constant</span><span class="p">(</span><span class="n">elevation</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">tmin_v</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">tmax_v</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">es</span> <span class="o">=</span> <span class="p">(</span><span class="n">saturation_vapour_pressure</span><span class="p">(</span><span class="n">tmax_v</span><span class="p">)</span>
+              <span class="o">+</span> <span class="n">saturation_vapour_pressure</span><span class="p">(</span><span class="n">tmin_v</span><span class="p">))</span> <span class="o">/</span> <span class="mf">2.0</span>     <span class="c1"># eqs 11-12</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
+            <span class="s2">"penman_monteith: tmin/tmax not supplied, using e0(Tmean) for es; "</span>
+            <span class="s2">"FAO-56 eq 12 averages e0(Tmax) and e0(Tmin) and this biases es low."</span>
+        <span class="p">)</span>
+        <span class="n">es</span> <span class="o">=</span> <span class="n">saturation_vapour_pressure</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+    <span class="n">ea</span> <span class="o">=</span> <span class="n">actual_vapour_pressure</span><span class="p">(</span><span class="n">es</span><span class="p">,</span> <span class="n">rh_v</span><span class="p">)</span>                     <span class="c1"># eq 19</span>
+
+    <span class="n">rn</span> <span class="o">=</span> <span class="n">_resolve_radiation</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s2">"radiation"</span><span class="p">],</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">radiation_kind</span><span class="p">,</span>
+                            <span class="n">tmin_v</span><span class="p">,</span> <span class="n">tmax_v</span><span class="p">,</span> <span class="n">ea</span><span class="p">,</span> <span class="n">elevation</span><span class="p">)</span>
+
+    <span class="n">g</span> <span class="o">=</span> <span class="mf">0.0</span>                                                   <span class="c1"># eq 42</span>
+    <span class="n">numerator</span> <span class="o">=</span> <span class="p">(</span><span class="n">MM_PER_MJ</span> <span class="o">*</span> <span class="n">delta</span> <span class="o">*</span> <span class="p">(</span><span class="n">rn</span> <span class="o">-</span> <span class="n">g</span><span class="p">)</span>
+                 <span class="o">+</span> <span class="n">gamma</span> <span class="o">*</span> <span class="p">(</span><span class="mf">900.0</span> <span class="o">/</span> <span class="p">(</span><span class="n">t</span> <span class="o">+</span> <span class="mf">273.0</span><span class="p">))</span> <span class="o">*</span> <span class="n">u2</span> <span class="o">*</span> <span class="p">(</span><span class="n">es</span> <span class="o">-</span> <span class="n">ea</span><span class="p">))</span>
+    <span class="n">denominator</span> <span class="o">=</span> <span class="n">delta</span> <span class="o">+</span> <span class="n">gamma</span> <span class="o">*</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">+</span> <span class="mf">0.34</span> <span class="o">*</span> <span class="n">u2</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">_wrap</span><span class="p">(</span><span class="n">numerator</span> <span class="o">/</span> <span class="n">denominator</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="s2">"et0_penman_monteith"</span><span class="p">,</span> <span class="s2">"mm/day"</span><span class="p">)</span></div>
+
+
+
+<span class="c1"># --------------------------------------------------------------------------- #</span>
+<span class="c1"># 4. Priestley &amp; Taylor (1972) -- daily</span>
+<span class="c1"># --------------------------------------------------------------------------- #</span>
+<div class="viewcode-block" id="calc_priestley_taylor">
+<a class="viewcode-back" href="../../api/generated/flashcat.calc_priestley_taylor.html#flashcat.calc_priestley_taylor">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">calc_priestley_taylor</span><span class="p">(</span><span class="n">temp</span><span class="p">,</span> <span class="n">radiation</span><span class="p">,</span> <span class="n">lat</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">elevation</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">dates</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                          <span class="n">alpha</span><span class="o">=</span><span class="mf">1.26</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">tmin</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">tmax</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">rh</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                          <span class="n">radiation_kind</span><span class="o">=</span><span class="s2">"net"</span><span class="p">,</span> <span class="n">var</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">time_dim</span><span class="o">=</span><span class="s2">"time"</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Daily PET by the Priestley &amp; Taylor (1972) method.</span>
+
+<span class="sd">    .. math::</span>
+<span class="sd">        PET = \\alpha \\frac{\\Delta}{\\Delta + \\gamma}</span>
+<span class="sd">              \\frac{R_n - G}{\\lambda}</span>
+
+<span class="sd">    The Penman aerodynamic term is replaced by the empirical multiplier</span>
+<span class="sd">    ``alpha``, which suits well-watered surfaces under advection-free</span>
+<span class="sd">    conditions. Ground heat flux G is zero at the daily step. Division by the</span>
+<span class="sd">    latent heat of vaporisation returns mm/day rather than MJ m-2 day-1.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    temp : array_like, pandas.Series, str, or xarray.DataArray</span>
+<span class="sd">        Mean daily air temperature, degC.</span>
+<span class="sd">    radiation : array_like</span>
+<span class="sd">        Net radiation, MJ m-2 day-1, or incoming solar radiation when</span>
+<span class="sd">        ``radiation_kind="solar"``.</span>
+<span class="sd">    lat : float or array_like, optional</span>
+<span class="sd">        Latitude in degrees. Needed only for ``radiation_kind="solar"``.</span>
+<span class="sd">    elevation : float, optional</span>
+<span class="sd">        Height above sea level, m. Default 0.</span>
+<span class="sd">    dates : pandas.DatetimeIndex, optional</span>
+<span class="sd">        Daily time stamps, taken from the input when available.</span>
+<span class="sd">    alpha : float, optional</span>
+<span class="sd">        Priestley-Taylor coefficient. Default 1.26.</span>
+<span class="sd">    tmin, tmax, rh : array_like, optional</span>
+<span class="sd">        Temperature extremes (degC) and mean relative humidity (percent),</span>
+<span class="sd">        required only for ``radiation_kind="solar"``.</span>
+<span class="sd">    radiation_kind : {"net", "solar"}, optional</span>
+<span class="sd">        Whether ``radiation`` is net radiation or incoming shortwave.</span>
+<span class="sd">    var : str, optional</span>
+<span class="sd">        Variable to select from a multi-variable NetCDF file or Dataset.</span>
+<span class="sd">    time_dim : str, optional</span>
+<span class="sd">        Name of the time dimension for gridded input.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    numpy.ndarray, pandas.Series, or xarray.DataArray</span>
+<span class="sd">        Daily PET, mm/day, matching the input type.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If ``radiation_kind="solar"`` is requested without ``tmin``, ``tmax``</span>
+<span class="sd">        and ``rh``, or if the inputs disagree in length.</span>
+<span class="sd">    """</span>
+    <span class="n">data</span><span class="p">,</span> <span class="n">ctx</span> <span class="o">=</span> <span class="n">_resolve</span><span class="p">(</span>
+        <span class="p">{</span><span class="s2">"temp"</span><span class="p">:</span> <span class="n">temp</span><span class="p">,</span> <span class="s2">"radiation"</span><span class="p">:</span> <span class="n">radiation</span><span class="p">,</span> <span class="s2">"tmin"</span><span class="p">:</span> <span class="n">tmin</span><span class="p">,</span> <span class="s2">"tmax"</span><span class="p">:</span> <span class="n">tmax</span><span class="p">,</span> <span class="s2">"rh"</span><span class="p">:</span> <span class="n">rh</span><span class="p">},</span>
+        <span class="n">dates</span><span class="o">=</span><span class="n">dates</span><span class="p">,</span> <span class="n">lat</span><span class="o">=</span><span class="n">lat</span><span class="p">,</span> <span class="n">var</span><span class="o">=</span><span class="n">var</span><span class="p">,</span> <span class="n">time_dim</span><span class="o">=</span><span class="n">time_dim</span><span class="p">,</span>
+        <span class="n">needs_lat</span><span class="o">=</span><span class="p">(</span><span class="n">radiation_kind</span> <span class="o">==</span> <span class="s2">"solar"</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">"temp"</span><span class="p">]</span>
+    <span class="n">delta</span> <span class="o">=</span> <span class="n">vapour_pressure_slope</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+    <span class="n">gamma</span> <span class="o">=</span> <span class="n">psychrometric_constant</span><span class="p">(</span><span class="n">elevation</span><span class="p">)</span>
+
+    <span class="n">ea</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">radiation_kind</span> <span class="o">==</span> <span class="s2">"solar"</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">data</span><span class="p">[</span><span class="s2">"rh"</span><span class="p">]</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">"radiation_kind='solar' needs rh to form the actual vapour "</span>
+                <span class="s2">"pressure used by the longwave term (FAO-56 eq 39)."</span>
+            <span class="p">)</span>
+        <span class="n">tmin_v</span><span class="p">,</span> <span class="n">tmax_v</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">"tmin"</span><span class="p">],</span> <span class="n">data</span><span class="p">[</span><span class="s2">"tmax"</span><span class="p">]</span>
+        <span class="n">es</span> <span class="o">=</span> <span class="p">((</span><span class="n">saturation_vapour_pressure</span><span class="p">(</span><span class="n">tmax_v</span><span class="p">)</span> <span class="o">+</span> <span class="n">saturation_vapour_pressure</span><span class="p">(</span><span class="n">tmin_v</span><span class="p">))</span> <span class="o">/</span> <span class="mf">2.0</span>
+              <span class="k">if</span> <span class="n">tmin_v</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">tmax_v</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+              <span class="k">else</span> <span class="n">saturation_vapour_pressure</span><span class="p">(</span><span class="n">t</span><span class="p">))</span>
+        <span class="n">ea</span> <span class="o">=</span> <span class="n">actual_vapour_pressure</span><span class="p">(</span><span class="n">es</span><span class="p">,</span> <span class="n">data</span><span class="p">[</span><span class="s2">"rh"</span><span class="p">])</span>
+
+    <span class="n">rn</span> <span class="o">=</span> <span class="n">_resolve_radiation</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s2">"radiation"</span><span class="p">],</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">radiation_kind</span><span class="p">,</span>
+                            <span class="n">data</span><span class="p">[</span><span class="s2">"tmin"</span><span class="p">],</span> <span class="n">data</span><span class="p">[</span><span class="s2">"tmax"</span><span class="p">],</span> <span class="n">ea</span><span class="p">,</span> <span class="n">elevation</span><span class="p">)</span>
+
+    <span class="n">g</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="n">pet</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">alpha</span><span class="p">)</span> <span class="o">*</span> <span class="n">delta</span> <span class="o">/</span> <span class="p">(</span><span class="n">delta</span> <span class="o">+</span> <span class="n">gamma</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">rn</span> <span class="o">-</span> <span class="n">g</span><span class="p">)</span> <span class="o">/</span> <span class="n">LAMBDA</span>
+    <span class="k">return</span> <span class="n">_wrap</span><span class="p">(</span><span class="n">pet</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="s2">"pet_priestley_taylor"</span><span class="p">,</span> <span class="s2">"mm/day"</span><span class="p">)</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2025-2026, Kumar Puran Tripathy.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

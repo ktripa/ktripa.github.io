@@ -1,0 +1,6 @@
+flashcat.standardize
+====================
+
+.. currentmodule:: flashcat
+
+.. autofunction:: standardize

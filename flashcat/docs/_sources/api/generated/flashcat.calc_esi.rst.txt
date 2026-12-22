@@ -1,0 +1,6 @@
+flashcat.calc_esi
+=================
+
+.. currentmodule:: flashcat
+
+.. autofunction:: calc_esi

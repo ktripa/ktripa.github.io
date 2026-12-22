@@ -1,0 +1,505 @@
+API reference
+=============
+
+Every function is available from the top-level package, for example ``flashcat.calc_eddi``.
+The tables list the inputs each function needs; the options with defaults are on its own page,
+with the equations and the published source.
+
+.. currentmodule:: flashcat
+
+Flash drought indices
+---------------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 22 30 34 14
+   :class: api-table
+
+   * - Function
+     - Purpose
+     - Inputs
+     - Returns
+   * - :func:`calc_eddi`
+     - Evaporative Demand Drought Index at a given accumulation period.
+     - ``pet``: Potential (or reference) evapotranspiration, one value per time step.
+
+       ``dates``: Time stamps, taken from the input's index or time coordinate when available.
+
+       *plus 6 options*
+     - numpy.ndarray, pandas.Series, or xarray.DataArray
+   * - :func:`calc_esi`
+     - Evaporative Stress Index at a given accumulation period.
+     - ``et``: Actual evapotranspiration.
+
+       ``dates``: Time stamps, taken from the input when available.
+
+       *plus 7 options*
+     - numpy.ndarray, pandas.Series, or xarray.DataArray
+   * - :func:`calc_esr`
+     - Evaporative stress ratio, the un-standardized input to ESI.
+     - ``et``: Actual evapotranspiration.
+
+       ``dates``: Time stamps, taken from the input when available.
+
+       *plus 4 options*
+     - numpy.ndarray, pandas.Series, or xarray.DataArray
+   * - :func:`calc_sesr`
+     - Standardized Evaporative Stress Ratio and its rate of change, by pentad.
+     - ``et``: Daily actual evapotranspiration.
+
+       ``pet``: Daily potential evapotranspiration, in the same units as ``et``.
+
+       ``dates``: Daily time stamps, taken from the input when available.
+
+       *plus 5 options*
+     - pandas.DataFrame or xarray.Dataset
+   * - :func:`calc_sesr2023`
+     - SESR, its change and soil moisture for the modified criteria of Christian et al. (2023).
+     - ``et, pet``: Daily actual and potential evapotranspiration, in the same units.
+
+       ``soil_moisture``: Daily root-zone soil moisture on the same grid and dates.
+
+       ``dates``: Daily time stamps, taken from the input when available.
+
+       *plus 7 options*
+     - pandas.DataFrame or xarray.Dataset
+   * - :func:`calc_rzsm_percentile`
+     - Root-zone soil moisture as pentad-of-year percentiles (0-100).
+     - ``soil_moisture``: Daily root-zone soil moisture.
+
+       ``dates``: Daily time stamps, taken from the input when available.
+
+       *plus 5 options*
+     - numpy.ndarray, pandas.Series, or xarray.DataArray
+   * - :func:`calc_smvi`
+     - Soil Moisture Volatility Index components, by pentad.
+     - ``soil_moisture``: Daily root-zone soil moisture.
+
+       ``dates``: Daily time stamps, taken from the input when available.
+
+       *plus 6 options*
+     - pandas.DataFrame or xarray.Dataset
+   * - :func:`calc_smpd`
+     - Soil Moisture Percentile Decline components, by pentad.
+     - ``soil_moisture``: Daily root-zone soil moisture.
+
+       ``dates``: Daily time stamps, taken from the input when available.
+
+       *plus 6 options*
+     - pandas.DataFrame or xarray.Dataset
+   * - :func:`calc_rci`
+     - Rapid Change Index from accumulated ESI change anomalies (Otkin et al. 2014).
+     - ``et``: Daily actual evapotranspiration, or a ready-made stress ratio when ``pet`` is None.
+
+       ``dates``: Daily time stamps, taken from the input when available.
+
+       *plus 11 options*
+     - pandas.DataFrame or xarray.Dataset
+   * - :func:`calc_fdii`
+     - Flash Drought Intensity Index (Otkin et al. 2021, 2024).
+     - ``values``: Daily driver series or index.
+
+       ``dates``: Daily time stamps, taken from the input when available.
+
+       *plus 14 options*
+     - pandas.DataFrame or xarray.Dataset
+   * - :func:`combine_fdii`
+     - Combined (COMB) flash drought intensity across drivers (Otkin et al. 2024).
+     - ``*fdii``: Outputs of :func:`calc_fdii` on a common time axis and grid, one per driver.
+
+       *plus 1 option*
+     - pandas.DataFrame or xarray.Dataset
+   * - :func:`calc_spei_daily`
+     - SPEI at daily resolution over a trailing window of ``scale`` days.
+     - ``precip``: Daily precipitation.
+
+       ``pet``: Daily potential evapotranspiration, in the same units.
+
+       ``dates``: Daily time stamps, taken from the input when available.
+
+       *plus 7 options*
+     - numpy.ndarray, pandas.Series, or xarray.DataArray
+   * - :func:`calc_mfdi`
+     - Multivariate Flash Drought Indicator per location (Mukherjee and Mishra 2022).
+     - ``events``: Event table from :func:`~flashcat.detection.detect_fd_rzsm` over a grid, or any table with the grouping, severity and rate columns.
+
+       *plus 4 options*
+     - pandas.DataFrame
+   * - :func:`mazziotta_pareto_index`
+     - Mazziotta-Pareto composite of several indicators across units.
+     - ``table``: One row per unit (grid cell, region), indicators in columns.
+
+       *plus 2 options*
+     - pandas.Series
+
+Event identification
+--------------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 22 30 34 14
+   :class: api-table
+
+   * - Function
+     - Purpose
+     - Inputs
+     - Returns
+   * - :func:`detect_flash_drought`
+     - Identify flash drought events in an index series.
+     - ``index``: Index time series from :func:`~flashcat.flash_drought_indices.calc_eddi` or :func:`~flashcat.flash_drought_indices.calc_esi`, as z-scores or as percentiles.
+
+       ``dates``: Time stamps, taken from the input when available.
+
+       *plus 15 options*
+     - pandas.DataFrame
+   * - :func:`detect_sesr`
+     - Flash drought events by the SESR criteria of Christian et al. (2019).
+     - ``sesr``: Output of :func:`~flashcat.flash_drought_indices.calc_sesr`, carrying ``sesr_pct`` and ``dsesr_star_pct``.
+
+       *plus 10 options*
+     - pandas.DataFrame
+   * - :func:`detect_sesr2023`
+     - Flash drought events by the modified SESR criteria of Christian et al. (2023).
+     - ``data``: Output of :func:`~flashcat.flash_drought_indices.calc_sesr2023`.
+
+       *plus 8 options*
+     - pandas.DataFrame
+   * - :func:`detect_smvi`
+     - Flash drought events by the SMVI dual criterion (Osman et al. 2021, 2024).
+     - ``smvi``: Output of :func:`~flashcat.flash_drought_indices.calc_smvi`, carrying ``smvi`` and ``rzsm_pct``.
+
+       *plus 7 options*
+     - pandas.DataFrame
+   * - :func:`detect_smpd`
+     - Flash drought events by Soil Moisture Percentile Decline (Ford & Labosier 2017).
+     - ``smpd``: Output of :func:`~flashcat.flash_drought_indices.calc_smpd`, carrying ``rzsm_pct``.
+
+       *plus 9 options*
+     - pandas.DataFrame
+   * - :func:`detect_fd_rzsm`
+     - Flash drought events by root-zone soil moisture decline (Yuan et al. 2019).
+     - ``rzsm``: Output of :func:`~flashcat.flash_drought_indices.calc_rzsm_percentile`, or any object carrying ``rzsm_pct``.
+
+       *plus 10 options*
+     - pandas.DataFrame
+   * - :func:`detect_rci`
+     - Flash drought events from the Rapid Change Index (Otkin et al. 2014).
+     - ``rci``: Output of :func:`~flashcat.flash_drought_indices.calc_rci`, carrying ``rci`` and ``esi_pct``.
+
+       *plus 8 options*
+     - pandas.DataFrame
+   * - :func:`detect_fdii`
+     - Flash drought events from the FDII series (Otkin et al. 2021, 2024).
+     - ``fdii``: Output of :func:`~flashcat.flash_drought_indices.calc_fdii`.
+
+       *plus 6 options*
+     - pandas.DataFrame
+   * - :func:`detect_fd_spei`
+     - Flash drought events by the SPEI rule of Noguera et al. (2020).
+     - ``spei``: Daily SPEI from :func:`~flashcat.flash_drought_indices.calc_spei_daily`.
+
+       ``dates``: Daily time stamps, taken from the input when available.
+
+       *plus 11 options*
+     - pandas.DataFrame
+   * - :func:`detect_rapid_intensification`
+     - Flag time steps where the index is intensifying rapidly.
+     - ``index``: Index time series, as z-scores or percentiles.
+
+       ``dates``: Time stamps, taken from the input when available.
+
+       *plus 9 options*
+     - numpy.ndarray, pandas.Series, or xarray.DataArray
+   * - :func:`constrain_events`
+     - Bound event durations: a flash window above, a minimum length below.
+     - ``events``: Any detector output, carrying ``duration_days`` and ``onset_date``; ``terminated`` is used when present.
+
+       *plus 2 options*
+     - pandas.DataFrame
+   * - :func:`summarize_events`
+     - Aggregate an event table into per-group statistics.
+     - ``events``: Table returned by any detector in this module.
+
+       *plus 2 options*
+     - pandas.DataFrame
+   * - :func:`identify_flash_drought`
+     - Identify flash drought events in an index series.
+     - ``index``: Index time series from :func:`~flashcat.flash_drought_indices.calc_eddi` or :func:`~flashcat.flash_drought_indices.calc_esi`, as z-scores or as percentiles.
+
+       ``dates``: Time stamps, taken from the input when available.
+
+       *plus 15 options*
+     - pandas.DataFrame
+
+Drought indices
+---------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 22 30 34 14
+   :class: api-table
+
+   * - Function
+     - Purpose
+     - Inputs
+     - Returns
+   * - :func:`calc_spi`
+     - Standardized Precipitation Index (McKee et al. 1993).
+     - ``precip``: Monthly precipitation totals, mm.
+
+       ``dates``: Monthly time stamps, taken from the input when available.
+
+       *plus 7 options*
+     - numpy.ndarray, pandas.Series, or xarray.DataArray
+   * - :func:`calc_spei`
+     - Standardized Precipitation-Evapotranspiration Index (Vicente-Serrano 2010).
+     - ``precip``: Monthly precipitation totals, mm.
+
+       ``pet``: Monthly potential evapotranspiration totals, mm.
+
+       ``dates``: Monthly time stamps, taken from the input when available.
+
+       *plus 7 options*
+     - numpy.ndarray, pandas.Series, or xarray.DataArray
+   * - :func:`calc_pdsi`
+     - Palmer Drought Severity Index with Palmer's fixed duration factors.
+     - ``precip``: Monthly precipitation totals.
+
+       ``pet``: Monthly potential evapotranspiration totals, same units as ``precip``.
+
+       ``awc``: Available water capacity of the soil column, same units as ``precip``.
+
+       ``dates``: Monthly time stamps, taken from the input when available.
+
+       *plus 5 options*
+     - pandas.DataFrame or xarray.Dataset
+   * - :func:`calc_scpdsi`
+     - Self-calibrating Palmer Drought Severity Index (Wells et al. 2004).
+     - ``precip``: Monthly precipitation totals.
+
+       ``pet``: Monthly potential evapotranspiration totals, same units as ``precip``.
+
+       ``awc``: Available water capacity of the soil column, same units as ``precip``.
+
+       ``dates``: Monthly time stamps, taken from the input when available.
+
+       *plus 5 options*
+     - pandas.DataFrame or xarray.Dataset
+
+Potential evapotranspiration
+----------------------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 22 30 34 14
+   :class: api-table
+
+   * - Function
+     - Purpose
+     - Inputs
+     - Returns
+   * - :func:`calc_penman_monteith`
+     - Daily reference evapotranspiration by FAO-56 Penman-Monteith.
+     - ``temp``: Mean daily air temperature, degC.
+
+       ``rh``: Mean relative humidity, percent.
+
+       ``wind``: Wind speed at 2 m, m/s.
+
+       ``radiation``: Net radiation, MJ m-2 day-1, or incoming solar radiation when ``radiation_kind="solar"``.
+
+       ``dates``: Daily time stamps, taken from the input when available.
+
+       *plus 7 options*
+     - numpy.ndarray, pandas.Series, or xarray.DataArray
+   * - :func:`calc_priestley_taylor`
+     - Daily PET by the Priestley & Taylor (1972) method.
+     - ``temp``: Mean daily air temperature, degC.
+
+       ``radiation``: Net radiation, MJ m-2 day-1, or incoming solar radiation when ``radiation_kind="solar"``.
+
+       ``dates``: Daily time stamps, taken from the input when available.
+
+       *plus 9 options*
+     - numpy.ndarray, pandas.Series, or xarray.DataArray
+   * - :func:`calc_hargreaves`
+     - Daily PET by the Hargreaves & Samani (1985) radiation method.
+     - ``tmin, tmax``: Daily minimum and maximum air temperature, degC.
+
+       ``dates``: Daily time stamps, taken from the input when available.
+
+       *plus 4 options*
+     - numpy.ndarray, pandas.Series, or xarray.DataArray
+   * - :func:`calc_thornthwaite`
+     - Monthly PET by the Thornthwaite (1948) temperature method.
+     - ``temp``: Monthly mean air temperature, degC.
+
+       ``dates``: Monthly time stamps.
+
+       *plus 3 options*
+     - numpy.ndarray, pandas.Series, or xarray.DataArray
+
+Time aggregation
+----------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 22 30 34 14
+   :class: api-table
+
+   * - Function
+     - Purpose
+     - Inputs
+     - Returns
+   * - :func:`daily_to_pentad`
+     - Aggregate a daily series to pentads, 73 per year.
+     - ``data``: Daily series; a path is read as a single-column CSV or as NetCDF.
+
+       ``dates``: Daily time stamps, taken from the input when available.
+
+       *plus 3 options*
+     - numpy.ndarray, pandas.Series, or xarray.DataArray
+   * - :func:`daily_to_monthly`
+     - Aggregate a daily series to calendar months.
+     - ``data``: Daily series; a path is read as a single-column CSV or as NetCDF.
+
+       ``dates``: Daily time stamps, taken from the input when available.
+
+       *plus 3 options*
+     - numpy.ndarray, pandas.Series, or xarray.DataArray
+   * - :func:`running_mean`
+     - Trailing running mean over the time axis.
+     - ``data``: The series, time on axis 0 (or the ``time`` dim for gridded input).
+
+       ``window``: Window length in time steps.
+
+       ``ctx``: Context returned by :func:`resolve`.
+
+       *plus 1 option*
+     - numpy.ndarray or xarray.DataArray
+
+Standardization and statistics
+------------------------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 22 30 34 14
+   :class: api-table
+
+   * - Function
+     - Purpose
+     - Inputs
+     - Returns
+   * - :func:`calc_percentile`
+     - Convert values to day-of-year percentile ranks (0-100).
+     - ``data``: Input series; a path is read as a single-column CSV or as NetCDF.
+
+       ``dates``: Time stamps, taken from the input when available.
+
+       *plus 5 options*
+     - numpy.ndarray, pandas.Series, or xarray.DataArray
+   * - :func:`standardize`
+     - Convert values to day-of-year z-scores by inverse-normal transform.
+     - ``data``: Input series; a path is read as a single-column CSV or as NetCDF.
+
+       ``dates``: Time stamps, taken from the input when available.
+
+       *plus 5 options*
+     - numpy.ndarray, pandas.Series, or xarray.DataArray
+   * - :func:`empirical_percentile`
+     - Climatologically stratified empirical percentiles (0-100).
+     - ``values``: Time on axis 0, grid cells on any trailing axes.
+
+       ``dates``: Time stamps, length ``values.shape[0]``.
+
+       *plus 3 options*
+     - numpy.ndarray
+   * - :func:`nonparametric_standardize`
+     - Climatologically stratified z-scores by inverse normal of the percentile.
+     - ``values``: Time on axis 0, grid cells on any trailing axes.
+
+       ``dates``: Time stamps, length ``values.shape[0]``.
+
+       *plus 3 options*
+     - numpy.ndarray
+   * - :func:`zscore_to_percentile`
+     - Standard-normal z-score to percentile (0-100).
+     - ``z``: Values on the standard-normal scale.
+     - numpy.ndarray
+   * - :func:`percentile_to_zscore`
+     - Percentile (0-100) to standard-normal z-score.
+     - ``p``: Percentiles, 0 to 100.
+     - numpy.ndarray
+   * - :func:`tukey_plotting_position`
+     - Tukey plotting positions for ranks 1..n.
+     - ``n``: Sample size.
+     - numpy.ndarray
+   * - :func:`calc_lmoments`
+     - Sample L-moments L1, L2, L3 and the L-skewness ratio.
+     - ``data``: Values with time on axis 0.
+     - tuple
+   * - :func:`fit_gamma`
+     - Fit a two-parameter gamma distribution by L-moments.
+     - ``data``: Strictly positive values with time on axis 0.
+     - tuple of numpy.ndarray
+   * - :func:`fit_loglogistic`
+     - Fit a three-parameter log-logistic distribution by L-moments.
+     - ``data``: Values with time on axis 0; may be negative, as the climatic water balance is.
+     - tuple of numpy.ndarray
+
+Web service
+-----------
+
+See :doc:`../user_guide/web_api`.
+
+.. toctree::
+   :hidden:
+
+   generated/flashcat.calc_eddi
+   generated/flashcat.calc_esi
+   generated/flashcat.calc_esr
+   generated/flashcat.calc_sesr
+   generated/flashcat.calc_sesr2023
+   generated/flashcat.calc_rzsm_percentile
+   generated/flashcat.calc_smvi
+   generated/flashcat.calc_smpd
+   generated/flashcat.calc_rci
+   generated/flashcat.calc_fdii
+   generated/flashcat.combine_fdii
+   generated/flashcat.calc_spei_daily
+   generated/flashcat.calc_mfdi
+   generated/flashcat.mazziotta_pareto_index
+   generated/flashcat.detect_flash_drought
+   generated/flashcat.detect_sesr
+   generated/flashcat.detect_sesr2023
+   generated/flashcat.detect_smvi
+   generated/flashcat.detect_smpd
+   generated/flashcat.detect_fd_rzsm
+   generated/flashcat.detect_rci
+   generated/flashcat.detect_fdii
+   generated/flashcat.detect_fd_spei
+   generated/flashcat.detect_rapid_intensification
+   generated/flashcat.constrain_events
+   generated/flashcat.summarize_events
+   generated/flashcat.identify_flash_drought
+   generated/flashcat.calc_spi
+   generated/flashcat.calc_spei
+   generated/flashcat.calc_pdsi
+   generated/flashcat.calc_scpdsi
+   generated/flashcat.calc_penman_monteith
+   generated/flashcat.calc_priestley_taylor
+   generated/flashcat.calc_hargreaves
+   generated/flashcat.calc_thornthwaite
+   generated/flashcat.daily_to_pentad
+   generated/flashcat.daily_to_monthly
+   generated/flashcat.running_mean
+   generated/flashcat.calc_percentile
+   generated/flashcat.standardize
+   generated/flashcat.empirical_percentile
+   generated/flashcat.nonparametric_standardize
+   generated/flashcat.zscore_to_percentile
+   generated/flashcat.percentile_to_zscore
+   generated/flashcat.tukey_plotting_position
+   generated/flashcat.calc_lmoments
+   generated/flashcat.fit_gamma
+   generated/flashcat.fit_loglogistic

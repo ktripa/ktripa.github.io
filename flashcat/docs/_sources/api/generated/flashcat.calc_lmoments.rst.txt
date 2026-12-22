@@ -1,0 +1,6 @@
+flashcat.calc_lmoments
+======================
+
+.. currentmodule:: flashcat
+
+.. autofunction:: calc_lmoments

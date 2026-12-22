@@ -1,0 +1,6 @@
+flashcat.calc_fdii
+==================
+
+.. currentmodule:: flashcat
+
+.. autofunction:: calc_fdii

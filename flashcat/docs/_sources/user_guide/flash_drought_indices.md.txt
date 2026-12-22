@@ -1,0 +1,217 @@
+---
+file_format: mystnb
+kernelspec:
+  name: python3
+  display_name: Python 3
+---
+
+# Flash drought indices
+
+```{code-cell} ipython3
+:tags: [remove-cell]
+import os, warnings
+os.chdir("../_data")
+warnings.filterwarnings("ignore")
+import matplotlib.pyplot as plt
+import pandas as pd
+plt.rcParams.update({"date.converter": "concise", "figure.dpi": 110, "font.size": 10, "axes.spines.top": False, "axes.spines.right": False})
+
+def panel(series, events, color, ylabel, title, lines=(), kind="line", year="2011"):
+    fig, ax = plt.subplots(figsize=(9, 2.6))
+    for _, ev in events.iterrows():
+        on = pd.Timestamp(ev.onset_date)
+        flash_end = on + pd.Timedelta(days=int(ev.flash_duration_days))
+        ax.axvspan(on, flash_end, color=color, alpha=0.22, lw=0)                 # flash window
+        if pd.Timestamp(ev.end_date) > flash_end:                                 # dry beyond it
+            ax.axvspan(flash_end, pd.Timestamp(ev.end_date), color=color, alpha=0.07, lw=0)
+    s = series.loc[year]
+    if kind == "bar":
+        ax.bar(s.index, s, width=4, color=color)
+    else:
+        ax.plot(s, color=color, lw=1.6, marker="o" if len(s) < 100 else None, ms=2.5)
+    for y in lines:
+        ax.axhline(y, color="k", ls="--", lw=0.7)
+    ax.set_xlim(pd.Timestamp(f"{year}-01-01"), pd.Timestamp(f"{year}-12-31"))
+    ax.set_ylabel(ylabel); ax.set_title(title, loc="left")
+    plt.show()
+```
+
+A flash drought is a drought that develops unusually fast, over a few weeks, and its definition has two parts: a rapid intensification and an end state of drought. Each published index measures intensification with a different variable and a different rule. FlashCAT implements eight of them. Each index has a `calc_*` function that computes it and a `detect_*` function that applies its published event rule.
+
+## Choosing an index
+
+| Index | Variable | Step | Functions | Reference |
+|---|---|---|---|---|
+| EDDI | PET | daily | {func}`~flashcat.calc_eddi`, {func}`~flashcat.detect_flash_drought` | Hobbins et al. (2016) |
+| ESI | ET / PET | daily | {func}`~flashcat.calc_esi`, {func}`~flashcat.detect_flash_drought` | Anderson et al. (2011) |
+| SESR | ET / PET | pentad | {func}`~flashcat.calc_sesr`, {func}`~flashcat.detect_sesr` | Christian et al. (2019) |
+| SESR 2023 | ET / PET, soil moisture | pentad | {func}`~flashcat.calc_sesr2023`, {func}`~flashcat.detect_sesr2023` | Christian et al. (2023) |
+| SMVI | soil moisture | pentad | {func}`~flashcat.calc_smvi`, {func}`~flashcat.detect_smvi` | Osman et al. (2021) |
+| SMPD | soil moisture | pentad | {func}`~flashcat.calc_smpd`, {func}`~flashcat.detect_smpd` | Ford and Labosier (2017) |
+| FD-RZSM | soil moisture | pentad | {func}`~flashcat.calc_smpd`, {func}`~flashcat.detect_fd_rzsm` | Yuan et al. (2019) |
+| RCI | change in ESI | daily | {func}`~flashcat.calc_rci`, {func}`~flashcat.detect_rci` | Otkin et al. (2014) |
+| FDII | any driver | pentad or week | {func}`~flashcat.calc_fdii`, {func}`~flashcat.detect_fdii` | Otkin et al. (2021, 2024) |
+| SPEI | P − PET | daily | {func}`~flashcat.calc_spei_daily`, {func}`~flashcat.detect_fd_spei` | Noguera et al. (2020) |
+
+Full references are on the {doc}`../references` page.
+
+The choice depends on what your data provide and what you want to capture:
+
+- **Evaporative demand** (EDDI) responds first, often before any impact. It needs only PET.
+- **Evaporative stress** (ESI, SESR, RCI) shows the land surface responding. It needs both ET and PET.
+- **Soil moisture** (SMVI, SMPD, FD-RZSM) is the agricultural deficit itself.
+- **FDII** gives one intensity number that combines the speed of drying with the severity that follows. It can be computed from any driver and combined across drivers.
+
+The rules disagree on when, and even whether, an event occurred; that is a property of the definitions, not of the code. Comparing several rules on the same data is a common reason to use FlashCAT.
+
+## Data used on this page
+
+All examples use the sample point near Austin, Texas, 1980 to 2022 ({download}`CSV <../_data/gleam_point_30.125N_97.375W_1980_2022.csv>`). Every panel shows 2011, the year of the record Texas drought. The darker shading is each event's flash window, up to 90 days from onset. The lighter shading continues while the drought persists beyond it: those events transitioned to conventional drought (see {doc}`events`).
+
+```{code-cell} ipython3
+import pandas as pd
+import flashcat as fc
+
+df = pd.read_csv("gleam_point_30.125N_97.375W_1980_2022.csv", index_col="date", parse_dates=True)
+ep, et, sm = df["Ep"], df["E"], df["SM"]          # mm/day, mm/day, m3/m3
+```
+
+## EDDI: Evaporative Demand Drought Index
+
+EDDI takes the mean PET over the last `scale` days, ranks it against the same calendar day in every year of the calibration period, and converts the percentile to a z-score. **Positive EDDI is dry.** The accumulation period is free: EDDI-7, EDDI-14 and EDDI-28 are `scale=7`, `14` and `28`.
+
+```{code-cell} ipython3
+eddi = fc.calc_eddi(ep, scale=14)
+ev_eddi = fc.detect_flash_drought(eddi, scale=14, max_days=90, min_days=15)
+panel(eddi, ev_eddi, "#c0392b", "z-score", "EDDI-14 with events of the percentile-change rule", lines=[0.84])
+```
+
+The rule in {func}`~flashcat.detect_flash_drought` asks for a change of at least `onset_change=50` percentile points over `window` steps (by default `scale`) that ends beyond the drought threshold (80th percentile for EDDI). The index must then stay beyond the threshold for `persist` steps. The event ends after `recovery` steps outside the drought state.
+
+## ESI: Evaporative Stress Index
+
+ESI is built in the same way from the ratio of actual to potential evaporation, so it measures how far ET falls behind demand. **Negative ESI is dry.** Pass ET and PET in the same units.
+
+```{code-cell} ipython3
+esi = fc.calc_esi(et, ep, scale=14)
+ev_esi = fc.detect_flash_drought(esi, scale=14, max_days=90, min_days=15)
+panel(esi, ev_esi, "#1f6f8b", "z-score", "ESI-14 with events of the percentile-change rule", lines=[-0.84])
+```
+
+{func}`~flashcat.detect_flash_drought` reads the dry tail from the series name (`eddi_14` is high, `esi_14` is low). For a series with another name, pass `direction="high"` or `"low"`. It also accepts index values as percentiles and works out which scale it was given (`input_kind="auto"`).
+
+The unstandardized ratio is available from {func}`~flashcat.calc_esr`.
+
+## SESR: Standardized Evaporative Stress Ratio
+
+SESR standardizes the pentad ET/PET ratio and also its pentad-to-pentad change, so that both the level and the speed of drying are on one scale. Two rules are provided.
+
+**2019 rule** ({func}`~flashcat.calc_sesr` and {func}`~flashcat.detect_sesr`). An event needs at least six pentads of consecutive decline, with every change at or below the 40th percentile (one exception allowed) and the mean change below the 25th. The final SESR must be at or below the 20th percentile.
+
+**2023 rule** ({func}`~flashcat.calc_sesr2023` and {func}`~flashcat.detect_sesr2023`). SESR and soil moisture are first smoothed with a Savitzky-Golay filter. The smoothed changes must stay at or below the 25th percentile for six pentads, and the drought test is on smoothed root-zone soil moisture (at or below the 20th percentile) instead of SESR. This needs soil moisture as a third input.
+
+```{code-cell} ipython3
+sesr19 = fc.calc_sesr(et, ep)
+ev_sesr19 = fc.detect_sesr(sesr19, max_days=90, min_days=15)
+
+sesr23 = fc.calc_sesr2023(et, ep, sm)
+ev_sesr23 = fc.detect_sesr2023(sesr23, max_days=90, min_days=15)
+
+sesr23.loc["2011-05"].round(2)
+```
+
+```{code-cell} ipython3
+panel(sesr23["sesr_smooth"], ev_sesr23, "#d35400", "z-score", "Smoothed SESR with events of the 2023 rule", lines=[0])
+```
+
+## SMVI: Soil Moisture Volatility Index
+
+SMVI compares pentad root-zone soil moisture with its own 20-day (four-pentad) running mean. An event needs two conditions together for at least four pentads: soil moisture below the running mean (it is drying) and at or below the 20th percentile (it is dry). The event ends when either condition fails.
+
+```{code-cell} ipython3
+smvi = fc.calc_smvi(sm)
+ev_smvi = fc.detect_smvi(smvi, max_days=90, min_days=15)
+panel(smvi["rzsm_pct"], ev_smvi, "#8e44ad", "percentile", "Root-zone soil moisture percentile with SMVI events", lines=[20])
+```
+
+## SMPD: Soil Moisture Percentile Decline
+
+SMPD follows the soil moisture percentile, which must fall from at or above the 40th to at or below the 20th within four pentads. The event lasts while the percentile stays at or below the 20th and ends after three consecutive pentads above it.
+
+```{code-cell} ipython3
+smpd = fc.calc_smpd(sm)
+ev_smpd = fc.detect_smpd(smpd, max_days=90, min_days=15)
+panel(smpd["rzsm_pct"], ev_smpd, "#7f6000", "percentile", "Root-zone soil moisture percentile with SMPD events", lines=[40, 20])
+```
+
+## FD-RZSM: root-zone soil moisture decline
+
+The rule of Yuan et al. (2019) uses the same percentile: a fall from above the 40th to below the 20th at a mean rate of at least 5 percentile points per pentad, lasting at least four pentads. The event is split at its driest pentad into an onset stage and a recovery stage. It also reports the severity and the mean relative depletion that {func}`~flashcat.calc_mfdi` uses.
+
+```{code-cell} ipython3
+ev_rzsm = fc.detect_fd_rzsm(smpd, max_days=90, min_days=15)
+ev_rzsm[["onset_date", "end_date", "onset_stage_days", "recovery_stage_days",
+         "severity_pct_drop", "mean_relative_depletion", "outcome"]].tail(4)
+```
+
+## RCI: Rapid Change Index
+
+RCI accumulates weekly standardized changes in ESI while they stay negative, so it grows more negative the longer drying continues and resets when it stops. Otkin et al. (2014) published RCI as an early-warning series, without an event rule. {func}`~flashcat.detect_rci` starts an event when RCI reaches −2 while ESI is at or below the 20th percentile, and ends it when ESI stays above the 20th percentile for 14 days.
+
+```{code-cell} ipython3
+rci = fc.calc_rci(et, ep)
+ev_rci = fc.detect_rci(rci, max_days=90, min_days=15)
+panel(rci["rci"], ev_rci, "#16a085", "RCI", "Rapid Change Index with events", lines=[-2])
+```
+
+## FDII: Flash Drought Intensity Index
+
+FDII multiplies two terms:
+
+- **FD_INT**, the fastest drying over 2 to 10 pentads relative to a baseline rate of 15 percentile points in four pentads;
+- **DRO_SEV**, the mean deficit below the 20th percentile over the following 18 pentads.
+
+It is positive only where rapid drying is followed by drought. At this point the soil was already dry from late 2010 into 2011, so the soil moisture FDII marks the flash drought that started the 2011 drought, in October 2010, rather than anything within 2011. `calc_fdii` accepts any driver: soil moisture, ESI, EDDI (with `direction="high"`), SPI or SPEI. `step="pentad"` follows Otkin et al. (2021) and `step="week"` follows Otkin et al. (2024).
+
+```{code-cell} ipython3
+fdii = fc.calc_fdii(sm)                                  # soil moisture, pentad form
+ev_fdii = fc.detect_fdii(fdii, max_days=90, min_days=15)
+panel(fdii["fdii"], ev_fdii, "#a0522d", "FDII", "FDII from root-zone soil moisture, 2010", kind="bar", year="2010")
+```
+
+FDII values from several drivers can be combined with {func}`~flashcat.combine_fdii`. The combined value is their mean, set to zero unless at least `min_agree` drivers show flash drought at that step.
+
+```{code-cell} ipython3
+fdii_esi = fc.calc_fdii(fc.calc_esi(et, ep, scale=14))
+combined = fc.combine_fdii(fdii, fdii_esi, min_agree=2)
+combined.loc["2010", ["fdii", "n_agree"]].query("fdii > 0").round(2)
+```
+
+## SPEI flash drought rule
+
+Noguera et al. (2020) evaluate a 1-month SPEI every week and flag a flash drought when it falls by at least two z-units in four weeks to −1.28 or below. {func}`~flashcat.calc_spei_daily` computes a daily SPEI over a trailing window, and {func}`~flashcat.detect_fd_spei` applies the rule. It needs precipitation, which the sample data do not include, so this example is not run:
+
+```python
+spei30 = fc.calc_spei_daily(precip, pet, scale=30)
+events = fc.detect_fd_spei(spei30, max_days=90, min_days=15)
+```
+
+## Multivariate Flash Drought Indicator
+
+{func}`~flashcat.calc_mfdi` summarizes the FD-RZSM events at each location into one score. It combines the number of events, their mean severity and their mean intensification rate by the Mazziotta-Pareto method (Mukherjee and Mishra, 2022). Values are scaled around 100, and locations above 100 are hotspots. It needs many locations, so it is shown in {doc}`gridded`.
+
+## Comparing the rules
+
+All detectors return tables with the same core columns, so the rules can be compared directly:
+
+```{code-cell} ipython3
+tables = {"EDDI-14": ev_eddi, "ESI-14": ev_esi, "SESR 2019": ev_sesr19, "SESR 2023": ev_sesr23,
+          "SMVI": ev_smvi, "SMPD": ev_smpd, "FD-RZSM": ev_rzsm, "RCI": ev_rci, "FDII": ev_fdii}
+years = 43
+pd.DataFrame({
+    name: {"events": len(t),
+           "per year": round(len(t) / years, 2),
+           "median flash duration (days)": t["flash_duration_days"].median(),
+           "onset in 2011": ", ".join(pd.to_datetime(t.loc[pd.to_datetime(t.onset_date).dt.year == 2011, "onset_date"]).dt.strftime("%d %b"))}
+    for name, t in tables.items()}).T
+```

@@ -1,0 +1,6 @@
+flashcat.nonparametric_standardize
+==================================
+
+.. currentmodule:: flashcat
+
+.. autofunction:: nonparametric_standardize

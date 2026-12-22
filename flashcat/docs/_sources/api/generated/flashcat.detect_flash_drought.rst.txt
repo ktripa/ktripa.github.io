@@ -1,0 +1,6 @@
+flashcat.detect_flash_drought
+=============================
+
+.. currentmodule:: flashcat
+
+.. autofunction:: detect_flash_drought

@@ -1,0 +1,36 @@
+# Examples
+
+Three worked notebooks on GLEAM v3.8a data from central Texas, built around the 2011 flash drought. Each runs top to bottom on the sample data, which are in the [examples/data](https://github.com/ktripa/flashcat/tree/main/examples/data) folder of the repository and on the {doc}`installation` page.
+
+::::{grid} 1 1 3 3
+:gutter: 3
+
+:::{grid-item-card} 1. Data in, data out
+:link: examples/01_data_io_and_aggregation
+:link-type: doc
+
+NetCDF, CSV and arrays; pentad and monthly aggregation; percentiles, z-scores and calibration periods; regional means and maps; saving results.
+:::
+
+:::{grid-item-card} 2. Every index at one grid cell
+:link: examples/02_indices_and_events_one_grid
+:link-type: doc
+
+EDDI, ESI, SESR, SMVI, FD-RZSM, RCI and FDII on one daily series, the events each rule detects, and the 90-day flash window.
+:::
+
+:::{grid-item-card} 3. Gridded NetCDF to maps
+:link: examples/03_gridded_netcdf_to_maps
+:link-type: doc
+
+SESR and EDDI on a grid, event tables with coordinates, frequency maps, onset timing and NetCDF export.
+:::
+::::
+
+```{toctree}
+:hidden:
+
+examples/01_data_io_and_aggregation
+examples/02_indices_and_events_one_grid
+examples/03_gridded_netcdf_to_maps
+```

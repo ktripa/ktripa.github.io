@@ -1,0 +1,68 @@
+# User guide
+
+The user guide explains each part of FlashCAT with code that runs on the sample data. The pages build on each other, but each can be read on its own.
+
+::::{grid} 1 2 2 2
+:gutter: 3
+
+:::{grid-item-card} Data input, NetCDF and time aggregation
+:link: data
+:link-type: doc
+
+The six input forms, NetCDF files and globs, dask, pentads and months, percentiles, calibration periods.
+:::
+
+:::{grid-item-card} Potential evapotranspiration
+:link: pet
+:link-type: doc
+
+Penman-Monteith, Priestley-Taylor, Hargreaves and Thornthwaite.
+:::
+
+:::{grid-item-card} Drought indices
+:link: drought_indices
+:link-type: doc
+
+SPI, SPEI, PDSI and self-calibrating PDSI.
+:::
+
+:::{grid-item-card} Flash drought indices
+:link: flash_drought_indices
+:link-type: doc
+
+EDDI, ESI, SESR, SMVI, SMPD, FD-RZSM, RCI, FDII and the daily SPEI rule, with how to choose between them.
+:::
+
+:::{grid-item-card} Identifying events
+:link: events
+:link-type: doc
+
+The detectors, the event table, the 90-day flash window, summaries and saving.
+:::
+
+:::{grid-item-card} Gridded data
+:link: gridded
+:link-type: doc
+
+Index maps, per-cell statistics, onset timing and MFDI hotspots.
+:::
+
+:::{grid-item-card} Web service
+:link: web_api
+:link-type: doc
+
+Calling FlashCAT over HTTP from any language.
+:::
+::::
+
+```{toctree}
+:hidden:
+
+data
+pet
+drought_indices
+flash_drought_indices
+events
+gridded
+web_api
+```

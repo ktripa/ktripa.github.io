@@ -1,0 +1,6 @@
+flashcat.constrain_events
+=========================
+
+.. currentmodule:: flashcat
+
+.. autofunction:: constrain_events

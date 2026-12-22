@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>flashcat.drought_indices &#8212; FlashCAT 1.0.0</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=607ec07a" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../_static/documentation_options.js?v=8d563738"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=fd10adb8"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/flashcat/drought_indices';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+<script>
+  try { localStorage.setItem("mode", "light"); localStorage.setItem("theme", "light"); } catch (e) {}
+  document.documentElement.dataset.mode = "light";
+  document.documentElement.dataset.theme = "light";
+</script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.0.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">FlashCAT</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../quickstart.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../user_guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../gallery.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../references.html">
+    References
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../citing.html">
+    Citing FlashCAT
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../changelog.html">
+    Release notes
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ktripa/flashcat" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/flashcat/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../quickstart.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../user_guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../gallery.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../references.html">
+    References
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../citing.html">
+    Citing FlashCAT
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../changelog.html">
+    Release notes
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ktripa/flashcat" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/flashcat/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">flashcat.drought_indices</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for flashcat.drought_indices</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Traditional (meteorological and hydrological) drought indices.</span>
+
+<span class="sd">=============  ========  =================================  ==================</span>
+<span class="sd">Function       Step      Required forcing                   Dry sign</span>
+<span class="sd">=============  ========  =================================  ==================</span>
+<span class="sd">calc_spi       monthly   precipitation                      negative</span>
+<span class="sd">calc_spei      monthly   precipitation and PET              negative</span>
+<span class="sd">calc_pdsi      monthly   precipitation, PET, soil capacity  negative</span>
+<span class="sd">calc_scpdsi    monthly   precipitation, PET, soil capacity  negative</span>
+<span class="sd">=============  ========  =================================  ==================</span>
+
+<span class="sd">Each accepts a point series (array, Series, or a single-column CSV) or gridded</span>
+<span class="sd">NetCDF, and returns the same type it was given. All four need **monthly**</span>
+<span class="sd">input; use :func:`flashcat.utils.daily_to_monthly` with ``how="sum"`` to get</span>
+<span class="sd">there from daily fluxes.</span>
+
+<span class="sd">SPI and SPEI share one pipeline: accumulate over ``scale`` months, fit a</span>
+<span class="sd">distribution separately for each calendar month over the calibration period,</span>
+<span class="sd">and map the fitted non-exceedance probability through the inverse normal.</span>
+<span class="sd">Distributions are fitted by L-moments rather than maximum likelihood, which is</span>
+<span class="sd">closed form (so it vectorises over grid cells) and more robust on the short</span>
+<span class="sd">samples that per-calendar-month fitting produces.</span>
+
+<span class="sd">Palmer's indices are computed **in inches**, which is not a stylistic choice:</span>
+<span class="sd">the climatic characteristic ``K' = 1.5 log10((T + 2.8) / Dbar) + 0.5`` contains</span>
+<span class="sd">the reciprocal of a dimensional quantity, and Palmer's normalisation constant</span>
+<span class="sd">17.67 was derived in inches. Working in millimetres shifts every ``K'`` by</span>
+<span class="sd">``1.5 log10(25.4) = 2.11`` and takes the result off Palmer's scale. Inputs are</span>
+<span class="sd">therefore converted internally; the returned index is dimensionless.</span>
+
+<span class="sd">Developed by Kumar Puran Tripathy.</span>
+
+<span class="sd">References</span>
+<span class="sd">----------</span>
+<span class="sd">Alley, W.M. (1984). The Palmer Drought Severity Index: limitations and</span>
+<span class="sd">    assumptions. Journal of Climate and Applied Meteorology, 23(7), 1100-1109.</span>
+<span class="sd">Hosking, J.R.M. (1990). L-moments. Journal of the Royal Statistical Society B,</span>
+<span class="sd">    52(1), 105-124.</span>
+<span class="sd">McKee, T.B., Doesken, N.J., Kleist, J. (1993). The relationship of drought</span>
+<span class="sd">    frequency and duration to time scales. 8th Conference on Applied</span>
+<span class="sd">    Climatology, Anaheim, California, 179-183.</span>
+<span class="sd">Palmer, W.C. (1965). Meteorological drought. Research Paper 45, US Weather</span>
+<span class="sd">    Bureau, Washington DC.</span>
+<span class="sd">Vicente-Serrano, S.M., Beguería, S., López-Moreno, J.I. (2010). A multiscalar</span>
+<span class="sd">    drought index sensitive to global warming: the Standardized Precipitation</span>
+<span class="sd">    Evapotranspiration Index. Journal of Climate, 23(7), 1696-1718.</span>
+<span class="sd">Wells, N., Goddard, S., Hayes, M.J. (2004). A self-calibrating Palmer Drought</span>
+<span class="sd">    Severity Index. Journal of Climate, 17(12), 2335-2351.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">gamma</span> <span class="k">as</span> <span class="n">gamma_dist</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">norm</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.utils</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">EPS</span><span class="p">,</span>
+    <span class="n">calibration_mask</span><span class="p">,</span>
+    <span class="n">fit_gamma</span><span class="p">,</span>
+    <span class="n">fit_loglogistic</span><span class="p">,</span>
+    <span class="n">resolve</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"calc_spi"</span><span class="p">,</span> <span class="s2">"calc_spei"</span><span class="p">,</span> <span class="s2">"calc_pdsi"</span><span class="p">,</span> <span class="s2">"calc_scpdsi"</span><span class="p">]</span>
+
+<span class="n">MM_PER_INCH</span> <span class="o">=</span> <span class="mf">25.4</span>
+<span class="n">AWC_SURFACE</span> <span class="o">=</span> <span class="mf">1.0</span>        <span class="c1">#: Palmer's surface-layer capacity, inches.</span>
+<span class="n">PALMER_P</span> <span class="o">=</span> <span class="mf">0.897</span>         <span class="c1">#: Palmer's (1965) national duration factor p.</span>
+<span class="n">PALMER_Q</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="mf">3.0</span>     <span class="c1">#: Palmer's (1965) national duration factor q.</span>
+<span class="n">K_NORMALISATION</span> <span class="o">=</span> <span class="mf">17.67</span>  <span class="c1">#: Palmer's K normalisation, valid in inches.</span>
+<span class="n">MAX_SPELL_MONTHS</span> <span class="o">=</span> <span class="mi">48</span>    <span class="c1">#: Longest spell used when fitting duration factors.</span>
+
+
+<span class="c1"># --------------------------------------------------------------------------- #</span>
+<span class="c1"># Shared plumbing</span>
+<span class="c1"># --------------------------------------------------------------------------- #</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_time_first</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">ctx</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return (array with time on axis 0, xarray template or None)."""</span>
+    <span class="k">if</span> <span class="n">ctx</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="s2">"grid"</span><span class="p">:</span>
+        <span class="n">ordered</span> <span class="o">=</span> <span class="n">values</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">time_dim</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">ordered</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">),</span> <span class="n">ordered</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">),</span> <span class="kc">None</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_rebuild</span><span class="p">(</span><span class="n">arr</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">template</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s2">"-"</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return a result as the same type as the resolved input."""</span>
+    <span class="k">if</span> <span class="n">ctx</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="s2">"grid"</span><span class="p">:</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">xarray</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xr</span>
+        <span class="k">return</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">(</span><span class="n">arr</span><span class="p">,</span> <span class="n">dims</span><span class="o">=</span><span class="n">template</span><span class="o">.</span><span class="n">dims</span><span class="p">,</span> <span class="n">coords</span><span class="o">=</span><span class="n">template</span><span class="o">.</span><span class="n">coords</span><span class="p">,</span>
+                            <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">)</span><span class="o">.</span><span class="n">assign_attrs</span><span class="p">(</span><span class="n">units</span><span class="o">=</span><span class="n">units</span><span class="p">,</span> <span class="n">long_name</span><span class="o">=</span><span class="n">name</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">ctx</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="s2">"series"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">arr</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">ctx</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">arr</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_rebuild_many</span><span class="p">(</span><span class="n">columns</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">template</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return several results as a Dataset (gridded) or DataFrame (point)."""</span>
+    <span class="k">if</span> <span class="n">ctx</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="s2">"grid"</span><span class="p">:</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">xarray</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xr</span>
+        <span class="k">return</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">({</span><span class="n">k</span><span class="p">:</span> <span class="p">(</span><span class="n">template</span><span class="o">.</span><span class="n">dims</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">columns</span><span class="o">.</span><span class="n">items</span><span class="p">()},</span>
+                          <span class="n">coords</span><span class="o">=</span><span class="n">template</span><span class="o">.</span><span class="n">coords</span><span class="p">)</span>
+    <span class="n">index</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">index</span> <span class="k">if</span> <span class="n">ctx</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="s2">"series"</span> <span class="k">else</span> <span class="n">pd</span><span class="o">.</span><span class="n">DatetimeIndex</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dates</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">columns</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">index</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_require_monthly</span><span class="p">(</span><span class="n">dates</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DatetimeIndex</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Reject sub-monthly input, which every index in this module assumes."""</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">dates</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">: need at least two time steps, got </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">dates</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">spacing</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">dates</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">())</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s2">"timedelta64[D]"</span><span class="p">)</span>
+                              <span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)))</span>
+    <span class="k">if</span> <span class="n">spacing</span> <span class="o">&lt;</span> <span class="mf">20.0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">: input looks </span><span class="si">{</span><span class="n">spacing</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">-daily, but monthly values are "</span>
+            <span class="s2">"required. Aggregate first, for example "</span>
+            <span class="s2">"flashcat.utils.daily_to_monthly(precip, dates, how='sum')."</span>
+        <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_rolling_sum</span><span class="p">(</span><span class="n">arr</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">scale</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Trailing k-step sum along axis 0, NaN-propagating within the window."""</span>
+    <span class="k">if</span> <span class="n">scale</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">arr</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="n">filled</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">arr</span><span class="p">),</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">arr</span><span class="p">)</span>
+    <span class="n">bad</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">arr</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">csum</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="n">filled</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full_like</span><span class="p">(</span><span class="n">arr</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+    <span class="n">out</span><span class="p">[</span><span class="n">scale</span> <span class="o">-</span> <span class="mi">1</span><span class="p">:]</span> <span class="o">=</span> <span class="n">csum</span><span class="p">[</span><span class="n">scale</span> <span class="o">-</span> <span class="mi">1</span><span class="p">:]</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">r_</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">1</span><span class="p">,)</span> <span class="o">+</span> <span class="n">arr</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">:]),</span>
+                                               <span class="n">csum</span><span class="p">[:</span><span class="o">-</span><span class="n">scale</span><span class="p">]]</span>
+    <span class="n">gaps</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full_like</span><span class="p">(</span><span class="n">arr</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+    <span class="n">gaps</span><span class="p">[</span><span class="n">scale</span> <span class="o">-</span> <span class="mi">1</span><span class="p">:]</span> <span class="o">=</span> <span class="n">bad</span><span class="p">[</span><span class="n">scale</span> <span class="o">-</span> <span class="mi">1</span><span class="p">:]</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">r_</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">1</span><span class="p">,)</span> <span class="o">+</span> <span class="n">arr</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">:]),</span>
+                                              <span class="n">bad</span><span class="p">[:</span><span class="o">-</span><span class="n">scale</span><span class="p">]]</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">gaps</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="n">out</span><span class="p">)</span>
+
+
+<span class="c1"># --------------------------------------------------------------------------- #</span>
+<span class="c1"># SPI and SPEI</span>
+<span class="c1"># --------------------------------------------------------------------------- #</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_standardize_by_month</span><span class="p">(</span><span class="n">agg</span><span class="p">,</span> <span class="n">dates</span><span class="p">,</span> <span class="n">cal_mask</span><span class="p">,</span> <span class="n">distribution</span><span class="p">,</span> <span class="n">min_years</span><span class="p">,</span> <span class="n">zeros</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Fit per calendar month over the calibration window, apply to everything."""</span>
+    <span class="n">months</span> <span class="o">=</span> <span class="n">dates</span><span class="o">.</span><span class="n">month</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">agg</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+    <span class="n">thin</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">month</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">13</span><span class="p">):</span>
+        <span class="n">idx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">months</span> <span class="o">==</span> <span class="n">month</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">idx</span><span class="o">.</span><span class="n">size</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">cal_idx</span> <span class="o">=</span> <span class="n">idx</span><span class="p">[</span><span class="n">cal_mask</span><span class="p">[</span><span class="n">idx</span><span class="p">]]</span>
+        <span class="k">if</span> <span class="n">cal_idx</span><span class="o">.</span><span class="n">size</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">sample</span><span class="p">,</span> <span class="n">full</span> <span class="o">=</span> <span class="n">agg</span><span class="p">[</span><span class="n">cal_idx</span><span class="p">],</span> <span class="n">agg</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span>
+        <span class="n">n_valid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="o">~</span><span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">sample</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+        <span class="n">enough</span> <span class="o">=</span> <span class="n">n_valid</span> <span class="o">&gt;=</span> <span class="n">min_years</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">enough</span><span class="p">):</span>
+            <span class="n">thin</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="k">continue</span>
+
+        <span class="k">if</span> <span class="n">distribution</span> <span class="o">==</span> <span class="s2">"gamma"</span><span class="p">:</span>
+            <span class="c1"># Zeros carry a point mass, so the gamma is fitted to the positive</span>
+            <span class="c1"># part and mixed back in: H(x) = q + (1 - q) G(x)  (McKee 1993).</span>
+            <span class="n">positive</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">sample</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">sample</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+            <span class="n">n_pos</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="o">~</span><span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">positive</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+            <span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">errstate</span><span class="p">(</span><span class="n">invalid</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">,</span> <span class="n">divide</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">):</span>
+                <span class="n">q</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">n_valid</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">1.0</span> <span class="o">-</span> <span class="n">n_pos</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">n_valid</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+            <span class="n">alpha</span><span class="p">,</span> <span class="n">beta</span> <span class="o">=</span> <span class="n">fit_gamma</span><span class="p">(</span><span class="n">positive</span><span class="p">)</span>
+            <span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">errstate</span><span class="p">(</span><span class="n">invalid</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">,</span> <span class="n">divide</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">):</span>
+                <span class="n">cdf</span> <span class="o">=</span> <span class="n">gamma_dist</span><span class="o">.</span><span class="n">cdf</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">full</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">full</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">),</span> <span class="n">alpha</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="n">beta</span><span class="p">)</span>
+                <span class="n">prob</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">full</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">q</span> <span class="o">+</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">q</span><span class="p">)</span> <span class="o">*</span> <span class="n">cdf</span><span class="p">,</span> <span class="n">q</span><span class="p">)</span>
+            <span class="c1"># A missing accumulation is not a dry month: keep it missing, or it</span>
+            <span class="c1"># would be handed the zero-mass probability q.</span>
+            <span class="n">prob</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">full</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="n">prob</span><span class="p">)</span>
+            <span class="n">prob</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">n_pos</span> <span class="o">&gt;=</span> <span class="n">min_years</span><span class="p">,</span> <span class="n">prob</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">distribution</span> <span class="o">==</span> <span class="s2">"log-logistic"</span><span class="p">:</span>
+            <span class="n">alpha</span><span class="p">,</span> <span class="n">beta</span><span class="p">,</span> <span class="n">loc</span> <span class="o">=</span> <span class="n">fit_loglogistic</span><span class="p">(</span><span class="n">sample</span><span class="p">)</span>
+            <span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">errstate</span><span class="p">(</span><span class="n">invalid</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">,</span> <span class="n">divide</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">):</span>
+                <span class="n">ratio</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">full</span> <span class="o">&gt;</span> <span class="n">loc</span><span class="p">,</span> <span class="n">alpha</span> <span class="o">/</span> <span class="p">(</span><span class="n">full</span> <span class="o">-</span> <span class="n">loc</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">)</span>
+                <span class="n">prob</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">power</span><span class="p">(</span><span class="n">ratio</span><span class="p">,</span> <span class="n">beta</span><span class="p">))</span>
+            <span class="n">prob</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">full</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="n">prob</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"distribution must be 'gamma' or 'log-logistic', got </span><span class="si">{</span><span class="n">distribution</span><span class="si">!r}</span><span class="s2">"</span>
+            <span class="p">)</span>
+
+        <span class="n">prob</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">enough</span> <span class="o">&amp;</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">prob</span><span class="p">),</span> <span class="n">prob</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+        <span class="n">out</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="o">=</span> <span class="n">norm</span><span class="o">.</span><span class="n">ppf</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">prob</span><span class="p">,</span> <span class="n">EPS</span><span class="p">,</span> <span class="mf">1.0</span> <span class="o">-</span> <span class="n">EPS</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">thin</span><span class="p">:</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
+            <span class="s2">"</span><span class="si">%d</span><span class="s2"> calendar month(s) had fewer than </span><span class="si">%d</span><span class="s2"> valid years and return NaN."</span><span class="p">,</span>
+            <span class="n">thin</span><span class="p">,</span> <span class="n">min_years</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">out</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_standardized_index</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">template</span><span class="p">,</span> <span class="n">scale</span><span class="p">,</span> <span class="n">distribution</span><span class="p">,</span>
+                        <span class="n">calibration_start</span><span class="p">,</span> <span class="n">calibration_end</span><span class="p">,</span> <span class="n">min_years</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Accumulate, fit per calendar month, and map through the inverse normal."""</span>
+    <span class="n">scale</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">scale</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">scale</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"scale must be a positive number of months, got </span><span class="si">{</span><span class="n">scale</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">scale</span> <span class="o">&gt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dates</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"scale=</span><span class="si">{</span><span class="n">scale</span><span class="si">}</span><span class="s2"> exceeds the </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dates</span><span class="p">)</span><span class="si">}</span><span class="s2">-month record"</span><span class="p">)</span>
+    <span class="n">_require_monthly</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dates</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+    <span class="n">n_years</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">dates</span><span class="o">.</span><span class="n">year</span><span class="o">.</span><span class="n">nunique</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">n_years</span> <span class="o">&lt;</span> <span class="n">min_years</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">: the record spans </span><span class="si">{</span><span class="n">n_years</span><span class="si">}</span><span class="s2"> year(s) but min_years=</span><span class="si">{</span><span class="n">min_years</span><span class="si">}</span><span class="s2">. "</span>
+            <span class="s2">"Per-calendar-month fitting needs several years; supply a longer "</span>
+            <span class="s2">"record or lower min_years."</span>
+        <span class="p">)</span>
+
+    <span class="n">flat</span> <span class="o">=</span> <span class="n">values</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">values</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="k">if</span> <span class="n">values</span><span class="o">.</span><span class="n">ndim</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="k">else</span> <span class="n">values</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span>
+    <span class="n">agg</span> <span class="o">=</span> <span class="n">_rolling_sum</span><span class="p">(</span><span class="n">flat</span><span class="p">,</span> <span class="n">scale</span><span class="p">)</span>
+    <span class="n">mask</span> <span class="o">=</span> <span class="n">calibration_mask</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dates</span><span class="p">,</span> <span class="n">calibration_start</span><span class="p">,</span> <span class="n">calibration_end</span><span class="p">)</span>
+    <span class="n">z</span> <span class="o">=</span> <span class="n">_standardize_by_month</span><span class="p">(</span><span class="n">agg</span><span class="p">,</span> <span class="n">ctx</span><span class="o">.</span><span class="n">dates</span><span class="p">,</span> <span class="n">mask</span><span class="p">,</span> <span class="n">distribution</span><span class="p">,</span> <span class="n">min_years</span><span class="p">,</span>
+                              <span class="n">zeros</span><span class="o">=</span><span class="p">(</span><span class="n">distribution</span> <span class="o">==</span> <span class="s2">"gamma"</span><span class="p">))</span>
+    <span class="n">z</span> <span class="o">=</span> <span class="n">z</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">values</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"</span><span class="si">%s</span><span class="s2">: scale=</span><span class="si">%d</span><span class="s2"> months, </span><span class="si">%d</span><span class="s2"> steps, </span><span class="si">%d</span><span class="s2"> years"</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">scale</span><span class="p">,</span>
+                 <span class="nb">len</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dates</span><span class="p">),</span> <span class="n">n_years</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">_rebuild</span><span class="p">(</span><span class="n">z</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">template</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="calc_spi">
+<a class="viewcode-back" href="../../api/generated/flashcat.calc_spi.html#flashcat.calc_spi">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">calc_spi</span><span class="p">(</span><span class="n">precip</span><span class="p">,</span> <span class="n">dates</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">scale</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">calibration_start</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+             <span class="n">calibration_end</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">distribution</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"gamma"</span><span class="p">,</span>
+             <span class="n">min_years</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">5</span><span class="p">,</span> <span class="n">var</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">time_dim</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"time"</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Standardized Precipitation Index (McKee et al. 1993).</span>
+
+<span class="sd">    Precipitation is accumulated over ``scale`` months, a gamma distribution is</span>
+<span class="sd">    fitted by L-moments to each calendar month separately over the calibration</span>
+<span class="sd">    period, and the resulting non-exceedance probability is mapped through the</span>
+<span class="sd">    inverse normal. Dry months carry a point mass at zero, so the gamma is</span>
+<span class="sd">    fitted to the positive values only and mixed back in as</span>
+<span class="sd">    ``H(x) = q + (1 - q) G(x)`` with ``q`` the observed fraction of zeros.</span>
+<span class="sd">    **Negative SPI means dry.**</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    precip : array_like, pandas.Series, str, or xarray.DataArray</span>
+<span class="sd">        Monthly precipitation totals, mm. A path is read as a single-column CSV</span>
+<span class="sd">        or as NetCDF.</span>
+<span class="sd">    dates : pandas.DatetimeIndex, optional</span>
+<span class="sd">        Monthly time stamps, taken from the input when available.</span>
+<span class="sd">    scale : int, optional</span>
+<span class="sd">        Accumulation period in months: 1, 3, 6, 12 and so on. Default 3.</span>
+<span class="sd">    calibration_start, calibration_end : str, optional</span>
+<span class="sd">        Inclusive bounds of the fitting period, for example ``"1981-01-01"``</span>
+<span class="sd">        and ``"2010-12-31"``. Defaults to the full record.</span>
+<span class="sd">    distribution : {"gamma", "log-logistic"}, optional</span>
+<span class="sd">        Distribution fitted to the accumulations. Default ``"gamma"``.</span>
+<span class="sd">    min_years : int, optional</span>
+<span class="sd">        Calendar months with fewer valid years than this return NaN. Default 5.</span>
+<span class="sd">    var : str, optional</span>
+<span class="sd">        Variable to select from a multi-variable NetCDF file or Dataset.</span>
+<span class="sd">    time_dim : str, optional</span>
+<span class="sd">        Name of the time dimension for gridded input.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    numpy.ndarray, pandas.Series, or xarray.DataArray</span>
+<span class="sd">        SPI named ``spi_{scale}``, matching the input type. The first</span>
+<span class="sd">        ``scale - 1`` steps are NaN because the accumulation is trailing.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If the input is not monthly, ``scale`` is invalid, the record is</span>
+<span class="sd">        shorter than ``min_years``, or the calibration window is empty.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    Two properties of the construction are worth knowing rather than debugging.</span>
+<span class="sd">    Where a large fraction of months are dry, the point mass at zero makes SPI</span>
+<span class="sd">    provably non-normal: every zero maps to the same value ``Phi^-1(q)`` and the</span>
+<span class="sd">    series mean becomes ``q Phi^-1(q) + phi(Phi^-1(q))`` rather than 0. And at</span>
+<span class="sd">    long accumulations a seasonal cycle in the precipitation scale leaves a</span>
+<span class="sd">    residual skew of a few tenths, because a sum of gamma variables with</span>
+<span class="sd">    differing scales is not itself gamma.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import numpy as np, pandas as pd</span>
+<span class="sd">    &gt;&gt;&gt; dates = pd.date_range("1980-01-01", "2020-12-31", freq="MS")</span>
+<span class="sd">    &gt;&gt;&gt; rng = np.random.default_rng(0)</span>
+<span class="sd">    &gt;&gt;&gt; precip = rng.gamma(2.0, 50.0, len(dates))</span>
+<span class="sd">    &gt;&gt;&gt; spi = calc_spi(precip, dates, scale=3)</span>
+<span class="sd">    &gt;&gt;&gt; bool(abs(np.nanmean(spi)) &lt; 0.1), bool(0.9 &lt; np.nanstd(spi) &lt; 1.1)</span>
+<span class="sd">    (True, True)</span>
+<span class="sd">    """</span>
+    <span class="n">resolved</span><span class="p">,</span> <span class="n">ctx</span> <span class="o">=</span> <span class="n">resolve</span><span class="p">({</span><span class="s2">"precip"</span><span class="p">:</span> <span class="n">precip</span><span class="p">},</span> <span class="n">dates</span><span class="o">=</span><span class="n">dates</span><span class="p">,</span> <span class="n">var</span><span class="o">=</span><span class="n">var</span><span class="p">,</span> <span class="n">time_dim</span><span class="o">=</span><span class="n">time_dim</span><span class="p">)</span>
+    <span class="n">values</span><span class="p">,</span> <span class="n">template</span> <span class="o">=</span> <span class="n">_time_first</span><span class="p">(</span><span class="n">resolved</span><span class="p">[</span><span class="s2">"precip"</span><span class="p">],</span> <span class="n">ctx</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">values</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">):</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"calc_spi: negative precipitation clipped to zero"</span><span class="p">)</span>
+        <span class="n">values</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">_standardized_index</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">template</span><span class="p">,</span> <span class="n">scale</span><span class="p">,</span> <span class="n">distribution</span><span class="p">,</span>
+                               <span class="n">calibration_start</span><span class="p">,</span> <span class="n">calibration_end</span><span class="p">,</span> <span class="n">min_years</span><span class="p">,</span>
+                               <span class="sa">f</span><span class="s2">"spi_</span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">scale</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="calc_spei">
+<a class="viewcode-back" href="../../api/generated/flashcat.calc_spei.html#flashcat.calc_spei">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">calc_spei</span><span class="p">(</span><span class="n">precip</span><span class="p">,</span> <span class="n">pet</span><span class="p">,</span> <span class="n">dates</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">scale</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">calibration_start</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+              <span class="n">calibration_end</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">distribution</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"log-logistic"</span><span class="p">,</span>
+              <span class="n">min_years</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">5</span><span class="p">,</span> <span class="n">var</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">time_dim</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"time"</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Standardized Precipitation-Evapotranspiration Index (Vicente-Serrano 2010).</span>
+
+<span class="sd">    The SPI machinery applied to the climatic water balance ``D = P - PET``.</span>
+<span class="sd">    Because ``D`` can be negative, the two-parameter gamma is replaced by a</span>
+<span class="sd">    three-parameter log-logistic fitted by probability-weighted moments.</span>
+<span class="sd">    **Negative SPEI means dry.**</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    precip : array_like, pandas.Series, str, or xarray.DataArray</span>
+<span class="sd">        Monthly precipitation totals, mm.</span>
+<span class="sd">    pet : array_like</span>
+<span class="sd">        Monthly potential evapotranspiration totals, mm.</span>
+<span class="sd">    dates : pandas.DatetimeIndex, optional</span>
+<span class="sd">        Monthly time stamps, taken from the input when available.</span>
+<span class="sd">    scale : int, optional</span>
+<span class="sd">        Accumulation period in months. Default 3.</span>
+<span class="sd">    calibration_start, calibration_end : str, optional</span>
+<span class="sd">        Inclusive bounds of the fitting period. Defaults to the full record.</span>
+<span class="sd">    distribution : {"log-logistic", "gamma"}, optional</span>
+<span class="sd">        Distribution fitted to the accumulated water balance. Default</span>
+<span class="sd">        ``"log-logistic"``; ``"gamma"`` is only meaningful if the accumulations</span>
+<span class="sd">        happen to be non-negative.</span>
+<span class="sd">    min_years : int, optional</span>
+<span class="sd">        Calendar months with fewer valid years than this return NaN.</span>
+<span class="sd">    var : str, optional</span>
+<span class="sd">        Variable to select from a multi-variable NetCDF file or Dataset.</span>
+<span class="sd">    time_dim : str, optional</span>
+<span class="sd">        Name of the time dimension for gridded input.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    numpy.ndarray, pandas.Series, or xarray.DataArray</span>
+<span class="sd">        SPEI named ``spei_{scale}``, matching the input type.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If the input is not monthly, the inputs disagree in length, or the</span>
+<span class="sd">        calibration window is empty.</span>
+
+<span class="sd">    See Also</span>
+<span class="sd">    --------</span>
+<span class="sd">    calc_spi : the same construction for precipitation alone.</span>
+<span class="sd">    """</span>
+    <span class="n">resolved</span><span class="p">,</span> <span class="n">ctx</span> <span class="o">=</span> <span class="n">resolve</span><span class="p">({</span><span class="s2">"precip"</span><span class="p">:</span> <span class="n">precip</span><span class="p">,</span> <span class="s2">"pet"</span><span class="p">:</span> <span class="n">pet</span><span class="p">},</span> <span class="n">dates</span><span class="o">=</span><span class="n">dates</span><span class="p">,</span> <span class="n">var</span><span class="o">=</span><span class="n">var</span><span class="p">,</span>
+                            <span class="n">time_dim</span><span class="o">=</span><span class="n">time_dim</span><span class="p">)</span>
+    <span class="n">p</span><span class="p">,</span> <span class="n">template</span> <span class="o">=</span> <span class="n">_time_first</span><span class="p">(</span><span class="n">resolved</span><span class="p">[</span><span class="s2">"precip"</span><span class="p">],</span> <span class="n">ctx</span><span class="p">)</span>
+    <span class="n">e</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">_time_first</span><span class="p">(</span><span class="n">resolved</span><span class="p">[</span><span class="s2">"pet"</span><span class="p">],</span> <span class="n">ctx</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">_standardized_index</span><span class="p">(</span><span class="n">p</span> <span class="o">-</span> <span class="n">e</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">template</span><span class="p">,</span> <span class="n">scale</span><span class="p">,</span> <span class="n">distribution</span><span class="p">,</span>
+                               <span class="n">calibration_start</span><span class="p">,</span> <span class="n">calibration_end</span><span class="p">,</span> <span class="n">min_years</span><span class="p">,</span>
+                               <span class="sa">f</span><span class="s2">"spei_</span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">scale</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></div>
+
+
+
+<span class="c1"># --------------------------------------------------------------------------- #</span>
+<span class="c1"># Palmer water balance and CAFEC coefficients</span>
+<span class="c1"># --------------------------------------------------------------------------- #</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_water_balance</span><span class="p">(</span><span class="n">precip</span><span class="p">,</span> <span class="n">pet</span><span class="p">,</span> <span class="n">awc</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Palmer's two-layer monthly water balance, vectorised over grid cells.</span>
+
+<span class="sd">    All quantities in inches. Returns the actual and potential components the</span>
+<span class="sd">    CAFEC coefficients need.</span>
+<span class="sd">    """</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">precip</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">cells</span> <span class="o">=</span> <span class="n">precip</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>
+    <span class="n">awc</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">broadcast_to</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">awc</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">),</span> <span class="n">cells</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+    <span class="n">awc_under</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">awc</span> <span class="o">-</span> <span class="n">AWC_SURFACE</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+    <span class="n">safe_awc</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">awc</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="n">awc</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+
+    <span class="n">ss</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">cells</span><span class="p">,</span> <span class="n">AWC_SURFACE</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>     <span class="c1"># surface layer</span>
+    <span class="n">su</span> <span class="o">=</span> <span class="n">awc_under</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>                                  <span class="c1"># under layer</span>
+    <span class="n">keys</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"et"</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">,</span> <span class="s2">"ro"</span><span class="p">,</span> <span class="s2">"l"</span><span class="p">,</span> <span class="s2">"pr"</span><span class="p">,</span> <span class="s2">"pro"</span><span class="p">,</span> <span class="s2">"pl"</span><span class="p">)</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">precip</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">keys</span><span class="p">}</span>
+
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+        <span class="n">p</span><span class="p">,</span> <span class="n">pe</span> <span class="o">=</span> <span class="n">precip</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">pet</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+        <span class="n">combined</span> <span class="o">=</span> <span class="n">ss</span> <span class="o">+</span> <span class="n">su</span>
+        <span class="n">out</span><span class="p">[</span><span class="s2">"pr"</span><span class="p">][</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">AWC_SURFACE</span> <span class="o">+</span> <span class="n">awc_under</span><span class="p">)</span> <span class="o">-</span> <span class="n">combined</span>      <span class="c1"># potential recharge</span>
+        <span class="n">out</span><span class="p">[</span><span class="s2">"pro"</span><span class="p">][</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">combined</span>                                 <span class="c1"># potential runoff</span>
+        <span class="n">out</span><span class="p">[</span><span class="s2">"pl"</span><span class="p">][</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span>                                 <span class="c1"># potential loss</span>
+            <span class="n">ss</span> <span class="o">&gt;=</span> <span class="n">pe</span><span class="p">,</span> <span class="n">pe</span><span class="p">,</span>
+            <span class="n">np</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span><span class="n">ss</span> <span class="o">+</span> <span class="n">su</span><span class="p">,</span> <span class="p">((</span><span class="n">pe</span> <span class="o">-</span> <span class="n">ss</span><span class="p">)</span> <span class="o">*</span> <span class="n">su</span><span class="p">)</span> <span class="o">/</span> <span class="n">safe_awc</span> <span class="o">+</span> <span class="n">ss</span><span class="p">))</span>
+
+        <span class="n">wet</span> <span class="o">=</span> <span class="n">p</span> <span class="o">&gt;=</span> <span class="n">pe</span>
+        <span class="n">excess</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">wet</span><span class="p">,</span> <span class="n">p</span> <span class="o">-</span> <span class="n">pe</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+        <span class="n">rs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span><span class="n">excess</span><span class="p">,</span> <span class="n">AWC_SURFACE</span> <span class="o">-</span> <span class="n">ss</span><span class="p">)</span>                <span class="c1"># surface recharge</span>
+        <span class="n">remainder</span> <span class="o">=</span> <span class="n">excess</span> <span class="o">-</span> <span class="n">rs</span>
+        <span class="n">ru</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span><span class="n">remainder</span><span class="p">,</span> <span class="n">awc_under</span> <span class="o">-</span> <span class="n">su</span><span class="p">)</span>               <span class="c1"># under recharge</span>
+        <span class="n">runoff</span> <span class="o">=</span> <span class="n">remainder</span> <span class="o">-</span> <span class="n">ru</span>
+
+        <span class="n">deficit</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">wet</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">pe</span> <span class="o">-</span> <span class="n">p</span><span class="p">)</span>
+        <span class="n">sl</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span><span class="n">ss</span><span class="p">,</span> <span class="n">deficit</span><span class="p">)</span>                             <span class="c1"># surface loss</span>
+        <span class="n">ul</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span><span class="n">su</span><span class="p">,</span> <span class="p">(</span><span class="n">deficit</span> <span class="o">-</span> <span class="n">sl</span><span class="p">)</span> <span class="o">*</span> <span class="n">su</span> <span class="o">/</span> <span class="n">safe_awc</span><span class="p">)</span>      <span class="c1"># under loss</span>
+
+        <span class="n">out</span><span class="p">[</span><span class="s2">"r"</span><span class="p">][</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">wet</span><span class="p">,</span> <span class="n">rs</span> <span class="o">+</span> <span class="n">ru</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+        <span class="n">out</span><span class="p">[</span><span class="s2">"ro"</span><span class="p">][</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">wet</span><span class="p">,</span> <span class="n">runoff</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+        <span class="n">out</span><span class="p">[</span><span class="s2">"l"</span><span class="p">][</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">wet</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">sl</span> <span class="o">+</span> <span class="n">ul</span><span class="p">)</span>
+        <span class="n">out</span><span class="p">[</span><span class="s2">"et"</span><span class="p">][</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">wet</span><span class="p">,</span> <span class="n">pe</span><span class="p">,</span> <span class="n">p</span> <span class="o">+</span> <span class="n">sl</span> <span class="o">+</span> <span class="n">ul</span><span class="p">)</span>
+
+        <span class="n">ss</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">wet</span><span class="p">,</span> <span class="n">ss</span> <span class="o">+</span> <span class="n">rs</span><span class="p">,</span> <span class="n">ss</span> <span class="o">-</span> <span class="n">sl</span><span class="p">)</span>
+        <span class="n">su</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">wet</span><span class="p">,</span> <span class="n">su</span> <span class="o">+</span> <span class="n">ru</span><span class="p">,</span> <span class="n">su</span> <span class="o">-</span> <span class="n">ul</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">out</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_cafec</span><span class="p">(</span><span class="n">balance</span><span class="p">,</span> <span class="n">precip</span><span class="p">,</span> <span class="n">pet</span><span class="p">,</span> <span class="n">months</span><span class="p">,</span> <span class="n">cal_mask</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""CAFEC coefficients, the moisture departure d, and the Z-index factors."""</span>
+    <span class="n">keep</span> <span class="o">=</span> <span class="n">cal_mask</span>
+    <span class="n">sums</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">arr</span> <span class="ow">in</span> <span class="p">((</span><span class="s2">"et"</span><span class="p">,</span> <span class="n">balance</span><span class="p">[</span><span class="s2">"et"</span><span class="p">]),</span> <span class="p">(</span><span class="s2">"r"</span><span class="p">,</span> <span class="n">balance</span><span class="p">[</span><span class="s2">"r"</span><span class="p">]),</span> <span class="p">(</span><span class="s2">"ro"</span><span class="p">,</span> <span class="n">balance</span><span class="p">[</span><span class="s2">"ro"</span><span class="p">]),</span>
+                     <span class="p">(</span><span class="s2">"l"</span><span class="p">,</span> <span class="n">balance</span><span class="p">[</span><span class="s2">"l"</span><span class="p">]),</span> <span class="p">(</span><span class="s2">"pr"</span><span class="p">,</span> <span class="n">balance</span><span class="p">[</span><span class="s2">"pr"</span><span class="p">]),</span> <span class="p">(</span><span class="s2">"pro"</span><span class="p">,</span> <span class="n">balance</span><span class="p">[</span><span class="s2">"pro"</span><span class="p">]),</span>
+                     <span class="p">(</span><span class="s2">"pl"</span><span class="p">,</span> <span class="n">balance</span><span class="p">[</span><span class="s2">"pl"</span><span class="p">]),</span> <span class="p">(</span><span class="s2">"pet"</span><span class="p">,</span> <span class="n">pet</span><span class="p">),</span> <span class="p">(</span><span class="s2">"p"</span><span class="p">,</span> <span class="n">precip</span><span class="p">)):</span>
+        <span class="n">sums</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">arr</span><span class="p">[</span><span class="n">keep</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">months</span> <span class="o">==</span> <span class="n">m</span><span class="p">)]</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">13</span><span class="p">)])</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_ratio</span><span class="p">(</span><span class="n">num</span><span class="p">,</span> <span class="n">den</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mf">1.0</span><span class="p">):</span>
+        <span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">errstate</span><span class="p">(</span><span class="n">invalid</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">,</span> <span class="n">divide</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">den</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="n">num</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">den</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="n">den</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span> <span class="n">default</span><span class="p">)</span>
+
+    <span class="n">coeff</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"alpha"</span><span class="p">:</span> <span class="n">_ratio</span><span class="p">(</span><span class="n">sums</span><span class="p">[</span><span class="s2">"et"</span><span class="p">],</span> <span class="n">sums</span><span class="p">[</span><span class="s2">"pet"</span><span class="p">]),</span>
+        <span class="s2">"beta"</span><span class="p">:</span> <span class="n">_ratio</span><span class="p">(</span><span class="n">sums</span><span class="p">[</span><span class="s2">"r"</span><span class="p">],</span> <span class="n">sums</span><span class="p">[</span><span class="s2">"pr"</span><span class="p">]),</span>
+        <span class="s2">"gamma"</span><span class="p">:</span> <span class="n">_ratio</span><span class="p">(</span><span class="n">sums</span><span class="p">[</span><span class="s2">"ro"</span><span class="p">],</span> <span class="n">sums</span><span class="p">[</span><span class="s2">"pro"</span><span class="p">]),</span>
+        <span class="s2">"delta"</span><span class="p">:</span> <span class="n">_ratio</span><span class="p">(</span><span class="n">sums</span><span class="p">[</span><span class="s2">"l"</span><span class="p">],</span> <span class="n">sums</span><span class="p">[</span><span class="s2">"pl"</span><span class="p">],</span> <span class="n">default</span><span class="o">=</span><span class="mf">0.0</span><span class="p">),</span>
+    <span class="p">}</span>
+    <span class="n">month_idx</span> <span class="o">=</span> <span class="n">months</span> <span class="o">-</span> <span class="mi">1</span>
+    <span class="n">cafec_p</span> <span class="o">=</span> <span class="p">(</span><span class="n">coeff</span><span class="p">[</span><span class="s2">"alpha"</span><span class="p">][</span><span class="n">month_idx</span><span class="p">]</span> <span class="o">*</span> <span class="n">pet</span>
+               <span class="o">+</span> <span class="n">coeff</span><span class="p">[</span><span class="s2">"beta"</span><span class="p">][</span><span class="n">month_idx</span><span class="p">]</span> <span class="o">*</span> <span class="n">balance</span><span class="p">[</span><span class="s2">"pr"</span><span class="p">]</span>
+               <span class="o">+</span> <span class="n">coeff</span><span class="p">[</span><span class="s2">"gamma"</span><span class="p">][</span><span class="n">month_idx</span><span class="p">]</span> <span class="o">*</span> <span class="n">balance</span><span class="p">[</span><span class="s2">"pro"</span><span class="p">]</span>
+               <span class="o">-</span> <span class="n">coeff</span><span class="p">[</span><span class="s2">"delta"</span><span class="p">][</span><span class="n">month_idx</span><span class="p">]</span> <span class="o">*</span> <span class="n">balance</span><span class="p">[</span><span class="s2">"pl"</span><span class="p">])</span>
+    <span class="n">departure</span> <span class="o">=</span> <span class="n">precip</span> <span class="o">-</span> <span class="n">cafec_p</span>
+
+    <span class="c1"># T is the ratio of mean moisture demand to mean moisture supply.</span>
+    <span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">errstate</span><span class="p">(</span><span class="n">invalid</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">,</span> <span class="n">divide</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">):</span>
+        <span class="n">supply</span> <span class="o">=</span> <span class="n">sums</span><span class="p">[</span><span class="s2">"p"</span><span class="p">]</span> <span class="o">+</span> <span class="n">sums</span><span class="p">[</span><span class="s2">"l"</span><span class="p">]</span>
+        <span class="n">t_ratio</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">supply</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span>
+                           <span class="p">(</span><span class="n">sums</span><span class="p">[</span><span class="s2">"pet"</span><span class="p">]</span> <span class="o">+</span> <span class="n">sums</span><span class="p">[</span><span class="s2">"r"</span><span class="p">]</span> <span class="o">+</span> <span class="n">sums</span><span class="p">[</span><span class="s2">"ro"</span><span class="p">])</span>
+                           <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">supply</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="n">supply</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span> <span class="mf">1.0</span><span class="p">)</span>
+    <span class="n">dbar</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">departure</span><span class="p">[</span><span class="n">keep</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">months</span> <span class="o">==</span> <span class="n">m</span><span class="p">)])</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+                     <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">13</span><span class="p">)])</span>
+    <span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">errstate</span><span class="p">(</span><span class="n">invalid</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">,</span> <span class="n">divide</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">):</span>
+        <span class="n">k_prime</span> <span class="o">=</span> <span class="mf">1.5</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">((</span><span class="n">t_ratio</span> <span class="o">+</span> <span class="mf">2.8</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">dbar</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="n">dbar</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">))</span> <span class="o">+</span> <span class="mf">0.5</span>
+    <span class="k">return</span> <span class="n">coeff</span><span class="p">,</span> <span class="n">departure</span><span class="p">,</span> <span class="n">dbar</span><span class="p">,</span> <span class="n">k_prime</span>
+
+
+<span class="c1"># --------------------------------------------------------------------------- #</span>
+<span class="c1"># Palmer recursion</span>
+<span class="c1"># --------------------------------------------------------------------------- #</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_pmdi_case</span><span class="p">(</span><span class="n">prob</span><span class="p">,</span> <span class="n">x1</span><span class="p">,</span> <span class="n">x2</span><span class="p">,</span> <span class="n">x3</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Palmer's modified index: the probability-weighted blend of X1/X2/X3."""</span>
+    <span class="k">if</span> <span class="n">x3</span> <span class="o">==</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">x1</span> <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">x1</span><span class="p">)</span> <span class="o">&gt;</span> <span class="nb">abs</span><span class="p">(</span><span class="n">x2</span><span class="p">)</span> <span class="k">else</span> <span class="n">x2</span>
+    <span class="k">if</span> <span class="n">prob</span> <span class="o">&lt;=</span> <span class="mf">0.0</span> <span class="ow">or</span> <span class="n">prob</span> <span class="o">&gt;=</span> <span class="mf">100.0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">x3</span>
+    <span class="n">weight</span> <span class="o">=</span> <span class="n">prob</span> <span class="o">/</span> <span class="mf">100.0</span>
+    <span class="k">return</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">weight</span><span class="p">)</span> <span class="o">*</span> <span class="n">x3</span> <span class="o">+</span> <span class="n">weight</span> <span class="o">*</span> <span class="p">(</span><span class="n">x1</span> <span class="k">if</span> <span class="n">x3</span> <span class="o">&lt;=</span> <span class="mf">0.0</span> <span class="k">else</span> <span class="n">x2</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_palmer_recursion</span><span class="p">(</span><span class="n">z</span><span class="p">,</span> <span class="n">wet</span><span class="p">,</span> <span class="n">dry</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Palmer's backtracking recursion for one cell.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    z : numpy.ndarray</span>
+<span class="sd">        Monthly Z-index values for one location.</span>
+<span class="sd">    wet, dry : tuple of float</span>
+<span class="sd">        Duration factors ``(m, b)`` for wet spells and for droughts.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    tuple of numpy.ndarray</span>
+<span class="sd">        ``(pdsi, phdi, pmdi)``. PDSI is the operational index, resolved</span>
+<span class="sd">        retroactively once a spell establishes; PHDI holds the established</span>
+<span class="sd">        spell severity; PMDI is the probability-weighted blend.</span>
+<span class="sd">    """</span>
+    <span class="p">(</span><span class="n">wm</span><span class="p">,</span> <span class="n">wb</span><span class="p">),</span> <span class="p">(</span><span class="n">dm</span><span class="p">,</span> <span class="n">db</span><span class="p">)</span> <span class="o">=</span> <span class="n">wet</span><span class="p">,</span> <span class="n">dry</span>
+    <span class="n">cw</span><span class="p">,</span> <span class="n">qw</span> <span class="o">=</span> <span class="n">wb</span> <span class="o">/</span> <span class="p">(</span><span class="n">wm</span> <span class="o">+</span> <span class="n">wb</span><span class="p">),</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="p">(</span><span class="n">wm</span> <span class="o">+</span> <span class="n">wb</span><span class="p">)</span>
+    <span class="n">cd</span><span class="p">,</span> <span class="n">qd</span> <span class="o">=</span> <span class="n">db</span> <span class="o">/</span> <span class="p">(</span><span class="n">dm</span> <span class="o">+</span> <span class="n">db</span><span class="p">),</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="p">(</span><span class="n">dm</span> <span class="o">+</span> <span class="n">db</span><span class="p">)</span>
+
+    <span class="n">n</span> <span class="o">=</span> <span class="n">z</span><span class="o">.</span><span class="n">size</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+    <span class="n">px1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+    <span class="n">px2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+    <span class="n">px3</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+    <span class="n">prob</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+    <span class="n">pdsi</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+    <span class="n">phdi</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+    <span class="n">pmdi</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+
+    <span class="n">x1</span> <span class="o">=</span> <span class="n">x2</span> <span class="o">=</span> <span class="n">x3</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="n">wetness</span> <span class="o">=</span> <span class="mf">0.0</span>        <span class="c1"># V, the accumulated effective wetness</span>
+    <span class="n">ending</span> <span class="o">=</span> <span class="mf">0.0</span>         <span class="c1"># Pe, the probability that the spell is ending</span>
+    <span class="n">pending</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">emit</span><span class="p">(</span><span class="n">j</span><span class="p">):</span>
+        <span class="n">pdsi</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">x</span><span class="p">[</span><span class="n">j</span><span class="p">]</span>
+        <span class="n">phdi</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">px3</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="k">if</span> <span class="n">px3</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">!=</span> <span class="mf">0.0</span> <span class="k">else</span> <span class="n">x</span><span class="p">[</span><span class="n">j</span><span class="p">]</span>
+        <span class="n">pmdi</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">_pmdi_case</span><span class="p">(</span><span class="n">prob</span><span class="p">[</span><span class="n">j</span><span class="p">],</span> <span class="n">px1</span><span class="p">[</span><span class="n">j</span><span class="p">],</span> <span class="n">px2</span><span class="p">[</span><span class="n">j</span><span class="p">],</span> <span class="n">px3</span><span class="p">[</span><span class="n">j</span><span class="p">])</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">flush</span><span class="p">(</span><span class="n">kind</span><span class="p">,</span> <span class="n">upto</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Resolve the deferred months once the spell's identity is known."""</span>
+        <span class="n">pending</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">upto</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="n">pending</span><span class="p">:</span>
+                <span class="n">x</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">px3</span><span class="p">[</span><span class="n">j</span><span class="p">]</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">use</span> <span class="o">=</span> <span class="n">kind</span>
+            <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">reversed</span><span class="p">(</span><span class="n">pending</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]):</span>
+                <span class="c1"># Walk back through the stored incipient values, switching</span>
+                <span class="c1"># branch whenever the current one has run out.</span>
+                <span class="k">if</span> <span class="n">use</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">px1</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">==</span> <span class="mf">0.0</span><span class="p">:</span>
+                    <span class="n">use</span> <span class="o">=</span> <span class="mi">2</span>
+                <span class="k">elif</span> <span class="n">use</span> <span class="o">==</span> <span class="mi">2</span> <span class="ow">and</span> <span class="n">px2</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">==</span> <span class="mf">0.0</span><span class="p">:</span>
+                    <span class="n">use</span> <span class="o">=</span> <span class="mi">1</span>
+                <span class="n">x</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">px1</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="k">if</span> <span class="n">use</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="n">px2</span><span class="p">[</span><span class="n">j</span><span class="p">]</span>
+        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="n">pending</span><span class="p">:</span>
+            <span class="n">emit</span><span class="p">(</span><span class="n">j</span><span class="p">)</span>
+        <span class="n">pending</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+        <span class="n">zi</span> <span class="o">=</span> <span class="n">z</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">zi</span><span class="p">):</span>
+            <span class="n">zi</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="n">settled</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="n">pv</span> <span class="o">=</span> <span class="mf">0.0</span>
+
+        <span class="n">quiet</span> <span class="o">=</span> <span class="n">ending</span> <span class="ow">in</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">100.0</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">quiet</span> <span class="ow">and</span> <span class="o">-</span><span class="mf">0.5</span> <span class="o">&lt;=</span> <span class="n">x3</span> <span class="o">&lt;=</span> <span class="mf">0.5</span><span class="p">:</span>
+            <span class="n">px3</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>                       <span class="c1"># no spell in progress</span>
+            <span class="n">prob</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="k">elif</span> <span class="n">quiet</span> <span class="ow">and</span> <span class="p">((</span><span class="n">x3</span> <span class="o">&gt;</span> <span class="mf">0.5</span> <span class="ow">and</span> <span class="n">zi</span> <span class="o">&gt;=</span> <span class="mf">0.15</span><span class="p">)</span> <span class="ow">or</span> <span class="p">(</span><span class="n">x3</span> <span class="o">&lt;</span> <span class="o">-</span><span class="mf">0.5</span> <span class="ow">and</span> <span class="n">zi</span> <span class="o">&lt;=</span> <span class="o">-</span><span class="mf">0.15</span><span class="p">)):</span>
+            <span class="n">settled</span> <span class="o">=</span> <span class="kc">True</span>                     <span class="c1"># the spell simply intensifies</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">x3</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>                       <span class="c1"># wet spell, abatement possible</span>
+                <span class="n">pv</span> <span class="o">=</span> <span class="p">(</span><span class="n">zi</span> <span class="o">-</span> <span class="mf">0.15</span><span class="p">)</span> <span class="o">+</span> <span class="nb">min</span><span class="p">(</span><span class="n">wetness</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+                <span class="n">settled</span> <span class="o">=</span> <span class="n">pv</span> <span class="o">&gt;=</span> <span class="mf">0.0</span>
+                <span class="n">ze</span> <span class="o">=</span> <span class="o">-</span><span class="n">wb</span> <span class="o">*</span> <span class="n">x3</span> <span class="o">+</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">wm</span> <span class="o">+</span> <span class="n">wb</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>                              <span class="c1"># drought, abatement possible</span>
+                <span class="n">pv</span> <span class="o">=</span> <span class="p">(</span><span class="n">zi</span> <span class="o">+</span> <span class="mf">0.15</span><span class="p">)</span> <span class="o">+</span> <span class="nb">max</span><span class="p">(</span><span class="n">wetness</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+                <span class="n">settled</span> <span class="o">=</span> <span class="n">pv</span> <span class="o">&lt;=</span> <span class="mf">0.0</span>
+                <span class="n">ze</span> <span class="o">=</span> <span class="o">-</span><span class="n">db</span> <span class="o">*</span> <span class="n">x3</span> <span class="o">-</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">dm</span> <span class="o">+</span> <span class="n">db</span><span class="p">)</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">settled</span><span class="p">:</span>
+                <span class="n">denom</span> <span class="o">=</span> <span class="n">ze</span> <span class="k">if</span> <span class="n">ending</span> <span class="o">==</span> <span class="mf">100.0</span> <span class="k">else</span> <span class="n">ze</span> <span class="o">+</span> <span class="n">wetness</span>
+                <span class="n">prob</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="mf">100.0</span> <span class="o">*</span> <span class="n">pv</span> <span class="o">/</span> <span class="n">denom</span> <span class="k">if</span> <span class="n">denom</span> <span class="o">!=</span> <span class="mi">0</span> <span class="k">else</span> <span class="mf">100.0</span>
+                <span class="k">if</span> <span class="n">prob</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mf">100.0</span><span class="p">:</span>
+                    <span class="n">prob</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="mf">100.0</span>
+                    <span class="n">px3</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>               <span class="c1"># the spell has ended</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">c</span><span class="p">,</span> <span class="n">mb</span> <span class="o">=</span> <span class="p">((</span><span class="n">cw</span><span class="p">,</span> <span class="n">wm</span> <span class="o">+</span> <span class="n">wb</span><span class="p">)</span> <span class="k">if</span> <span class="n">x3</span> <span class="o">&gt;=</span> <span class="mi">0</span> <span class="k">else</span> <span class="p">(</span><span class="n">cd</span><span class="p">,</span> <span class="n">dm</span> <span class="o">+</span> <span class="n">db</span><span class="p">))</span>
+                    <span class="n">px3</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">c</span> <span class="o">*</span> <span class="n">x3</span> <span class="o">+</span> <span class="n">zi</span> <span class="o">/</span> <span class="n">mb</span>
+
+        <span class="k">if</span> <span class="n">settled</span><span class="p">:</span>
+            <span class="c1"># The possible abatement fizzled out, so the established spell stands.</span>
+            <span class="n">pv</span> <span class="o">=</span> <span class="mf">0.0</span>
+            <span class="n">prob</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>
+            <span class="n">px1</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">px2</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>
+            <span class="n">c</span><span class="p">,</span> <span class="n">mb</span> <span class="o">=</span> <span class="p">((</span><span class="n">cw</span><span class="p">,</span> <span class="n">wm</span> <span class="o">+</span> <span class="n">wb</span><span class="p">)</span> <span class="k">if</span> <span class="n">x3</span> <span class="o">&gt;=</span> <span class="mi">0</span> <span class="k">else</span> <span class="p">(</span><span class="n">cd</span><span class="p">,</span> <span class="n">dm</span> <span class="o">+</span> <span class="n">db</span><span class="p">))</span>
+            <span class="n">px3</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">c</span> <span class="o">*</span> <span class="n">x3</span> <span class="o">+</span> <span class="n">zi</span> <span class="o">/</span> <span class="n">mb</span>
+            <span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">px3</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+            <span class="n">flush</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">i</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">px1</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">cw</span> <span class="o">*</span> <span class="n">x1</span> <span class="o">+</span> <span class="n">qw</span> <span class="o">*</span> <span class="n">zi</span><span class="p">)</span>
+            <span class="n">px2</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">cd</span> <span class="o">*</span> <span class="n">x2</span> <span class="o">+</span> <span class="n">qd</span> <span class="o">*</span> <span class="n">zi</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">px1</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mf">1.0</span> <span class="ow">and</span> <span class="n">px3</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">==</span> <span class="mf">0.0</span><span class="p">:</span>          <span class="c1"># a wet spell establishes</span>
+                <span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">px3</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">px1</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+                <span class="n">px1</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>
+                <span class="n">flush</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">i</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="n">px2</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="o">-</span><span class="mf">1.0</span> <span class="ow">and</span> <span class="n">px3</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">==</span> <span class="mf">0.0</span><span class="p">:</span>       <span class="c1"># a drought establishes</span>
+                <span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">px3</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">px2</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+                <span class="n">px2</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>
+                <span class="n">flush</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">i</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="n">px3</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">==</span> <span class="mf">0.0</span> <span class="ow">and</span> <span class="n">px1</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">==</span> <span class="mf">0.0</span><span class="p">:</span>
+                <span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">px2</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+                <span class="n">flush</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">i</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="n">px3</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">==</span> <span class="mf">0.0</span> <span class="ow">and</span> <span class="n">px2</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">==</span> <span class="mf">0.0</span><span class="p">:</span>
+                <span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">px1</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+                <span class="n">flush</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">i</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">px3</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>                            <span class="c1"># undecided, defer</span>
+                <span class="n">pending</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+
+        <span class="n">wetness</span><span class="p">,</span> <span class="n">ending</span> <span class="o">=</span> <span class="n">pv</span><span class="p">,</span> <span class="n">prob</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+        <span class="n">x1</span><span class="p">,</span> <span class="n">x2</span><span class="p">,</span> <span class="n">x3</span> <span class="o">=</span> <span class="n">px1</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">px2</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">px3</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+
+    <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="n">pending</span><span class="p">:</span>                                    <span class="c1"># record ended mid-spell</span>
+        <span class="n">x</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">px3</span><span class="p">[</span><span class="n">j</span><span class="p">]</span>
+        <span class="n">emit</span><span class="p">(</span><span class="n">j</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">pdsi</span><span class="p">,</span> <span class="n">phdi</span><span class="p">,</span> <span class="n">pmdi</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_duration_factors</span><span class="p">(</span><span class="n">z_cal</span><span class="p">,</span> <span class="n">sign</span><span class="p">,</span> <span class="n">max_months</span><span class="o">=</span><span class="n">MAX_SPELL_MONTHS</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Fit Wells' duration factors to the extreme accumulated Z of each length.</span>
+
+<span class="sd">    An event of length L that reaches the conventional extreme of ``sign * 4``</span>
+<span class="sd">    accumulates ``Z_sum(L) = sign * 4 * (m L + b)``, so a least-squares fit of</span>
+<span class="sd">    the most extreme L-month sum against L gives ``m`` and ``b`` directly.</span>
+<span class="sd">    """</span>
+    <span class="n">z_cal</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">z_cal</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+    <span class="n">z_cal</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">z_cal</span><span class="p">),</span> <span class="n">z_cal</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+    <span class="n">lengths</span><span class="p">,</span> <span class="n">extremes</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">length</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="n">max_months</span><span class="p">,</span> <span class="n">z_cal</span><span class="o">.</span><span class="n">size</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">sums</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">convolve</span><span class="p">(</span><span class="n">z_cal</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">length</span><span class="p">),</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"valid"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">sums</span><span class="o">.</span><span class="n">size</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">break</span>
+        <span class="n">lengths</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">length</span><span class="p">)</span>
+        <span class="n">extremes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">sums</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="k">if</span> <span class="n">sign</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="n">sums</span><span class="o">.</span><span class="n">min</span><span class="p">())</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">lengths</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="n">slope</span><span class="p">,</span> <span class="n">intercept</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">polyfit</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">lengths</span><span class="p">,</span> <span class="nb">float</span><span class="p">),</span>
+                                  <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">extremes</span><span class="p">,</span> <span class="nb">float</span><span class="p">),</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">slope</span> <span class="o">/</span> <span class="p">(</span><span class="mf">4.0</span> <span class="o">*</span> <span class="n">sign</span><span class="p">)</span>
+    <span class="n">b</span> <span class="o">=</span> <span class="n">intercept</span> <span class="o">/</span> <span class="p">(</span><span class="mf">4.0</span> <span class="o">*</span> <span class="n">sign</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">m</span><span class="p">)</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">b</span><span class="p">))</span> <span class="ow">or</span> <span class="n">m</span> <span class="o">&lt;=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">b</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">m</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_palmer</span><span class="p">(</span><span class="n">precip</span><span class="p">,</span> <span class="n">pet</span><span class="p">,</span> <span class="n">awc</span><span class="p">,</span> <span class="n">dates</span><span class="p">,</span> <span class="n">cal_mask</span><span class="p">,</span> <span class="n">self_calibrate</span><span class="p">,</span> <span class="n">cells_shape</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Run the full Palmer chain for every cell. Inputs in inches."""</span>
+    <span class="n">months</span> <span class="o">=</span> <span class="n">dates</span><span class="o">.</span><span class="n">month</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+    <span class="n">balance</span> <span class="o">=</span> <span class="n">_water_balance</span><span class="p">(</span><span class="n">precip</span><span class="p">,</span> <span class="n">pet</span><span class="p">,</span> <span class="n">awc</span><span class="p">)</span>
+    <span class="n">coeff</span><span class="p">,</span> <span class="n">departure</span><span class="p">,</span> <span class="n">dbar</span><span class="p">,</span> <span class="n">k_prime</span> <span class="o">=</span> <span class="n">_cafec</span><span class="p">(</span><span class="n">balance</span><span class="p">,</span> <span class="n">precip</span><span class="p">,</span> <span class="n">pet</span><span class="p">,</span> <span class="n">months</span><span class="p">,</span> <span class="n">cal_mask</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">self_calibrate</span><span class="p">:</span>
+        <span class="n">k_factor</span> <span class="o">=</span> <span class="n">k_prime</span>                                  <span class="c1"># Wells: no 17.67 step</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">weight</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nansum</span><span class="p">(</span><span class="n">dbar</span> <span class="o">*</span> <span class="n">k_prime</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+        <span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">errstate</span><span class="p">(</span><span class="n">invalid</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">,</span> <span class="n">divide</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">):</span>
+            <span class="n">k_factor</span> <span class="o">=</span> <span class="n">K_NORMALISATION</span> <span class="o">*</span> <span class="n">k_prime</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">weight</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">weight</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+    <span class="n">z</span> <span class="o">=</span> <span class="n">k_factor</span><span class="p">[</span><span class="n">months</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">departure</span>
+
+    <span class="n">n_cells</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">prod</span><span class="p">(</span><span class="n">cells_shape</span><span class="p">))</span> <span class="k">if</span> <span class="n">cells_shape</span> <span class="k">else</span> <span class="mi">1</span>
+    <span class="n">z_flat</span> <span class="o">=</span> <span class="n">z</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">z</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">n_cells</span><span class="p">)</span>
+    <span class="n">pdsi</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full_like</span><span class="p">(</span><span class="n">z_flat</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+    <span class="n">phdi</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full_like</span><span class="p">(</span><span class="n">z_flat</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+    <span class="n">pmdi</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full_like</span><span class="p">(</span><span class="n">z_flat</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+    <span class="n">default</span> <span class="o">=</span> <span class="p">((</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">PALMER_P</span><span class="p">)</span> <span class="o">/</span> <span class="n">PALMER_Q</span><span class="p">,</span> <span class="n">PALMER_P</span> <span class="o">/</span> <span class="n">PALMER_Q</span><span class="p">)</span>
+    <span class="n">fallbacks</span> <span class="o">=</span> <span class="mi">0</span>
+
+    <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_cells</span><span class="p">):</span>
+        <span class="n">series</span> <span class="o">=</span> <span class="n">z_flat</span><span class="p">[:,</span> <span class="n">c</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="o">~</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">series</span><span class="p">)):</span>
+            <span class="k">continue</span>
+        <span class="n">wet</span> <span class="o">=</span> <span class="n">dry</span> <span class="o">=</span> <span class="n">default</span>
+        <span class="k">if</span> <span class="n">self_calibrate</span><span class="p">:</span>
+            <span class="n">cal_z</span> <span class="o">=</span> <span class="n">series</span><span class="p">[</span><span class="n">cal_mask</span><span class="p">]</span>
+            <span class="n">wet</span> <span class="o">=</span> <span class="n">_duration_factors</span><span class="p">(</span><span class="n">cal_z</span><span class="p">,</span> <span class="o">+</span><span class="mi">1</span><span class="p">)</span> <span class="ow">or</span> <span class="n">default</span>
+            <span class="n">dry</span> <span class="o">=</span> <span class="n">_duration_factors</span><span class="p">(</span><span class="n">cal_z</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="ow">or</span> <span class="n">default</span>
+            <span class="k">if</span> <span class="n">wet</span> <span class="ow">is</span> <span class="n">default</span> <span class="ow">or</span> <span class="n">dry</span> <span class="ow">is</span> <span class="n">default</span><span class="p">:</span>
+                <span class="n">fallbacks</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="c1"># Rescale Z so the calibration extremes land on +/-4, then repeat.</span>
+            <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>
+                <span class="n">p</span><span class="p">,</span> <span class="n">_h</span><span class="p">,</span> <span class="n">_m</span> <span class="o">=</span> <span class="n">_palmer_recursion</span><span class="p">(</span><span class="n">series</span><span class="p">,</span> <span class="n">wet</span><span class="p">,</span> <span class="n">dry</span><span class="p">)</span>
+                <span class="n">low</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nanpercentile</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="n">cal_mask</span><span class="p">],</span> <span class="mf">2.0</span><span class="p">)</span>
+                <span class="n">high</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nanpercentile</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="n">cal_mask</span><span class="p">],</span> <span class="mf">98.0</span><span class="p">)</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">low</span><span class="p">)</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">high</span><span class="p">))</span> <span class="ow">or</span> <span class="n">low</span> <span class="o">&gt;=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">high</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="k">break</span>
+                <span class="n">series</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">series</span> <span class="o">&lt;</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">series</span> <span class="o">*</span> <span class="p">(</span><span class="o">-</span><span class="mf">4.0</span> <span class="o">/</span> <span class="n">low</span><span class="p">),</span>
+                                  <span class="n">series</span> <span class="o">*</span> <span class="p">(</span><span class="mf">4.0</span> <span class="o">/</span> <span class="n">high</span><span class="p">))</span>
+            <span class="n">z_flat</span><span class="p">[:,</span> <span class="n">c</span><span class="p">]</span> <span class="o">=</span> <span class="n">series</span>
+        <span class="n">pdsi</span><span class="p">[:,</span> <span class="n">c</span><span class="p">],</span> <span class="n">phdi</span><span class="p">[:,</span> <span class="n">c</span><span class="p">],</span> <span class="n">pmdi</span><span class="p">[:,</span> <span class="n">c</span><span class="p">]</span> <span class="o">=</span> <span class="n">_palmer_recursion</span><span class="p">(</span><span class="n">series</span><span class="p">,</span> <span class="n">wet</span><span class="p">,</span> <span class="n">dry</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">fallbacks</span><span class="p">:</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
+            <span class="s2">"</span><span class="si">%d</span><span class="s2"> of </span><span class="si">%d</span><span class="s2"> cell(s) produced a degenerate duration-factor fit and fell "</span>
+            <span class="s2">"back to Palmer's national constants (p=</span><span class="si">%.3f</span><span class="s2">, q=</span><span class="si">%.3f</span><span class="s2">)."</span><span class="p">,</span>
+            <span class="n">fallbacks</span><span class="p">,</span> <span class="n">n_cells</span><span class="p">,</span> <span class="n">PALMER_P</span><span class="p">,</span> <span class="n">PALMER_Q</span><span class="p">)</span>
+    <span class="n">shape</span> <span class="o">=</span> <span class="n">z</span><span class="o">.</span><span class="n">shape</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"pdsi"</span><span class="p">:</span> <span class="n">pdsi</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">shape</span><span class="p">),</span> <span class="s2">"phdi"</span><span class="p">:</span> <span class="n">phdi</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">shape</span><span class="p">),</span>
+            <span class="s2">"pmdi"</span><span class="p">:</span> <span class="n">pmdi</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">shape</span><span class="p">),</span> <span class="s2">"zindex"</span><span class="p">:</span> <span class="n">z_flat</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">shape</span><span class="p">)}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_palmer_entry</span><span class="p">(</span><span class="n">precip</span><span class="p">,</span> <span class="n">pet</span><span class="p">,</span> <span class="n">awc</span><span class="p">,</span> <span class="n">dates</span><span class="p">,</span> <span class="n">calibration_start</span><span class="p">,</span> <span class="n">calibration_end</span><span class="p">,</span>
+                  <span class="n">units</span><span class="p">,</span> <span class="n">var</span><span class="p">,</span> <span class="n">time_dim</span><span class="p">,</span> <span class="n">self_calibrate</span><span class="p">,</span> <span class="n">label</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Shared front end for :func:`calc_pdsi` and :func:`calc_scpdsi`."""</span>
+    <span class="n">resolved</span><span class="p">,</span> <span class="n">ctx</span> <span class="o">=</span> <span class="n">resolve</span><span class="p">({</span><span class="s2">"precip"</span><span class="p">:</span> <span class="n">precip</span><span class="p">,</span> <span class="s2">"pet"</span><span class="p">:</span> <span class="n">pet</span><span class="p">},</span> <span class="n">dates</span><span class="o">=</span><span class="n">dates</span><span class="p">,</span> <span class="n">var</span><span class="o">=</span><span class="n">var</span><span class="p">,</span>
+                            <span class="n">time_dim</span><span class="o">=</span><span class="n">time_dim</span><span class="p">)</span>
+    <span class="n">_require_monthly</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dates</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+    <span class="n">p</span><span class="p">,</span> <span class="n">template</span> <span class="o">=</span> <span class="n">_time_first</span><span class="p">(</span><span class="n">resolved</span><span class="p">[</span><span class="s2">"precip"</span><span class="p">],</span> <span class="n">ctx</span><span class="p">)</span>
+    <span class="n">e</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">_time_first</span><span class="p">(</span><span class="n">resolved</span><span class="p">[</span><span class="s2">"pet"</span><span class="p">],</span> <span class="n">ctx</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">units</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"mm"</span><span class="p">,</span> <span class="s2">"inch"</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"units must be 'mm' or 'inch', got </span><span class="si">{</span><span class="n">units</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">factor</span> <span class="o">=</span> <span class="n">MM_PER_INCH</span> <span class="k">if</span> <span class="n">units</span> <span class="o">==</span> <span class="s2">"mm"</span> <span class="k">else</span> <span class="mf">1.0</span>
+    <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">p</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">):</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"</span><span class="si">%s</span><span class="s2">: negative precipitation clipped to zero"</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+        <span class="n">p</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="n">p</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">capacity</span> <span class="o">=</span> <span class="n">p</span> <span class="o">/</span> <span class="n">factor</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">e</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="o">/</span> <span class="n">factor</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">awc</span><span class="p">)</span> <span class="o">/</span> <span class="n">factor</span>
+    <span class="k">if</span> <span class="n">capacity</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"awc must be positive, got </span><span class="si">{</span><span class="n">awc</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="n">mask</span> <span class="o">=</span> <span class="n">calibration_mask</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">dates</span><span class="p">,</span> <span class="n">calibration_start</span><span class="p">,</span> <span class="n">calibration_end</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">mask</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mi">12</span> <span class="o">*</span> <span class="mi">5</span><span class="p">:</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"</span><span class="si">%s</span><span class="s2">: calibration window holds only </span><span class="si">%d</span><span class="s2"> months; Palmer "</span>
+                       <span class="s2">"coefficients will be poorly constrained."</span><span class="p">,</span> <span class="n">label</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">mask</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>
+    <span class="n">cells_shape</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">_palmer</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">capacity</span><span class="p">,</span> <span class="n">ctx</span><span class="o">.</span><span class="n">dates</span><span class="p">,</span> <span class="n">mask</span><span class="p">,</span> <span class="n">self_calibrate</span><span class="p">,</span> <span class="n">cells_shape</span><span class="p">)</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"</span><span class="si">%s</span><span class="s2">: </span><span class="si">%d</span><span class="s2"> months, </span><span class="si">%d</span><span class="s2"> cell(s), awc=</span><span class="si">%.2f</span><span class="s2"> in"</span><span class="p">,</span> <span class="n">label</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+                 <span class="nb">max</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">prod</span><span class="p">(</span><span class="n">cells_shape</span><span class="p">)),</span> <span class="mi">1</span><span class="p">),</span> <span class="n">capacity</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">_rebuild_many</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">template</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="calc_pdsi">
+<a class="viewcode-back" href="../../api/generated/flashcat.calc_pdsi.html#flashcat.calc_pdsi">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">calc_pdsi</span><span class="p">(</span><span class="n">precip</span><span class="p">,</span> <span class="n">pet</span><span class="p">,</span> <span class="n">awc</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">dates</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">calibration_start</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+              <span class="n">calibration_end</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">units</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"mm"</span><span class="p">,</span> <span class="n">var</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+              <span class="n">time_dim</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"time"</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Palmer Drought Severity Index with Palmer's fixed duration factors.</span>
+
+<span class="sd">    Runs Palmer's (1965) two-layer water balance, forms the CAFEC precipitation</span>
+<span class="sd">    and the moisture departure ``d = P - P_hat``, weights it into the Z-index</span>
+<span class="sd">    with the climatic characteristic ``K``, and accumulates the result through</span>
+<span class="sd">    Palmer's backtracking recursion using the national constants</span>
+<span class="sd">    ``p = 0.897`` and ``q = 1/3``.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    precip : array_like, pandas.Series, str, or xarray.DataArray</span>
+<span class="sd">        Monthly precipitation totals.</span>
+<span class="sd">    pet : array_like</span>
+<span class="sd">        Monthly potential evapotranspiration totals, same units as ``precip``.</span>
+<span class="sd">    awc : float</span>
+<span class="sd">        Available water capacity of the soil column, same units as ``precip``.</span>
+<span class="sd">    dates : pandas.DatetimeIndex, optional</span>
+<span class="sd">        Monthly time stamps, taken from the input when available.</span>
+<span class="sd">    calibration_start, calibration_end : str, optional</span>
+<span class="sd">        Inclusive bounds of the period used for the CAFEC coefficients and K.</span>
+<span class="sd">        Defaults to the full record.</span>
+<span class="sd">    units : {"mm", "inch"}, optional</span>
+<span class="sd">        Units of ``precip``, ``pet`` and ``awc``. Converted internally to</span>
+<span class="sd">        inches, which Palmer's constants require. Default ``"mm"``.</span>
+<span class="sd">    var : str, optional</span>
+<span class="sd">        Variable to select from a multi-variable NetCDF file or Dataset.</span>
+<span class="sd">    time_dim : str, optional</span>
+<span class="sd">        Name of the time dimension for gridded input.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    pandas.DataFrame or xarray.Dataset</span>
+<span class="sd">        ``pdsi``, ``phdi``, ``pmdi`` and ``zindex``, all dimensionless.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If the input is not monthly, ``awc`` is not positive, ``units`` is</span>
+<span class="sd">        unknown, or the calibration window is empty.</span>
+
+<span class="sd">    See Also</span>
+<span class="sd">    --------</span>
+<span class="sd">    calc_scpdsi : the self-calibrating variant, comparable between climates.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">_palmer_entry</span><span class="p">(</span><span class="n">precip</span><span class="p">,</span> <span class="n">pet</span><span class="p">,</span> <span class="n">awc</span><span class="p">,</span> <span class="n">dates</span><span class="p">,</span> <span class="n">calibration_start</span><span class="p">,</span>
+                         <span class="n">calibration_end</span><span class="p">,</span> <span class="n">units</span><span class="p">,</span> <span class="n">var</span><span class="p">,</span> <span class="n">time_dim</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"pdsi"</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="calc_scpdsi">
+<a class="viewcode-back" href="../../api/generated/flashcat.calc_scpdsi.html#flashcat.calc_scpdsi">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">calc_scpdsi</span><span class="p">(</span><span class="n">precip</span><span class="p">,</span> <span class="n">pet</span><span class="p">,</span> <span class="n">awc</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">dates</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">calibration_start</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                <span class="n">calibration_end</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">units</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"mm"</span><span class="p">,</span> <span class="n">var</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                <span class="n">time_dim</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"time"</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Self-calibrating Palmer Drought Severity Index (Wells et al. 2004).</span>
+
+<span class="sd">    Identical to :func:`calc_pdsi` through the water balance and the CAFEC</span>
+<span class="sd">    coefficients, then replaces Palmer's two fixed national constants with</span>
+<span class="sd">    duration factors fitted at each location, and rescales the Z-index so that</span>
+<span class="sd">    the 2nd and 98th percentiles of the calibration-period index fall on -4 and</span>
+<span class="sd">    +4. Both steps make the index comparable between climates, which the fixed</span>
+<span class="sd">    constants do not achieve outside the central United States they were</span>
+<span class="sd">    derived from.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    precip : array_like, pandas.Series, str, or xarray.DataArray</span>
+<span class="sd">        Monthly precipitation totals.</span>
+<span class="sd">    pet : array_like</span>
+<span class="sd">        Monthly potential evapotranspiration totals, same units as ``precip``.</span>
+<span class="sd">    awc : float</span>
+<span class="sd">        Available water capacity of the soil column, same units as ``precip``.</span>
+<span class="sd">    dates : pandas.DatetimeIndex, optional</span>
+<span class="sd">        Monthly time stamps, taken from the input when available.</span>
+<span class="sd">    calibration_start, calibration_end : str, optional</span>
+<span class="sd">        Inclusive bounds of the period used for the CAFEC coefficients and K.</span>
+<span class="sd">        Defaults to the full record.</span>
+<span class="sd">    units : {"mm", "inch"}, optional</span>
+<span class="sd">        Units of ``precip``, ``pet`` and ``awc``. Converted internally to</span>
+<span class="sd">        inches, which Palmer's constants require. Default ``"mm"``.</span>
+<span class="sd">    var : str, optional</span>
+<span class="sd">        Variable to select from a multi-variable NetCDF file or Dataset.</span>
+<span class="sd">    time_dim : str, optional</span>
+<span class="sd">        Name of the time dimension for gridded input.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    pandas.DataFrame or xarray.Dataset</span>
+<span class="sd">        ``pdsi``, ``phdi``, ``pmdi`` and ``zindex``, all dimensionless. Here</span>
+<span class="sd">        ``zindex`` is the rescaled series actually used by the recursion.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    A location whose calibration record is too short or too skewed can yield a</span>
+<span class="sd">    non-positive fitted slope, which would make the recursion non-contracting.</span>
+<span class="sd">    Those cells fall back to Palmer's constants and are counted in a warning</span>
+<span class="sd">    rather than silently producing an unstable index.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">_palmer_entry</span><span class="p">(</span><span class="n">precip</span><span class="p">,</span> <span class="n">pet</span><span class="p">,</span> <span class="n">awc</span><span class="p">,</span> <span class="n">dates</span><span class="p">,</span> <span class="n">calibration_start</span><span class="p">,</span>
+                         <span class="n">calibration_end</span><span class="p">,</span> <span class="n">units</span><span class="p">,</span> <span class="n">var</span><span class="p">,</span> <span class="n">time_dim</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"scpdsi"</span><span class="p">)</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2025-2026, Kumar Puran Tripathy.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

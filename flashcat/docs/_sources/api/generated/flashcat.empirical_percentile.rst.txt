@@ -1,0 +1,6 @@
+flashcat.empirical_percentile
+=============================
+
+.. currentmodule:: flashcat
+
+.. autofunction:: empirical_percentile

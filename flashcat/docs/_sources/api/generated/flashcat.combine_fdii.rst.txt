@@ -1,0 +1,6 @@
+flashcat.combine_fdii
+=====================
+
+.. currentmodule:: flashcat
+
+.. autofunction:: combine_fdii

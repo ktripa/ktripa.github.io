@@ -1,0 +1,6 @@
+flashcat.running_mean
+=====================
+
+.. currentmodule:: flashcat
+
+.. autofunction:: running_mean

@@ -1,0 +1,6 @@
+flashcat.tukey_plotting_position
+================================
+
+.. currentmodule:: flashcat
+
+.. autofunction:: tukey_plotting_position

@@ -1,0 +1,6 @@
+flashcat.calc_priestley_taylor
+==============================
+
+.. currentmodule:: flashcat
+
+.. autofunction:: calc_priestley_taylor

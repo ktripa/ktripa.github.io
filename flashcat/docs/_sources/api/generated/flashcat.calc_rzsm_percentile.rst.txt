@@ -1,0 +1,6 @@
+flashcat.calc_rzsm_percentile
+=============================
+
+.. currentmodule:: flashcat
+
+.. autofunction:: calc_rzsm_percentile

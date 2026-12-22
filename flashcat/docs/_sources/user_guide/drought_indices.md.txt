@@ -1,0 +1,92 @@
+---
+file_format: mystnb
+kernelspec:
+  name: python3
+  display_name: Python 3
+---
+
+# Drought indices: SPI, SPEI, PDSI
+
+```{code-cell} ipython3
+:tags: [remove-cell]
+import warnings
+warnings.filterwarnings("ignore")
+import matplotlib.pyplot as plt
+plt.rcParams.update({"date.converter": "concise", "figure.dpi": 110, "font.size": 10, "axes.spines.top": False, "axes.spines.right": False})
+```
+
+Flash drought is studied alongside conventional drought, so FlashCAT includes the four most widely used monthly drought indices. All four work on monthly data, accept the same input forms as the rest of the package, and are **negative when dry**.
+
+| Function | Index | Inputs | Method |
+|---|---|---|---|
+| {func}`~flashcat.calc_spi` | Standardized Precipitation Index | precipitation | gamma distribution fitted by L-moments to each calendar month (McKee et al., 1993) |
+| {func}`~flashcat.calc_spei` | Standardized Precipitation-Evapotranspiration Index | precipitation, PET | log-logistic distribution fitted to P − PET (Vicente-Serrano et al., 2010) |
+| {func}`~flashcat.calc_pdsi` | Palmer Drought Severity Index | precipitation, PET, soil water capacity | Palmer's two-layer water balance with fixed duration factors (Palmer, 1965) |
+| {func}`~flashcat.calc_scpdsi` | self-calibrating PDSI | precipitation, PET, soil water capacity | duration factors and climatic characteristic calibrated to each location (Wells et al., 2004) |
+
+For a daily SPEI to use for flash drought, see {func}`~flashcat.calc_spei_daily` in {doc}`flash_drought_indices`.
+
+## Example data
+
+Forty years of **made-up** monthly precipitation and temperature, with a seasonal cycle and a dry spell in the late 2000s:
+
+```{code-cell} ipython3
+import numpy as np
+import pandas as pd
+import flashcat as fc
+
+rng = np.random.default_rng(7)
+dates = pd.date_range("1981-01-01", "2020-12-01", freq="MS")
+m = dates.month.to_numpy()
+wet = 1 - 0.45 * ((dates.year >= 2008) & (dates.year <= 2011))            # a dry spell
+precip = pd.Series(rng.gamma(2.0, 35 + 25 * np.cos(2 * np.pi * (m - 5) / 12), len(dates)) * wet, index=dates)
+temp = pd.Series(18 + 9 * np.sin(2 * np.pi * (m - 4) / 12) + rng.normal(0, 1, len(dates)), index=dates)
+pet = fc.calc_thornthwaite(temp, lat=32.0)                                # mm per month
+```
+
+## SPI and SPEI
+
+`scale` is the accumulation period in months. SPI-3 describes seasonal precipitation and SPI-12 annual.
+
+```{code-cell} ipython3
+spi3 = fc.calc_spi(precip, scale=3)
+spi12 = fc.calc_spi(precip, scale=12)
+spei12 = fc.calc_spei(precip, pet, scale=12)
+
+fig, axes = plt.subplots(2, 1, figsize=(9, 4.6), sharex=True)
+for ax, s, title in [(axes[0], spi3, "SPI-3"), (axes[1], spei12, "SPEI-12")]:
+    ax.fill_between(s.index, s, 0, where=s < 0, color="#b3541e", lw=0)
+    ax.fill_between(s.index, s, 0, where=s >= 0, color="#1f6f8b", lw=0)
+    ax.axhline(-1, color="k", ls="--", lw=0.7); ax.set_ylabel(title)
+axes[0].set_title("Negative values are dry; −1 marks moderate drought", loc="left");
+```
+
+Both functions take `distribution=` (`"gamma"` or `"log-logistic"`) and the calibration arguments described in {doc}`data`. The first `scale − 1` months are NaN because the accumulation looks back.
+
+## PDSI and scPDSI
+
+The Palmer indices run a soil water balance, so they need the available water capacity `awc` of the soil column, in the same units as precipitation. Both return a DataFrame (or Dataset for a grid) with four columns: `pdsi`, the Palmer Hydrological Drought Index `phdi`, the modified PDSI `pmdi` and the moisture anomaly `zindex`. For {func}`~flashcat.calc_scpdsi` the `pdsi` column holds the self-calibrated values.
+
+```{code-cell} ipython3
+pdsi = fc.calc_pdsi(precip, pet, awc=150.0)
+scpdsi = fc.calc_scpdsi(precip, pet, awc=150.0)
+print(list(pdsi.columns))
+```
+
+```{code-cell} ipython3
+fig, ax = plt.subplots(figsize=(9, 2.8))
+ax.plot(pdsi["pdsi"], color="0.5", lw=1, label="PDSI")
+ax.plot(scpdsi["pdsi"], color="#b3541e", lw=1.4, label="scPDSI")
+ax.axhline(-2, color="k", ls="--", lw=0.7); ax.legend(frameon=False)
+ax.set_title("Palmer indices; −2 marks moderate drought", loc="left");
+```
+
+`units="inch"` is available for data in inches; Palmer's constants are applied in inches internally either way.
+
+## On a grid
+
+As everywhere in FlashCAT, the same calls take DataArrays or NetCDF paths, and the distribution is fitted cell by cell:
+
+```python
+spei = fc.calc_spei("cru_pre.nc", fc.calc_thornthwaite("cru_tmp.nc", var="tmp"), var="pre", scale=6)
+```

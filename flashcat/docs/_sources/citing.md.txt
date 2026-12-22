@@ -1,0 +1,25 @@
+# Citing FlashCAT
+
+If you use FlashCAT in published work, please cite the software:
+
+> Tripathy, K.P. (2026). *FlashCAT: Flash drought Computation and Analysis Toolkit* (version 1.0.0) [Software]. https://github.com/ktripa/flashcat
+
+```bibtex
+@software{flashcat,
+  author  = {Tripathy, Kumar Puran},
+  title   = {{FlashCAT}: Flash drought Computation and Analysis Toolkit},
+  version = {1.0.0},
+  year    = {2026},
+  url     = {https://github.com/ktripa/flashcat}
+}
+```
+
+Please also cite the papers behind the indices you use; they are listed in {doc}`references` and in each function's documentation.
+
+## License
+
+FlashCAT is released under the MIT License.
+
+## Contact and contributions
+
+Questions, bug reports and suggestions are welcome as [GitHub issues](https://github.com/ktripa/flashcat/issues).

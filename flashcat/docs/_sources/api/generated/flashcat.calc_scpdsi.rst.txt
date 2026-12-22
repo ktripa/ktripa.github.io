@@ -1,0 +1,6 @@
+flashcat.calc_scpdsi
+====================
+
+.. currentmodule:: flashcat
+
+.. autofunction:: calc_scpdsi

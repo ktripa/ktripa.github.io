@@ -1,0 +1,6 @@
+flashcat.calc_smvi
+==================
+
+.. currentmodule:: flashcat
+
+.. autofunction:: calc_smvi

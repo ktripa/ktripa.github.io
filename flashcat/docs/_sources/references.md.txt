@@ -1,0 +1,50 @@
+# References
+
+The methods implemented in FlashCAT, grouped by topic.
+
+## Flash drought indices and rules
+
+- Anderson, M.C., Hain, C., Wardlow, B., et al. (2011). Evaluation of drought indices based on thermal remote sensing of evapotranspiration over the continental United States. *Journal of Climate*, 24(8), 2025–2044.
+- Christian, J.I., Basara, J.B., Otkin, J.A., Hunt, E.D., Wakefield, R.A., Flanagan, P.X., Xiao, X. (2019). A methodology for flash drought identification: application of flash drought frequency across the United States. *Journal of Hydrometeorology*, 20(5), 833–846.
+- Christian, J.I., Martin, E.R., Basara, J.B., et al. (2023). Global projections of flash drought show increased risk in a warming climate. *Communications Earth & Environment*, 4, 165.
+- Ford, T.W., Labosier, C.F. (2017). Meteorological conditions associated with the onset of flash drought in the eastern United States. *Agricultural and Forest Meteorology*, 247, 414–423.
+- Hobbins, M.T., Wood, A., McEvoy, D.J., et al. (2016). The Evaporative Demand Drought Index. Part I: Linking drought evolution to variations in evaporative demand. *Journal of Hydrometeorology*, 17(6), 1745–1761.
+- McEvoy, D.J., Huntington, J.L., Hobbins, M.T., et al. (2016). The Evaporative Demand Drought Index. Part II: CONUS-wide assessment against common drought indicators. *Journal of Hydrometeorology*, 17(6), 1763–1779.
+- Mukherjee, S., Mishra, A.K. (2022). A multivariate flash drought indicator for identifying global hotspots and associated climate controls. *Geophysical Research Letters*, 49, e2021GL096804.
+- Nguyen, H., Wheeler, M.C., Otkin, J.A., et al. (2019). Using the evaporative stress index to monitor flash drought in Australia. *Environmental Research Letters*, 14(6), 064016.
+- Noguera, I., Domínguez-Castro, F., Vicente-Serrano, S.M. (2020). Characteristics and trends of flash droughts in Spain, 1961–2018. *Annals of the New York Academy of Sciences*, 1472(1), 155–172.
+- Osman, M., Zaitchik, B.F., Badr, H.S., Christian, J.I., Tadesse, T., Otkin, J.A., Anderson, M.C. (2021). Flash drought onset over the contiguous United States: sensitivity of inventories and trends to quantitative definitions. *Hydrology and Earth System Sciences*, 25(2), 565–581.
+- Osman, M., Zaitchik, B., Otkin, J., Anderson, M. (2024). A global flash drought inventory based on soil moisture volatility. *Scientific Data*, 11, 965.
+- Otkin, J.A., Anderson, M.C., Hain, C., et al. (2013). Examining rapid onset drought development using the thermal infrared-based Evaporative Stress Index. *Journal of Hydrometeorology*, 14(4), 1057–1074.
+- Otkin, J.A., Anderson, M.C., Hain, C., Svoboda, M. (2014). Examining the relationship between drought development and rapid changes in the Evaporative Stress Index. *Journal of Hydrometeorology*, 15(3), 938–956.
+- Otkin, J.A., Zhong, Y., Hunt, E.D., et al. (2021). Development of a flash drought intensity index. *Atmosphere*, 12(6), 741.
+- Otkin, J.A., Woloszyn, M., Wang, H., et al. (2024). Multivariate characteristics of flash drought across the United States. *Water Resources Research*, 60, e2024WR037333.
+- Parker, T., Gallant, A., Hobbins, M., Hoffmann, D. (2021). Flash drought in Australia and its relationship to evaporative demand. *Environmental Research Letters*, 16(6), 064033.
+- Pendergrass, A.G., Meehl, G.A., Pulwarty, R., et al. (2020). Flash droughts present a new challenge for subseasonal-to-seasonal prediction. *Nature Climate Change*, 10(3), 191–199.
+- Yuan, X., Wang, L., Wu, P., Ji, P., Sheffield, J., Zhang, M. (2019). Anthropogenic shift towards higher risk of flash drought over China. *Nature Communications*, 10, 4661.
+
+## Drought indices
+
+- Alley, W.M. (1984). The Palmer Drought Severity Index: limitations and assumptions. *Journal of Climate and Applied Meteorology*, 23(7), 1100–1109.
+- McKee, T.B., Doesken, N.J., Kleist, J. (1993). The relationship of drought frequency and duration to time scales. *8th Conference on Applied Climatology*, Anaheim, California, 179–183.
+- Palmer, W.C. (1965). *Meteorological drought*. Research Paper 45, US Weather Bureau, Washington DC.
+- Vicente-Serrano, S.M., Beguería, S., López-Moreno, J.I. (2010). A multiscalar drought index sensitive to global warming: the Standardized Precipitation Evapotranspiration Index. *Journal of Climate*, 23(7), 1696–1718.
+- Wells, N., Goddard, S., Hayes, M.J. (2004). A self-calibrating Palmer Drought Severity Index. *Journal of Climate*, 17(12), 2335–2351.
+
+## Potential evapotranspiration
+
+- Allen, R.G., Pereira, L.S., Raes, D., Smith, M. (1998). *Crop evapotranspiration: guidelines for computing crop water requirements*. FAO Irrigation and Drainage Paper 56. FAO, Rome.
+- Hargreaves, G.H., Samani, Z.A. (1985). Reference crop evapotranspiration from temperature. *Applied Engineering in Agriculture*, 1(2), 96–99.
+- Priestley, C.H.B., Taylor, R.J. (1972). On the assessment of surface heat flux and evaporation using large-scale parameters. *Monthly Weather Review*, 100(2), 81–92.
+- Thornthwaite, C.W. (1948). An approach toward a rational classification of climate. *Geographical Review*, 38(1), 55–94.
+- Willmott, C.J., Rowe, C.M., Mintz, Y. (1985). Climatology of the terrestrial seasonal water cycle. *Journal of Climatology*, 5(6), 589–606.
+
+## Statistics
+
+- De Muro, P., Mazziotta, M., Pareto, A. (2011). Composite indices of development and poverty: an application to MDGs. *Social Indicators Research*, 104, 1–18.
+- Farahmand, A., AghaKouchak, A. (2015). A generalized framework for deriving nonparametric standardized drought indicators. *Advances in Water Resources*, 76, 140–145.
+- Hosking, J.R.M. (1990). L-moments: analysis and estimation of distributions using linear combinations of order statistics. *Journal of the Royal Statistical Society B*, 52(1), 105–124.
+
+## Data used in these pages
+
+- Martens, B., Miralles, D.G., Lievens, H., et al. (2017). GLEAM v3: satellite-based land evaporation and root-zone soil moisture. *Geoscientific Model Development*, 10(5), 1903–1925.

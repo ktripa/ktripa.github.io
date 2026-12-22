@@ -1,0 +1,82 @@
+---
+html_theme.sidebar_secondary.remove: true
+---
+
+# FlashCAT
+
+```{raw} html
+<p class="hero-sub">Flash drought Computation and Analysis Toolkit</p>
+```
+
+**FlashCAT** is a Python package for computing flash drought and drought indices and for identifying flash drought events. The same function works on a point time series or on a gridded NetCDF archive. It provides eight published flash drought indices with their event rules, the classical drought indices (SPI, SPEI, PDSI, scPDSI) and four potential evapotranspiration methods. It returns event tables that have the same columns whichever rule produced them.
+
+```bash
+pip install "flashcat[netcdf]"
+```
+
+```python
+import flashcat as fc
+
+eddi = fc.calc_eddi("gleam.nc", var="Ep", scale=14)          # NetCDF in, DataArray out
+events = fc.detect_flash_drought(eddi, max_days=90, min_days=15)
+events.head()                                                # one row per event and grid cell
+```
+
+::::{grid} 1 2 2 2
+:gutter: 3
+
+:::{grid-item-card} {fas}`rocket` Getting started
+:link: quickstart
+:link-type: doc
+
+Install FlashCAT and go from a daily series to a table of flash drought events in ten minutes.
+:::
+
+:::{grid-item-card} {fas}`book-open` User guide
+:link: user_guide/index
+:link-type: doc
+
+How to read data, aggregate it in time, compute every index, identify events and work with grids.
+:::
+
+:::{grid-item-card} {fas}`code` API reference
+:link: api/index
+:link-type: doc
+
+Every public function, its parameters, its returns, and the equations it implements.
+:::
+
+:::{grid-item-card} {fas}`chart-line` Examples
+:link: gallery
+:link-type: doc
+
+Three worked notebooks on GLEAM data from central Texas, around the 2011 flash drought.
+:::
+::::
+
+## What is in the package
+
+| Group | Functions |
+|---|---|
+| Flash drought indices | EDDI, ESI, SESR (2019 and 2023 rules), SMVI, SMPD, FD-RZSM, RCI, FDII, daily SPEI (Noguera rule), MFDI |
+| Event identification | one detector per published rule, plus a general percentile-change rule, all returning the same event columns |
+| Drought indices | SPI, SPEI, PDSI, self-calibrating PDSI |
+| Potential evapotranspiration | Thornthwaite, Hargreaves, FAO-56 Penman-Monteith, Priestley-Taylor |
+| Utilities | percentiles and z-scores against a calendar-day climatology, pentad and monthly aggregation, L-moment fitting |
+| Web service | an optional FastAPI application that serves the point-series functions over HTTP |
+
+Every function accepts a NumPy array with dates, a pandas Series, a CSV path, a NetCDF path or glob, an xarray DataArray or a Dataset, and returns the same kind of object it was given.
+
+```{toctree}
+:hidden:
+:maxdepth: 2
+
+Getting started <quickstart>
+installation
+user_guide/index
+gallery
+api/index
+references
+citing
+changelog
+```

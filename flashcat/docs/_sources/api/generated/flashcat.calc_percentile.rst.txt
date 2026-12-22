@@ -1,0 +1,6 @@
+flashcat.calc_percentile
+========================
+
+.. currentmodule:: flashcat
+
+.. autofunction:: calc_percentile

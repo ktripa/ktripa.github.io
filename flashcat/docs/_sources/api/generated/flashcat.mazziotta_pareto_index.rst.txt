@@ -1,0 +1,6 @@
+flashcat.mazziotta_pareto_index
+===============================
+
+.. currentmodule:: flashcat
+
+.. autofunction:: mazziotta_pareto_index

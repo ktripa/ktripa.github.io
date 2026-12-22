@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>2. Every flash drought index at one grid cell, and the events each rule detects &#8212; FlashCAT 1.0.0</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=607ec07a" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../_static/documentation_options.js?v=8d563738"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=fd10adb8"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'examples/02_indices_and_events_one_grid';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="3. Gridded NetCDF to maps and event tables" href="03_gridded_netcdf_to_maps.html" />
+    <link rel="prev" title="1. Data in, data out: NetCDF, CSV and time aggregation with FlashCAT" href="01_data_io_and_aggregation.html" />
+<script>
+  try { localStorage.setItem("mode", "light"); localStorage.setItem("theme", "light"); } catch (e) {}
+  document.documentElement.dataset.mode = "light";
+  document.documentElement.dataset.theme = "light";
+</script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.0.0" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">FlashCAT</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../quickstart.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user_guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../gallery.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../references.html">
+    References
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../citing.html">
+    Citing FlashCAT
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../changelog.html">
+    Release notes
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ktripa/flashcat" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/flashcat/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../quickstart.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user_guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../gallery.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../references.html">
+    References
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../citing.html">
+    Citing FlashCAT
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../changelog.html">
+    Release notes
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ktripa/flashcat" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/flashcat/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="01_data_io_and_aggregation.html">1. Data in, data out: NetCDF, CSV and time aggregation with FlashCAT</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">2. Every flash drought index at one grid cell, and the events each rule detects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03_gridded_netcdf_to_maps.html">3. Gridded NetCDF to maps and event tables</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../gallery.html" class="nav-link">Examples</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">2. Every flash drought index at one grid cell, and the events each rule detects</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="every-flash-drought-index-at-one-grid-cell-and-the-events-each-rule-detects">
+<span id="2-every-flash-drought-index-at-one-grid-cell-and-the-events-each-rule-detects"></span><h1>2. Every flash drought index at one grid cell, and the events each rule detects<a class="headerlink" href="#every-flash-drought-index-at-one-grid-cell-and-the-events-each-rule-detects" title="Link to this heading">#</a></h1>
+<p>One daily series of potential evaporation, actual evaporation and root-zone soil moisture, 1980–2022, at 30.125°N 97.375°W in Texas; every flash drought index FlashCAT provides; and the events each published rule detects. The 2011 flash drought is the year to watch.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span><span class="p">;</span> <span class="n">warnings</span><span class="o">.</span><span class="n">filterwarnings</span><span class="p">(</span><span class="s2">"ignore"</span><span class="p">)</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="o">,</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span><span class="o">,</span><span class="w"> </span><span class="nn">xarray</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xr</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">flashcat</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">fc</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s2">"figure.dpi"</span><span class="p">:</span> <span class="mi">100</span><span class="p">,</span> <span class="s2">"font.size"</span><span class="p">:</span> <span class="mi">11</span><span class="p">})</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"FlashCAT"</span><span class="p">,</span> <span class="n">fc</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>FlashCAT 1.0.0
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"data/gleam_point_30.125N_97.375W_1980_2022.csv"</span><span class="p">,</span> <span class="n">index_col</span><span class="o">=</span><span class="s2">"date"</span><span class="p">,</span> <span class="n">parse_dates</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">dates</span><span class="p">,</span> <span class="n">ep</span><span class="p">,</span> <span class="n">et</span><span class="p">,</span> <span class="n">sm</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">df</span><span class="p">[</span><span class="s2">"Ep"</span><span class="p">],</span> <span class="n">df</span><span class="p">[</span><span class="s2">"E"</span><span class="p">],</span> <span class="n">df</span><span class="p">[</span><span class="s2">"SM"</span><span class="p">]</span>
+<span class="n">YEAR</span> <span class="o">=</span> <span class="s2">"2011"</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">shade</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">events</span><span class="p">,</span> <span class="n">colour</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="s2">"onset_date"</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">"end_date"</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">events</span><span class="o">.</span><span class="n">iterrows</span><span class="p">():</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">axvspan</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="n">start</span><span class="p">]),</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="n">end</span><span class="p">]),</span> <span class="n">color</span><span class="o">=</span><span class="n">colour</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.25</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">finish</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">title</span><span class="p">,</span> <span class="n">ylabel</span><span class="p">):</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">YEAR</span><span class="si">}</span><span class="s2">-01-01"</span><span class="p">),</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">YEAR</span><span class="si">}</span><span class="s2">-12-31"</span><span class="p">));</span> <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="n">ylabel</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">title</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s2">"left"</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="mf">0.2</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<section id="eddi-14-and-esi-14">
+<h2>EDDI-14 and ESI-14<a class="headerlink" href="#eddi-14-and-esi-14" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">calc_eddi</span></code> standardises a 14-day running mean of PET by calendar day; <code class="docutils literal notranslate"><span class="pre">calc_esi</span></code> does the same to the ratio E/PET. <code class="docutils literal notranslate"><span class="pre">detect_flash_drought</span></code> applies the 50-percentile-point rule, high tail for EDDI and low tail for ESI.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">eddi</span> <span class="o">=</span> <span class="n">fc</span><span class="o">.</span><span class="n">calc_eddi</span><span class="p">(</span><span class="n">ep</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mi">14</span><span class="p">)</span>
+<span class="n">esi</span> <span class="o">=</span> <span class="n">fc</span><span class="o">.</span><span class="n">calc_esi</span><span class="p">(</span><span class="n">et</span><span class="p">,</span> <span class="n">ep</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mi">14</span><span class="p">)</span>
+<span class="n">ev_eddi</span> <span class="o">=</span> <span class="n">fc</span><span class="o">.</span><span class="n">detect_flash_drought</span><span class="p">(</span><span class="n">eddi</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mi">14</span><span class="p">)</span>        <span class="c1"># the dry tail is read from the name "eddi_14"</span>
+<span class="n">ev_esi</span> <span class="o">=</span> <span class="n">fc</span><span class="o">.</span><span class="n">detect_flash_drought</span><span class="p">(</span><span class="n">esi</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mi">14</span><span class="p">)</span>
+<span class="n">ev_eddi</span><span class="p">[</span><span class="n">ev_eddi</span><span class="o">.</span><span class="n">onset_date</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">YEAR</span><span class="p">)]</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>event_id</th>
+      <th>onset_date</th>
+      <th>peak_date</th>
+      <th>end_date</th>
+      <th>duration_days</th>
+      <th>days_to_peak</th>
+      <th>baseline_percentile</th>
+      <th>onset_percentile</th>
+      <th>peak_percentile</th>
+      <th>mean_percentile</th>
+      <th>onset_rate_pct_per_day</th>
+      <th>mean_intensification_pct_per_day</th>
+      <th>max_rate_pct_per_day</th>
+      <th>recovery_rate_pct_per_day</th>
+      <th>severity_pct_days</th>
+      <th>terminated</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>47</th>
+      <td>48</td>
+      <td>2011-04-12</td>
+      <td>2011-04-15</td>
+      <td>2011-05-17</td>
+      <td>36</td>
+      <td>3</td>
+      <td>38.46</td>
+      <td>93.85</td>
+      <td>98.46</td>
+      <td>89.55</td>
+      <td>3.956</td>
+      <td>3.529</td>
+      <td>11.538</td>
+      <td>0.629</td>
+      <td>426.92</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <th>48</th>
+      <td>49</td>
+      <td>2011-06-03</td>
+      <td>2011-06-03</td>
+      <td>2011-06-23</td>
+      <td>21</td>
+      <td>0</td>
+      <td>47.69</td>
+      <td>98.46</td>
+      <td>98.46</td>
+      <td>94.51</td>
+      <td>3.626</td>
+      <td>3.626</td>
+      <td>27.692</td>
+      <td>1.209</td>
+      <td>304.62</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <th>49</th>
+      <td>50</td>
+      <td>2011-08-05</td>
+      <td>2011-09-02</td>
+      <td>2011-10-07</td>
+      <td>64</td>
+      <td>28</td>
+      <td>26.92</td>
+      <td>82.31</td>
+      <td>98.46</td>
+      <td>86.24</td>
+      <td>3.956</td>
+      <td>1.703</td>
+      <td>18.462</td>
+      <td>0.641</td>
+      <td>551.54</td>
+      <td>True</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="mf">5.5</span><span class="p">),</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">shade</span><span class="p">(</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">ev_eddi</span><span class="p">,</span> <span class="s2">"#d62728"</span><span class="p">);</span> <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">eddi</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">YEAR</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#d62728"</span><span class="p">);</span> <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mf">0.84</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"k"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.8</span><span class="p">)</span>
+<span class="n">finish</span><span class="p">(</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">"EDDI-14, events of the 50-point rule shaded"</span><span class="p">,</span> <span class="s2">"z-score"</span><span class="p">)</span>
+<span class="n">shade</span><span class="p">(</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">ev_esi</span><span class="p">,</span> <span class="s2">"#0072bd"</span><span class="p">);</span> <span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">esi</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">YEAR</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#0072bd"</span><span class="p">);</span> <span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="o">-</span><span class="mf">0.84</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"k"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.8</span><span class="p">)</span>
+<span class="n">finish</span><span class="p">(</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="s2">"ESI-14"</span><span class="p">,</span> <span class="s2">"z-score"</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/a571c9cc0e7a4c87d15ca42c145b9b4e9247601e3d13ed6e94b3e59174bcb9fe.png" src="../_images/a571c9cc0e7a4c87d15ca42c145b9b4e9247601e3d13ed6e94b3e59174bcb9fe.png" />
+</div>
+</div>
+</section>
+<section id="sesr">
+<h2>SESR<a class="headerlink" href="#sesr" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">calc_sesr2023</span></code> returns the pentad SESR, its Savitzky–Golay-smoothed version, the standardised change and the soil moisture percentiles; <code class="docutils literal notranslate"><span class="pre">detect_sesr2023</span></code> applies the three criteria of Christian et al. (2023).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">sesr</span> <span class="o">=</span> <span class="n">fc</span><span class="o">.</span><span class="n">calc_sesr2023</span><span class="p">(</span><span class="n">et</span><span class="p">,</span> <span class="n">ep</span><span class="p">,</span> <span class="n">sm</span><span class="p">,</span> <span class="n">dates</span><span class="p">)</span>
+<span class="n">ev_sesr</span> <span class="o">=</span> <span class="n">fc</span><span class="o">.</span><span class="n">detect_sesr2023</span><span class="p">(</span><span class="n">sesr</span><span class="p">)</span>
+<span class="n">sesr</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">YEAR</span><span class="p">]</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>sesr</th>
+      <th>sesr_smooth</th>
+      <th>sesr_smooth_pct</th>
+      <th>dsesr_star_pct</th>
+      <th>rzsm_smooth_pct</th>
+      <th>rzsm_pct</th>
+    </tr>
+    <tr>
+      <th>time</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>2011-01-01</th>
+      <td>-0.839731</td>
+      <td>-0.830587</td>
+      <td>10.769231</td>
+      <td>98.425197</td>
+      <td>13.076923</td>
+      <td>8.461538</td>
+    </tr>
+    <tr>
+      <th>2011-01-06</th>
+      <td>-0.975877</td>
+      <td>-0.430595</td>
+      <td>15.384615</td>
+      <td>96.153846</td>
+      <td>13.076923</td>
+      <td>13.076923</td>
+    </tr>
+    <tr>
+      <th>2011-01-11</th>
+      <td>0.206326</td>
+      <td>-0.074447</td>
+      <td>29.230769</td>
+      <td>96.153846</td>
+      <td>13.076923</td>
+      <td>15.384615</td>
+    </tr>
+    <tr>
+      <th>2011-01-16</th>
+      <td>0.296117</td>
+      <td>0.019779</td>
+      <td>31.538462</td>
+      <td>82.307692</td>
+      <td>13.076923</td>
+      <td>20.000000</td>
+    </tr>
+    <tr>
+      <th>2011-01-21</th>
+      <td>-0.315976</td>
+      <td>-0.095927</td>
+      <td>24.615385</td>
+      <td>8.461538</td>
+      <td>17.692308</td>
+      <td>17.692308</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<span class="n">shade</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">ev_sesr</span><span class="p">,</span> <span class="s2">"#e6550d"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">sesr</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">YEAR</span><span class="p">,</span> <span class="s2">"sesr"</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#e6550d"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"SESR"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">sesr</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">YEAR</span><span class="p">,</span> <span class="s2">"sesr_smooth"</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#7f2704"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.4</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"SESR, smoothed"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"0.6"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.6</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">frameon</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s2">"upper right"</span><span class="p">);</span> <span class="n">finish</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="s2">"SESR with the detected event"</span><span class="p">,</span> <span class="s2">"z-score"</span><span class="p">)</span>
+<span class="n">ax2</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">twinx</span><span class="p">();</span> <span class="n">seg</span> <span class="o">=</span> <span class="n">sesr</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">YEAR</span><span class="p">]</span>
+<span class="n">ax2</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span><span class="n">seg</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">seg</span><span class="p">[</span><span class="s2">"dsesr_star_pct"</span><span class="p">],</span> <span class="n">width</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#9e9ac8"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">);</span> <span class="n">ax2</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mi">25</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">":"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#54278f"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">ax2</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">300</span><span class="p">);</span> <span class="n">ax2</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"$</span><span class="se">\\</span><span class="s2">Delta$SESR* percentile (bars)"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#54278f"</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/3dcbd29f9504a329cf5fc76496ab7695f593c7913dfcb1b1090bc74974167fb5.png" src="../_images/3dcbd29f9504a329cf5fc76496ab7695f593c7913dfcb1b1090bc74974167fb5.png" />
+</div>
+</div>
+</section>
+<section id="soil-moisture-rules-smvi-and-fd-rzsm">
+<h2>Soil moisture rules: SMVI and FD-RZSM<a class="headerlink" href="#soil-moisture-rules-smvi-and-fd-rzsm" title="Link to this heading">#</a></h2>
+<p>Both start from the pentad root-zone soil moisture percentile. SMVI also needs the departure from the four-pentad running mean (<code class="docutils literal notranslate"><span class="pre">calc_smvi</span></code>); FD-RZSM only the percentile (<code class="docutils literal notranslate"><span class="pre">calc_smpd</span></code> or <code class="docutils literal notranslate"><span class="pre">calc_rzsm_percentile</span></code>).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">smvi</span> <span class="o">=</span> <span class="n">fc</span><span class="o">.</span><span class="n">calc_smvi</span><span class="p">(</span><span class="n">sm</span><span class="p">,</span> <span class="n">dates</span><span class="p">)</span>
+<span class="n">ev_smvi</span> <span class="o">=</span> <span class="n">fc</span><span class="o">.</span><span class="n">detect_smvi</span><span class="p">(</span><span class="n">smvi</span><span class="p">)</span>
+<span class="n">smpd</span> <span class="o">=</span> <span class="n">fc</span><span class="o">.</span><span class="n">calc_smpd</span><span class="p">(</span><span class="n">sm</span><span class="p">,</span> <span class="n">dates</span><span class="p">)</span>
+<span class="n">ev_rzsm</span> <span class="o">=</span> <span class="n">fc</span><span class="o">.</span><span class="n">detect_fd_rzsm</span><span class="p">(</span><span class="n">smpd</span><span class="p">)</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<span class="n">shade</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">ev_rzsm</span><span class="p">,</span> <span class="s2">"#8c510a"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">smpd</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">YEAR</span><span class="p">,</span> <span class="s2">"rzsm_pct"</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#8c510a"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s2">"o"</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mi">40</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">":"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"k"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.8</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"k"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.8</span><span class="p">)</span>
+<span class="n">finish</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="s2">"Root-zone soil moisture percentile, FD-RZSM events shaded"</span><span class="p">,</span> <span class="s2">"percentile"</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/3b708bc6f9dd79c2293b05d871ad717678d512d1680d97c49b720e5e922ca126.png" src="../_images/3b708bc6f9dd79c2293b05d871ad717678d512d1680d97c49b720e5e922ca126.png" />
+</div>
+</div>
+</section>
+<section id="rapid-change-index">
+<h2>Rapid Change Index<a class="headerlink" href="#rapid-change-index" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">calc_rci</span></code> accumulates the weekly standardised change of the stress ratio (Otkin et al. 2014); <code class="docutils literal notranslate"><span class="pre">detect_rci</span></code> pairs an RCI of −2 with the ESI drought state.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">rci</span> <span class="o">=</span> <span class="n">fc</span><span class="o">.</span><span class="n">calc_rci</span><span class="p">(</span><span class="n">et</span><span class="p">,</span> <span class="n">ep</span><span class="p">,</span> <span class="n">dates</span><span class="p">)</span>
+<span class="n">ev_rci</span> <span class="o">=</span> <span class="n">fc</span><span class="o">.</span><span class="n">detect_rci</span><span class="p">(</span><span class="n">rci</span><span class="p">)</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<span class="n">shade</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">ev_rci</span><span class="p">,</span> <span class="s2">"#6a3d9a"</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">rci</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">YEAR</span><span class="p">,</span> <span class="s2">"rci"</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#6a3d9a"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">2</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"k"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.8</span><span class="p">)</span>
+<span class="n">finish</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="s2">"Rapid Change Index"</span><span class="p">,</span> <span class="s2">"RCI"</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/8d9e96a843d984e2c5fe9424646c3074df33cba70602ad8d68c3f699f827cdaa.png" src="../_images/8d9e96a843d984e2c5fe9424646c3074df33cba70602ad8d68c3f699f827cdaa.png" />
+</div>
+</div>
+</section>
+<section id="flash-drought-intensity-index">
+<h2>Flash Drought Intensity Index<a class="headerlink" href="#flash-drought-intensity-index" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">calc_fdii</span></code> takes any driver; here the soil moisture in the pentad form of Otkin et al. (2021). The index is the product of an intensification rate (relative to a baseline of 15 percentile points in four pentads) and the drought severity over the following 18 pentads.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fdii</span> <span class="o">=</span> <span class="n">fc</span><span class="o">.</span><span class="n">calc_fdii</span><span class="p">(</span><span class="n">sm</span><span class="p">,</span> <span class="n">dates</span><span class="p">)</span>
+<span class="n">ev_fdii</span> <span class="o">=</span> <span class="n">fc</span><span class="o">.</span><span class="n">detect_fdii</span><span class="p">(</span><span class="n">fdii</span><span class="p">)</span>
+<span class="n">seg</span> <span class="o">=</span> <span class="n">fdii</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">YEAR</span><span class="p">]</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<span class="n">shade</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">ev_fdii</span><span class="p">,</span> <span class="s2">"#b15928"</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span><span class="n">seg</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">seg</span><span class="p">[</span><span class="s2">"fdii"</span><span class="p">],</span> <span class="n">width</span><span class="o">=</span><span class="mf">4.5</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#b15928"</span><span class="p">)</span>
+<span class="n">finish</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="s2">"FDII from root-zone soil moisture"</span><span class="p">,</span> <span class="s2">"FDII"</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<span class="n">ev_fdii</span><span class="p">[</span><span class="n">ev_fdii</span><span class="o">.</span><span class="n">onset_date</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">YEAR</span><span class="p">)][[</span><span class="s2">"onset_date"</span><span class="p">,</span> <span class="s2">"end_date"</span><span class="p">,</span> <span class="s2">"duration_days"</span><span class="p">,</span> <span class="s2">"max_fdii"</span><span class="p">,</span> <span class="s2">"max_fd_int"</span><span class="p">,</span> <span class="s2">"max_dro_sev"</span><span class="p">]]</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/4c38128a0087f10c7eea49f6c212fc5cb2976e9f218959fe99c3a038dbacb9c4.png" src="../_images/4c38128a0087f10c7eea49f6c212fc5cb2976e9f218959fe99c3a038dbacb9c4.png" />
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>onset_date</th>
+      <th>end_date</th>
+      <th>duration_days</th>
+      <th>max_fdii</th>
+      <th>max_fd_int</th>
+      <th>max_dro_sev</th>
+    </tr>
+  </thead>
+  <tbody>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+<section id="bounding-the-duration">
+<h2>Bounding the duration<a class="headerlink" href="#bounding-the-duration" title="Link to this heading">#</a></h2>
+<p>The published rules end an event only when the index leaves the dry state. <code class="docutils literal notranslate"><span class="pre">max_days</span></code> caps the flash duration and labels longer events as transitioned to conventional drought; <code class="docutils literal notranslate"><span class="pre">min_days</span></code> drops the very short ones. Both are arguments of every detector.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ev_bounded</span> <span class="o">=</span> <span class="n">fc</span><span class="o">.</span><span class="n">detect_fd_rzsm</span><span class="p">(</span><span class="n">smpd</span><span class="p">,</span> <span class="n">max_days</span><span class="o">=</span><span class="mi">90</span><span class="p">,</span> <span class="n">min_days</span><span class="o">=</span><span class="mi">15</span><span class="p">)</span>
+<span class="n">ev_bounded</span><span class="p">[</span><span class="n">ev_bounded</span><span class="o">.</span><span class="n">onset_date</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">YEAR</span><span class="p">)][[</span><span class="s2">"onset_date"</span><span class="p">,</span> <span class="s2">"end_date"</span><span class="p">,</span> <span class="s2">"total_dry_days"</span><span class="p">,</span> <span class="s2">"flash_duration_days"</span><span class="p">,</span> <span class="s2">"outcome"</span><span class="p">]]</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>onset_date</th>
+      <th>end_date</th>
+      <th>total_dry_days</th>
+      <th>flash_duration_days</th>
+      <th>outcome</th>
+    </tr>
+  </thead>
+  <tbody>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+<section id="one-schema-for-every-rule">
+<h2>One schema for every rule<a class="headerlink" href="#one-schema-for-every-rule" title="Link to this heading">#</a></h2>
+<p>Every detector returns the same core columns, so the inventories stack and summarise together.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">tables</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"EDDI-14"</span><span class="p">:</span> <span class="n">ev_eddi</span><span class="p">,</span> <span class="s2">"ESI-14"</span><span class="p">:</span> <span class="n">ev_esi</span><span class="p">,</span> <span class="s2">"SESR"</span><span class="p">:</span> <span class="n">ev_sesr</span><span class="p">,</span> <span class="s2">"SMVI"</span><span class="p">:</span> <span class="n">ev_smvi</span><span class="p">,</span> <span class="s2">"FD-RZSM"</span><span class="p">:</span> <span class="n">ev_rzsm</span><span class="p">,</span> <span class="s2">"RCI"</span><span class="p">:</span> <span class="n">ev_rci</span><span class="p">,</span> <span class="s2">"FDII"</span><span class="p">:</span> <span class="n">ev_fdii</span><span class="p">}</span>
+<span class="n">summary</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="n">k</span><span class="p">:</span> <span class="p">{</span><span class="s2">"events 1980-2022"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">v</span><span class="p">),</span> <span class="s2">"events per year"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="o">/</span> <span class="mi">43</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span>
+                            <span class="s2">"median duration (d)"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">[</span><span class="s2">"duration_days"</span><span class="p">]</span><span class="o">.</span><span class="n">median</span><span class="p">())}</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">tables</span><span class="o">.</span><span class="n">items</span><span class="p">()})</span><span class="o">.</span><span class="n">T</span>
+<span class="n">summary</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>events 1980-2022</th>
+      <th>events per year</th>
+      <th>median duration (d)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>EDDI-14</th>
+      <td>72.0</td>
+      <td>1.67</td>
+      <td>24.0</td>
+    </tr>
+    <tr>
+      <th>ESI-14</th>
+      <td>5.0</td>
+      <td>0.12</td>
+      <td>91.0</td>
+    </tr>
+    <tr>
+      <th>SESR</th>
+      <td>39.0</td>
+      <td>0.91</td>
+      <td>15.0</td>
+    </tr>
+    <tr>
+      <th>SMVI</th>
+      <td>40.0</td>
+      <td>0.93</td>
+      <td>30.0</td>
+    </tr>
+    <tr>
+      <th>FD-RZSM</th>
+      <td>9.0</td>
+      <td>0.21</td>
+      <td>45.0</td>
+    </tr>
+    <tr>
+      <th>RCI</th>
+      <td>21.0</td>
+      <td>0.49</td>
+      <td>70.0</td>
+    </tr>
+    <tr>
+      <th>FDII</th>
+      <td>30.0</td>
+      <td>0.70</td>
+      <td>55.0</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ev_rzsm</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="s2">"fd_rzsm_events_point.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">fc</span><span class="o">.</span><span class="n">summarize_events</span><span class="p">(</span><span class="n">ev_rzsm</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>n_events</th>
+      <th>mean_duration_days</th>
+      <th>max_duration_days</th>
+      <th>mean_onset_rate_pct_per_pentad</th>
+      <th>max_onset_rate_pct_per_pentad</th>
+      <th>mean_peak_percentile</th>
+      <th>mean_severity_pct_pentads</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>9</td>
+      <td>111.667</td>
+      <td>395</td>
+      <td>7.615</td>
+      <td>9.808</td>
+      <td>8.973</td>
+      <td>274.616</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="01_data_io_and_aggregation.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">1. Data in, data out: NetCDF, CSV and time aggregation with FlashCAT</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="03_gridded_netcdf_to_maps.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">3. Gridded NetCDF to maps and event tables</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#eddi-14-and-esi-14">EDDI-14 and ESI-14</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sesr">SESR</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#soil-moisture-rules-smvi-and-fd-rzsm">Soil moisture rules: SMVI and FD-RZSM</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rapid-change-index">Rapid Change Index</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#flash-drought-intensity-index">Flash Drought Intensity Index</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bounding-the-duration">Bounding the duration</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#one-schema-for-every-rule">One schema for every rule</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2025-2026, Kumar Puran Tripathy.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

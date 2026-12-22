@@ -1,0 +1,6 @@
+flashcat.zscore_to_percentile
+=============================
+
+.. currentmodule:: flashcat
+
+.. autofunction:: zscore_to_percentile

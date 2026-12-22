@@ -1,0 +1,182 @@
+---
+file_format: mystnb
+kernelspec:
+  name: python3
+  display_name: Python 3
+---
+
+# Data input, NetCDF and time aggregation
+
+```{code-cell} ipython3
+:tags: [remove-cell]
+import os, warnings
+os.chdir("../_data")
+warnings.filterwarnings("ignore")
+import matplotlib.pyplot as plt
+plt.rcParams.update({"date.converter": "concise", "figure.dpi": 110, "font.size": 10, "axes.spines.top": False, "axes.spines.right": False})
+```
+
+Every FlashCAT function takes its data in one of six forms and returns the same form. This page shows each form, how NetCDF files are opened, how to aggregate daily data to pentads or months, and how to choose the climatology that percentiles are computed against.
+
+```{code-cell} ipython3
+import numpy as np
+import pandas as pd
+import xarray as xr
+import flashcat as fc
+```
+
+## Six input forms
+
+| You pass | You get back | Dates come from |
+|---|---|---|
+| NumPy array | NumPy array | the `dates=` argument |
+| pandas Series | pandas Series | the index |
+| CSV path | pandas Series | the date column |
+| NetCDF path, glob or list of files | xarray DataArray (or Dataset) | the `time` coordinate |
+| xarray DataArray | xarray DataArray (or Dataset) | the `time` coordinate |
+| xarray Dataset, with `var=` | xarray DataArray (or Dataset) | the `time` coordinate |
+
+Indices with a single output (EDDI, ESI, SPI, ...) return a Series or DataArray. Indices with several outputs (SESR, SMVI, RCI, FDII, ...) return a DataFrame or Dataset with one column or variable for each.
+
+The same EDDI computed from four of these forms:
+
+```{code-cell} ipython3
+ds = xr.open_dataset("gleam_central_texas_2000_2022.nc")
+point = ds["Ep"].sel(lat=30.125, lon=-97.375).to_series()
+
+from_series = fc.calc_eddi(point, scale=14)                              # Series
+from_array = fc.calc_eddi(point.to_numpy(), point.index, scale=14)       # array + dates
+from_dataarray = fc.calc_eddi(ds["Ep"], scale=14)                        # DataArray, all cells
+from_file = fc.calc_eddi("gleam_central_texas_2000_2022.nc", var="Ep", scale=14)   # path
+
+for name, out in [("Series", from_series), ("array", from_array),
+                  ("DataArray", from_dataarray), ("file", from_file)]:
+    print(f"{name:10s} -> {type(out).__name__}")
+print("Series and array agree:", np.allclose(from_series, from_array, equal_nan=True))
+```
+
+### CSV files
+
+A CSV path is read as **one variable**: a date column (named `date`, `time` or similar, otherwise the first column) and exactly one value column. For a file with several variables, read it with pandas and pass the columns:
+
+```{code-cell} ipython3
+df = pd.read_csv("gleam_point_30.125N_97.375W_1980_2022.csv", index_col="date", parse_dates=True)
+esi = fc.calc_esi(df["E"], df["Ep"], scale=14)
+esi.dropna().head(3)
+```
+
+## NetCDF
+
+### Opening files
+
+Pass a path, or open the file yourself with xarray and pass the variable. A file with several variables needs `var=`.
+
+```{code-cell} ipython3
+ds
+```
+
+FlashCAT recognizes the usual coordinate names and renames them to `lat`, `lon` and `time`:
+
+- `lat`, `latitude`, `y` and `nav_lat` become `lat`; the longitude names likewise become `lon`.
+- Longitudes in 0 to 360 are wrapped to −180 to 180.
+- Both axes are sorted ascending.
+
+Methods that need latitude, such as Hargreaves and Thornthwaite, read it from the `lat` coordinate. A different time dimension name is given with `time_dim=`.
+
+### Many files at once
+
+A glob pattern or a list of paths is opened with {func}`xarray.open_mfdataset` and combined along time, so a record stored as one file per year can be passed directly:
+
+```python
+eddi = fc.calc_eddi("gleam/Ep_*_GLEAM_v3.8a.nc", var="Ep", scale=14)
+```
+
+Multi-file input is opened lazily with dask. FlashCAT keeps the time axis in one chunk and splits the work by space, because every index needs the full record at each cell.
+
+### Large grids with dask
+
+For a grid that does not fit in memory, open it with dask chunks in space and a single chunk in time. The computation then runs block by block, and nothing is loaded until you call `.compute()`, `.load()` or `.to_netcdf()`.
+
+```{code-cell} ipython3
+lazy = ds["Ep"].chunk({"time": -1, "lat": 5, "lon": 5})
+eddi_lazy = fc.calc_eddi(lazy, scale=14)
+print(type(eddi_lazy.data).__name__)
+print("same result:", np.allclose(eddi_lazy.values, from_dataarray.values, equal_nan=True))
+```
+
+### Selecting a region or period
+
+Use xarray's selection before passing the data. The climatology is computed from whatever record you pass, so cut the region freely but keep the full period unless you mean to change the climatology (see [Calibration period](#calibration-period)).
+
+```python
+box = ds["SM"].sel(lat=slice(30, 31), lon=slice(-98, -97))
+```
+
+## Time aggregation
+
+Several indices are defined on pentads, which are 73 fixed five-day blocks per year. {func}`~flashcat.daily_to_pentad` and {func}`~flashcat.daily_to_monthly` aggregate daily data with `how="mean"` (the default) or `how="sum"`. The pentad indices (SESR, SMVI, SMPD, FD-RZSM, FDII) do this internally, so pass them daily data.
+
+```{code-cell} ipython3
+e = df["E"]
+e_pentad = fc.daily_to_pentad(e)
+e_month = fc.daily_to_monthly(e)
+
+fig, ax = plt.subplots(figsize=(9, 3))
+ax.plot(e.loc["2011"], color="0.75", lw=0.8, label="daily")
+ax.plot(e_pentad.loc["2011"], color="#1f6f8b", lw=1.8, marker="o", ms=2.5, label="pentad mean")
+ax.step(e_month.loc["2011"].index, e_month.loc["2011"], where="post", color="#b3541e", lw=1.8, label="monthly mean")
+ax.set_ylabel("E (mm day$^{-1}$)"); ax.legend(frameon=False, ncol=3)
+ax.set_title("Actual evaporation in 2011 at three time steps", loc="left");
+```
+
+Pentad 12 always spans 25 February to 1 March, and in leap years 29 February is included in it. Grids aggregate the same way:
+
+```{code-cell} ipython3
+print(dict(fc.daily_to_pentad(ds["SM"]).sizes))
+print(dict(fc.daily_to_monthly(ds["SM"], how="mean").sizes))
+```
+
+## Percentiles and z-scores
+
+Most indices rest on two transforms that you can also call directly:
+
+- {func}`~flashcat.calc_percentile` ranks each value against all values from the same calendar day (or pentad) in the calibration years. It uses Tukey plotting positions and gives 0 to 100.
+- {func}`~flashcat.standardize` maps that percentile through the inverse standard normal to give a z-score.
+
+```{code-cell} ipython3
+pct = fc.calc_percentile(df["Ep"])
+z = fc.standardize(df["Ep"])
+pd.DataFrame({"Ep": df["Ep"], "percentile": pct, "z-score": z}).loc["2011-08-01":"2011-08-05"].round(2)
+```
+
+Converting between the two scales is direct: {func}`~flashcat.zscore_to_percentile` and {func}`~flashcat.percentile_to_zscore`.
+
+```{code-cell} ipython3
+fc.percentile_to_zscore(np.array([2, 10, 20, 50, 80])).round(3)
+```
+
+## Calibration period
+
+By default, the climatology is the whole record. `calibration_start` and `calibration_end` fix it to a reference period instead, as operational products do. Every index accepts them.
+
+```{code-cell} ipython3
+full = fc.calc_eddi(df["Ep"], scale=14)
+base = fc.calc_eddi(df["Ep"], scale=14, calibration_start="1981-01-01", calibration_end="2010-12-31")
+pd.DataFrame({"whole record": full, "1981–2010": base}).loc["2011":"2022"].resample("YS").mean().round(2).T
+```
+
+Against the 1981–2010 baseline, recent years show higher evaporative demand than against the whole record, because the baseline excludes the warmer recent years.
+
+`min_years` (default 5) is the fewest years a calendar day needs in the calibration period; days with fewer return NaN.
+
+## Writing results
+
+Outputs are ordinary pandas and xarray objects:
+
+```python
+from_dataarray.to_netcdf("eddi14.nc")                     # grid
+from_series.to_csv("eddi14_point.csv")                     # point
+events = fc.detect_flash_drought(from_dataarray, output_file="events.csv")   # event table
+```
+
+Output DataArrays carry a `name` such as `eddi_14` and `units` and `long_name` attributes, which are written into the NetCDF file.

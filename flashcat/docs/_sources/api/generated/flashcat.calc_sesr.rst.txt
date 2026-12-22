@@ -1,0 +1,6 @@
+flashcat.calc_sesr
+==================
+
+.. currentmodule:: flashcat
+
+.. autofunction:: calc_sesr

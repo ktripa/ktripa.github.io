@@ -1,0 +1,83 @@
+---
+file_format: mystnb
+kernelspec:
+  name: python3
+  display_name: Python 3
+---
+
+# Web service
+
+```{code-cell} ipython3
+:tags: [remove-cell]
+import os, warnings
+os.chdir("../_data")
+warnings.filterwarnings("ignore")
+```
+
+{mod}`flashcat.api` is an optional [FastAPI](https://fastapi.tiangolo.com) application. It serves the point-series functions over HTTP, so FlashCAT can be called from R, JavaScript, a dashboard or any other language: JSON in, JSON out, one location per request. Gridded NetCDF is not exposed; for grids, call the library directly.
+
+## Start the service
+
+```bash
+pip install "flashcat[api]"
+flashcat-api --port 8000             # or: uvicorn flashcat.api:app --reload
+```
+
+Interactive documentation, where every endpoint can be tried in the browser, is then at <http://127.0.0.1:8000/docs>.
+
+| Endpoint | Purpose |
+|---|---|
+| `GET /` | service metadata |
+| `GET /health` | liveness probe |
+| `GET /methods` | every method, the series it needs and the parameters it accepts |
+| `POST /pet/{method}` | potential evapotranspiration |
+| `POST /indices/{name}` | drought and flash drought index series |
+| `POST /indices/{name}/csv` | the same, from an uploaded CSV |
+| `POST /detect/{method}` | flash drought event tables |
+
+Every request body has a `dates` list and a `series` dictionary of named value lists, plus the same keyword parameters as the Python function. Missing values are sent and returned as `null`.
+
+## Calling it
+
+The examples below call the service in-process with FastAPI's test client. Against a running server, use `requests.post("http://127.0.0.1:8000/indices/eddi", json=body)` with the same body.
+
+```{code-cell} ipython3
+import pandas as pd
+from fastapi.testclient import TestClient
+from flashcat.api import app
+
+client = TestClient(app)
+df = pd.read_csv("gleam_point_30.125N_97.375W_1980_2022.csv", parse_dates=["date"])
+
+body = {"dates": df["date"].dt.strftime("%Y-%m-%d").tolist(),
+        "series": {"pet": df["Ep"].round(3).tolist()},
+        "scale": 14}
+r = client.post("/indices/eddi", json=body)
+out = r.json()
+print(r.status_code, out["method"], out["n"], "values; outputs:", list(out["series"]))
+```
+
+Event detection takes the index series under its own name, so the dry tail can be read from it:
+
+```{code-cell} ipython3
+eddi = out["series"]["eddi_14"]
+r = client.post("/detect/flash_drought", json={"dates": out["dates"], "series": {"eddi_14": eddi}, "scale": 14})
+events = pd.DataFrame(r.json()["events"])
+events[["onset_date", "end_date", "duration_days", "peak_percentile"]].tail(3)
+```
+
+The catalogue lists what each method needs:
+
+```{code-cell} ipython3
+methods = pd.DataFrame(client.get("/methods").json())
+methods[["name", "kind", "step", "required_series"]]
+```
+
+## From R
+
+```r
+library(httr2)
+body <- list(dates = format(dates), series = list(pet = pet), scale = 14)
+resp <- request("http://127.0.0.1:8000/indices/eddi") |> req_body_json(body) |> req_perform()
+eddi <- resp_body_json(resp)$series$eddi_14
+```

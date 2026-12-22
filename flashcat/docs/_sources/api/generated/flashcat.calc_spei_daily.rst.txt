@@ -1,0 +1,6 @@
+flashcat.calc_spei_daily
+========================
+
+.. currentmodule:: flashcat
+
+.. autofunction:: calc_spei_daily

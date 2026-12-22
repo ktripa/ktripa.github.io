@@ -1,0 +1,139 @@
+---
+file_format: mystnb
+kernelspec:
+  name: python3
+  display_name: Python 3
+---
+
+# Gridded data: maps, per-cell statistics and hotspots
+
+```{code-cell} ipython3
+:tags: [remove-cell]
+import os, warnings
+os.chdir("../_data")
+warnings.filterwarnings("ignore")
+import matplotlib.pyplot as plt
+plt.rcParams.update({"date.converter": "concise", "figure.dpi": 110, "font.size": 10})
+```
+
+Gridded work in FlashCAT uses the same functions as point work:
+
+- An index computed from a DataArray is a DataArray or Dataset on the same grid.
+- A detector run on a grid scans every cell, and its event table has `cell_id`, `lat` and `lon` columns.
+- From the event table, any per-cell statistic is one `groupby` away, and any map is one `to_xarray()` away.
+
+This page uses the {download}`central Texas grid <../_data/gleam_central_texas_2000_2022.nc>`: 10 by 10 cells at 0.25°, daily, 2000 to 2022.
+
+```{code-cell} ipython3
+import numpy as np
+import pandas as pd
+import xarray as xr
+import flashcat as fc
+
+ds = xr.open_dataset("gleam_central_texas_2000_2022.nc")
+n_years = 23
+ds
+```
+
+## Index grids
+
+```{code-cell} ipython3
+eddi = fc.calc_eddi(ds["Ep"], scale=14)            # DataArray (time, lat, lon)
+smpd = fc.calc_smpd(ds["SM"])                       # Dataset on the pentad axis
+print(eddi.name, dict(eddi.sizes))
+print(list(smpd.data_vars), dict(smpd.sizes))
+```
+
+A map of the index on one day, and the regional mean through the year with the spread between cells:
+
+```{code-cell} ipython3
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 3.6), gridspec_kw={"width_ratios": [1, 1.6]})
+day = eddi.sel(time="2011-06-15")
+m = a1.pcolormesh(day.lon, day.lat, day, cmap="RdBu_r", vmin=-2.5, vmax=2.5, shading="nearest")
+fig.colorbar(m, ax=a1, label="EDDI-14"); a1.set_title("15 June 2011", loc="left"); a1.set_aspect("equal")
+
+s = eddi.sel(time="2011")
+mean, sd = s.mean(("lat", "lon")), s.std(("lat", "lon"))
+a2.fill_between(mean.time.values, (mean - sd).values, (mean + sd).values, color="#c0392b", alpha=0.2, lw=0)
+a2.plot(mean.time.values, mean.values, color="#c0392b", lw=1.6)
+a2.axhline(0.84, color="k", ls="--", lw=0.7); a2.set_ylabel("EDDI-14")
+a2.set_title("Regional mean ± 1 s.d. across cells, 2011", loc="left")
+a2.spines[["top", "right"]].set_visible(False)
+fig.tight_layout()
+```
+
+## Event tables on a grid
+
+```{code-cell} ipython3
+events = fc.detect_flash_drought(eddi, scale=14, max_days=90, min_days=15)
+print(f"{len(events)} events in {events.cell_id.nunique()} cells")
+events[["cell_id", "lat", "lon", "onset_date", "flash_duration_days", "peak_percentile", "outcome"]].head()
+```
+
+## Maps from event tables
+
+{func}`~flashcat.summarize_events` groups by cell by default. Set the index to `lat` and `lon` and call `to_xarray()` to turn any column into a map:
+
+```{code-cell} ipython3
+per_cell = fc.summarize_events(events)
+freq = per_cell.set_index(["lat", "lon"])["n_events"].to_xarray() / n_years
+dur = per_cell.set_index(["lat", "lon"])["mean_duration_days"].to_xarray()
+
+fig, axes = plt.subplots(1, 2, figsize=(10, 3.6))
+for ax, field, cmap, label in [(axes[0], freq, "Oranges", "events per year"),
+                               (axes[1], dur, "Purples", "mean duration (days)")]:
+    m = ax.pcolormesh(field.lon, field.lat, field, cmap=cmap, shading="nearest")
+    fig.colorbar(m, ax=ax, label=label); ax.set_aspect("equal")
+axes[0].set_title("EDDI-14 flash drought frequency", loc="left")
+axes[1].set_title("Mean event duration", loc="left")
+fig.tight_layout()
+```
+
+Any other statistic follows the same pattern. For example, the share of events that transitioned to conventional drought:
+
+```{code-cell} ipython3
+share = (events.assign(tr=events.outcome.eq("transitioned"))
+               .groupby(["lat", "lon"])["tr"].mean().to_xarray() * 100)
+print(f"{float(share.mean()):.1f}% of events, averaged over cells, outlasted the 90-day window")
+```
+
+## When did 2011 begin in each cell?
+
+```{code-cell} ipython3
+on = pd.to_datetime(events["onset_date"])
+first2011 = events[on.dt.year == 2011].sort_values("onset_date").groupby(["lat", "lon"]).first()
+doy = pd.to_datetime(first2011["onset_date"]).dt.day_of_year.to_xarray()
+
+fig, ax = plt.subplots(figsize=(5, 3.8))
+m = ax.pcolormesh(doy.lon, doy.lat, doy, cmap="viridis", shading="nearest")
+cb = fig.colorbar(m, ax=ax, label="day of year"); ax.set_aspect("equal")
+ax.set_title("First EDDI-14 onset of 2011", loc="left");
+```
+
+## Hotspots: the Multivariate Flash Drought Indicator
+
+{func}`~flashcat.calc_mfdi` combines, for every location, the number of FD-RZSM events, their mean severity and their mean intensification rate. Values are scaled so that the mean across locations is 100; values above 100 mark hotspots.
+
+```{code-cell} ipython3
+rzsm_events = fc.detect_fd_rzsm(smpd, max_days=90, min_days=15)
+mfdi = fc.calc_mfdi(rzsm_events, years=n_years)
+mfdi.head().round(2)
+```
+
+```{code-cell} ipython3
+field = mfdi.set_index(["lat", "lon"])["mfdi"].to_xarray()
+fig, ax = plt.subplots(figsize=(5, 3.8))
+m = ax.pcolormesh(field.lon, field.lat, field, cmap="RdYlBu_r", vmin=80, vmax=120, shading="nearest")
+fig.colorbar(m, ax=ax, label="MFDI"); ax.set_aspect("equal")
+ax.set_title("Multivariate Flash Drought Indicator", loc="left");
+```
+
+{func}`~flashcat.mazziotta_pareto_index` is the general form: it combines any set of columns into one composite score.
+
+## Larger grids
+
+For continental or global grids:
+
+- Open with dask, splitting space and keeping time whole: `xr.open_dataset(path, chunks={"time": -1, "lat": 100, "lon": 100})`. A glob of yearly files can be passed directly, and FlashCAT rechunks it the same way.
+- Mask the cells you do not need (oceans, deserts, ice) with `ds.where(mask)` before computing. Masked cells return NaN index values and contribute no rows to the event tables.
+- Write index grids with `to_netcdf()` and event tables with `to_parquet()` or `to_csv()`. A global event table has millions of rows, and Parquet keeps it small and fast to read.

@@ -1,0 +1,6 @@
+flashcat.detect_rci
+===================
+
+.. currentmodule:: flashcat
+
+.. autofunction:: detect_rci

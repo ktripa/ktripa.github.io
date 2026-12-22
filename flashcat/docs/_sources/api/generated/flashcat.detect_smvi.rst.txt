@@ -1,0 +1,6 @@
+flashcat.detect_smvi
+====================
+
+.. currentmodule:: flashcat
+
+.. autofunction:: detect_smvi

@@ -1,0 +1,109 @@
+---
+file_format: mystnb
+kernelspec:
+  name: python3
+  display_name: Python 3
+---
+
+# Getting started
+
+This page goes from a daily weather series to a table of flash drought events in a few calls. It uses the {download}`sample CSV <_data/gleam_point_30.125N_97.375W_1980_2022.csv>`: daily GLEAM potential evaporation `Ep`, actual evaporation `E` and root-zone soil moisture `SM` at one grid cell in central Texas, 1980 to 2022. Install FlashCAT first ({doc}`installation`).
+
+```{code-cell} ipython3
+:tags: [remove-cell]
+import os, warnings
+os.chdir("_data")
+warnings.filterwarnings("ignore")
+import matplotlib.pyplot as plt
+plt.rcParams.update({"date.converter": "concise", "figure.dpi": 110, "font.size": 10, "axes.spines.top": False, "axes.spines.right": False})
+```
+
+## 1. Read the data
+
+FlashCAT works on ordinary pandas and xarray objects, so read the data the usual way.
+
+```{code-cell} ipython3
+import pandas as pd
+import flashcat as fc
+
+df = pd.read_csv("gleam_point_30.125N_97.375W_1980_2022.csv",
+                 index_col="date", parse_dates=True)
+df.head()
+```
+
+## 2. Compute an index
+
+The Evaporative Demand Drought Index (EDDI) standardizes potential evaporation, accumulated over a window, against its calendar-day climatology. Positive EDDI means unusually high evaporative demand.
+
+```{code-cell} ipython3
+eddi = fc.calc_eddi(df["Ep"], scale=14)     # 14-day accumulation
+eddi.loc["2011-06-01":"2011-06-07"]
+```
+
+The result is a Series named `eddi_14` with the same dates as the input. The first 13 days are NaN because the accumulation looks back 14 days.
+
+## 3. Identify flash drought events
+
+{func}`~flashcat.detect_flash_drought` applies a percentile-change rule. Onset is a rise of at least 50 percentile points over the accumulation window that ends in the dry state (above the 80th percentile for EDDI). The index must then stay in the dry state for at least the accumulation window. The function reads the dry tail from the series name, so `eddi_14` is treated as dry when high.
+
+`max_days=90` caps the flash phase at 90 days and labels events that are still dry after that as having *transitioned* to conventional drought. `min_days=15` drops events shorter than 15 days.
+
+```{code-cell} ipython3
+events = fc.detect_flash_drought(eddi, scale=14, max_days=90, min_days=15)
+events[["onset_date", "peak_date", "end_date", "flash_duration_days",
+        "onset_rate_pct_per_day", "peak_percentile", "outcome"]].tail()
+```
+
+Each row is one event. The columns are explained in {doc}`user_guide/events`.
+
+## 4. Look at a year
+
+```{code-cell} ipython3
+fig, ax = plt.subplots(figsize=(9, 3))
+ax.plot(eddi.loc["2011"], color="#c0392b", lw=1.4)
+ax.axhline(0.84, color="k", ls="--", lw=0.8)            # z-score of the 80th percentile
+for _, ev in events.iterrows():
+    on = pd.Timestamp(ev.onset_date)
+    ax.axvspan(on, on + pd.Timedelta(days=int(ev.flash_duration_days)), color="#c0392b", alpha=0.2, lw=0)
+ax.set_xlim(pd.Timestamp("2011-01-01"), pd.Timestamp("2011-12-31"))
+ax.set_ylabel("EDDI-14 (z-score)")
+ax.set_title("EDDI-14 in 2011, flash drought events shaded", loc="left");
+```
+
+## 5. Summarize
+
+{func}`~flashcat.summarize_events` turns an event table into statistics; for a grid it does this cell by cell.
+
+```{code-cell} ipython3
+fc.summarize_events(events).T
+```
+
+## 6. Save
+
+Event tables are DataFrames and index grids are DataArrays, so save them with pandas and xarray, or pass `output_file=` to the detector.
+
+```python
+events.to_csv("eddi14_events.csv", index=False)
+eddi.to_csv("eddi14.csv")
+```
+
+## The same calls on a NetCDF grid
+
+Nothing changes for gridded data except the input. FlashCAT reads latitude and time from the coordinates, computes every cell at once, and the event table gains `cell_id`, `lat` and `lon` columns.
+
+```{code-cell} ipython3
+import xarray as xr
+
+ds = xr.open_dataset("gleam_central_texas_2000_2022.nc")
+eddi_grid = fc.calc_eddi(ds["Ep"], scale=14)
+events_grid = fc.detect_flash_drought(eddi_grid, scale=14, max_days=90, min_days=15)
+print(dict(eddi_grid.sizes))
+events_grid[["cell_id", "lat", "lon", "onset_date", "flash_duration_days", "outcome"]].head()
+```
+
+## Where next
+
+- {doc}`user_guide/data` for every input form, NetCDF options, time aggregation and calibration periods.
+- {doc}`user_guide/flash_drought_indices` for all eight indices, what each needs and how it is computed.
+- {doc}`user_guide/events` for the published event rules and the event table.
+- {doc}`user_guide/gridded` for maps, per-cell statistics and hotspots.

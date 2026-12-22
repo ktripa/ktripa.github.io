@@ -1,0 +1,6 @@
+flashcat.daily_to_pentad
+========================
+
+.. currentmodule:: flashcat
+
+.. autofunction:: daily_to_pentad
